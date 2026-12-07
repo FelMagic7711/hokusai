@@ -245,6 +245,31 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .wctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.wtabs{display:flex;gap:6px;flex-wrap:wrap}.wtabs button{border:1.5px solid var(--ink);background:#fff;border-radius:16px;padding:4px 12px;font-size:13px;cursor:pointer}.wtabs button.on{background:var(--ink);color:#fff}
 .wctl input{flex:1;min-width:140px}.wbtns{display:flex;gap:6px}
 .hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}.hist>div{background:var(--paper2);border-radius:6px;padding:10px 14px}.hist b{font-family:var(--serif);font-size:16.5px;color:var(--beni)}.hist p{margin:4px 0 0;font-size:14.5px}
+
+/* story */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0ms)}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+.eyebrow{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--beni);font-weight:700;margin-bottom:4px}
+#prog{position:fixed;top:56px;left:0;height:3px;width:0;background:var(--beni);z-index:19;display:none}
+#rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:15;display:none;flex-direction:column;gap:10px}
+#rail button{position:relative;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink2);background:transparent;padding:0;cursor:pointer}
+#rail button.on{background:var(--beni);border-color:var(--beni)}
+#rail button span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:12px;padding:3px 8px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .15s}
+#rail button:hover span,#rail button:focus span{opacity:1}
+@media(min-width:1180px){#rail.on{display:flex}}
+#prog.on{display:block}
+.fun{margin:18px 0;padding:12px 16px 12px 18px;border-left:4px solid var(--beni);background:var(--paper2);border-radius:0 6px 6px 0;max-width:820px}.fun .fi{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--beni)}.fun p{margin:3px 0 0;font-size:15px}
+/* atlas */
+.achips{display:flex;flex-wrap:wrap;gap:6px;max-width:900px}
+.ch{width:44px;height:44px;border-radius:6px;border:0;background:var(--beni);color:#fff;font:600 14px var(--serif);cursor:pointer;transition:opacity .35s,transform .35s,box-shadow .35s;transition-delay:var(--td,0ms)}
+.ch.x{background:var(--prussian)}.ch.dim{opacity:.16}.ch.lit{transform:translateY(-4px) scale(1.1);box-shadow:0 6px 14px rgba(28,42,68,.35);outline:2px solid var(--ink);outline-offset:1px}
+.alegend{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.alegend button{border:1.5px solid var(--ink);background:#fff;border-radius:18px;padding:6px 13px;font-size:14px;cursor:pointer}.alegend button b{color:var(--beni);margin-left:4px}.alegend button.on{background:var(--ink);color:#fff}.alegend button.on b{color:#fff}
+.acap{min-height:48px;max-width:820px;font-size:15.5px;margin:8px 0 0}
+/* numbers */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.num{background:var(--paper2);border-radius:6px;padding:14px 16px}.num b{display:block;font-family:var(--serif);font-size:42px;line-height:1.05;color:var(--beni)}.num span{font-size:14px}
+.pixbox{grid-column:1/-1}.pix{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;max-width:520px;margin-bottom:8px}.pix i{aspect-ratio:1;background:var(--prussian);border-radius:2px;opacity:.12;transition:opacity .3s;transition-delay:var(--d,0ms)}.pixbox.in .pix i{opacity:1}
 /* make */
 .makewrap{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
 @media(max-width:940px){.makewrap{grid-template-columns:1fr}}
@@ -285,6 +310,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);fo
 footer a{color:var(--ink2)}
 .sources li{margin-bottom:4px}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -298,6 +324,7 @@ footer a{color:var(--ink2)}
 </div></header>
 
 <!-- ===================== THE SHOW ===================== -->
+<div id="prog"></div><nav id="rail" aria-label="Story chapters"></nav>
 <section class="tab" id="t-exhibition">
   <div class="hero">
     <div class="bg" id="herobg"></div>
@@ -324,6 +351,17 @@ footer a{color:var(--ink2)}
       </div>
     </div>
 
+    <div class="sec" style="padding-top:8px" id="atlasSec">
+      <h2>The 46, grouped every way</h2>
+      <p class="sub">Each square is one print, in the conventional numbering (1–36 are the original series, 37–46 the extra ten). Hover a group, or tap it on a phone, to see which prints belong to it. Click any square to open the print.</p>
+      <div class="atlas" id="atlas">
+        <div class="achips" id="achips"></div>
+        <div class="alegend" id="alegend"></div>
+        <p class="acap" id="acap" aria-live="polite"></p>
+      </div>
+      <aside class="fun rv"><span class="fi">Did you know?</span><p>Ukiyo-e began as celebrity merchandise. Woodblock prints of kabuki actors and famous beauties sold much like trading cards or posters, and fans collected their favourites. Hokusai trained in exactly that world, in the studio of an actor-print master. Painting was the higher art; prints were cheap, commercial and made to be sold by the thousand.</p></aside>
+    </div>
+
     <div class="sec" style="padding-top:8px">
       <h2>A life in works</h2>
       <p class="sub">Born in Edo in 1760 and working until he died in 1849, Hokusai spent seventy years drawing. The Fuji series came when he was in his seventies.</p>
@@ -335,6 +373,7 @@ footer a{color:var(--ink2)}
         <div class="lf"><img loading="lazy" src="img/car/dragon.jpg" alt="A dragon rising to Mount Fuji, from One Hundred Views of Mount Fuji"><span class="ly">1834–35</span><b>One Hundred Views of Mount Fuji</b><p>Fuji returns in a three-volume illustrated book in black and grey, with a dragon among the clouds. He signed it “Gakyō Rōjin Manji”, “old man mad about painting”.</p></div>
         <div class="lf"><span class="ly">1849</span><b>Last years</b><p>He is said to have wished for ten more years, or five, to become a true painter. He died in Edo aged about 89.</p></div>
       </div>
+      <aside class="fun"><span class="fi">Did you know?</span><p>Hokusai is said to have used around thirty different names and to have moved house about ninety times, often because he could not be bothered to clean. The usual story says he signed the Fuji series “Hokusai aratame Iitsu”, “Hokusai, changed to Iitsu”. Treat the exact counts as tradition, not record.</p></aside>
     </div>
 
     <div class="sec" style="padding-top:8px">
@@ -348,6 +387,7 @@ footer a{color:var(--ink2)}
           <h4 class="sh">Three Great Waves</h4>
           <p class="note" style="margin:0 0 8px">Dulwich shows three impressions of the Great Wave side by side. These are three different impressions from public collections, standing in for what we saw. Look at the sky, how crisp the outlines are, and the foam. The three are lined up on top of each other: click a name or drag the slider to flip between them, or press Cycle.</p>
           <div class="wcmp" id="wcomp"></div>
+          <aside class="fun"><span class="fi">Did you know?</span><p>The Great Wave is often called a tsunami, but the Japanese title only says “Under the Wave off Kanagawa”. Most readers see a huge rogue or storm wave about to swamp fishing boats, with tiny Fuji sitting in the trough. The boats are carrying fish to Edo.</p></aside>
           <h4 class="sh">About the mountain</h4>
           <dl class="about-fuji">
             <div><dt>3,776 m</dt><dd>Japan's highest peak, a volcano that last erupted in 1707. Hokusai makes it a tiny triangle under the Great Wave and fills the sky with it in <a href="#" data-p="2">Red Fuji</a>.</dd></div>
@@ -356,7 +396,8 @@ footer a{color:var(--ink2)}
             <div><dt>Hokusai the Buddhist</dt><dd>He is said to have been a follower of Nichiren Buddhism. “Hokusai” comes from <em>Hokushin-sai</em>, “North Star Studio”, and recalls Myōken, the bodhisattva of the North Star; his later name <em>Gakyō Rōjin Manji</em> includes <em>manji</em>, the Buddhist swastika. In a postscript to his <em>One Hundred Views of Mount Fuji</em> he wrote that at 110 every dot and line would be alive.</dd></div>
           </dl></div>
 
-        <div class="wroom"><div class="wh"><span class="wn">2</span><div><h3>Prussian blue</h3><p>Prints washed in <em>aizuri-e</em> blue, with gradation from shore to sea. A wall-sized blow-up of Kunisada's 1857 print of the printing workshop (British Museum) also hangs here; the full process is described <a href="#process">below</a>.</p></div></div>
+        <div class="wroom"><div class="wh"><span class="wn">2</span><div><h3>Prussian blue</h3><p>Prints washed in <em>aizuri-e</em> blue, with gradation from shore to sea. A wall-sized blow-up of Kunisada's 1857 print of the printing workshop (British Museum) also hangs here; the full process is described <a href="#process">below</a>.</p>
+          <aside class="fun"><span class="fi">Did you know?</span><p>Prussian blue was a man-made pigment, invented by accident in Berlin in the early 1700s. It reached Japan through the Dutch trading post at Nagasaki, and printers loved its depth and its price compared with natural indigo.</p></aside></div></div>
           <div class="wcar" data-set="8,11,12,13,14,15,17,20"></div>
           <h4 class="sh">Blue, and then more blue</h4><p>Prussian blue (<em>bero</em>) reached Japan through international trade and only became affordable for single-sheet prints in the late 1820s. A craze for <em>aizuri-e</em>, “blue prints”, followed, and Hokusai's series rode it. He layered Prussian blue with traditional indigo at different strengths for dusky skies and deep folds in the sea.</p>
               <p>Several prints in this room lean almost entirely on blue: <a href="#" data-p="20">Ushibori</a>, <a href="#" data-p="17">Lake Suwa</a>, <a href="#" data-p="15">Kajikazawa</a> and <a href="#" data-p="8">Tama River</a>. As the series went on, he added other colours first subtly and then boldly, moving away from an all-blue plan. Compare them with the colour-rich <a href="#" data-p="36">Hodogaya</a>, <a href="#" data-p="39">Gotenyama</a> or <a href="#" data-p="19">Tōtōmi</a>.</p>
@@ -404,6 +445,19 @@ footer a{color:var(--ink2)}
           <p><button class="btn dark" onclick="go('make')">Be the printer →</button></p>
         </div>
       </div>
+    </div>
+
+    <div class="sec" style="padding-top:8px" id="numbers">
+      <h2>By the numbers</h2>
+      <p class="sub">These were mass-market prints, not one-offs.</p>
+      <div class="numgrid">
+        <div class="num"><b data-count="8000">8,000</b><span>impressions of one design, as many as were pulled in the early runs, according to Bristol Museums and the British Museum. Other sources give lower figures (CNN says up to 5,000 for the Great Wave), so read it as a range.</span></div>
+        <div class="num"><b data-count="200">200</b><span>sheets a day, roughly, that a printing workshop could produce, according to the review of the show.</span></div>
+        <div class="num"><b>≈ 370,000</b><span>sheets if all 46 designs had reached 8,000. That is a ceiling worked out here from the top estimate, not a recorded count.</span></div>
+        <div class="num"><b>hundreds</b><span>of Great Wave impressions are known today, says the British Museum. There is no published census I could find for the other designs, so I will not invent a total.</span></div>
+        <div class="num pixbox"><div class="pix" id="pix" aria-hidden="true"></div><span>One design printed 8,000 times: each square stands for 80 sheets. Illustration only. Bristol Museums says a print cost about as much as a large meal, so they could be sold in huge numbers.</span></div>
+      </div>
+      <aside class="fun"><span class="fi">Did you know?</span><p>In Edo, painting ranked above printmaking. A print was a commercial product, made by a team of designer, carver and printer and sold by a publisher, while paintings were one-off works for wealthier patrons. Hokusai made both, and in old age signed himself “old man mad about painting”.</p></aside>
     </div>
 
     <div class="sec" style="padding-top:8px">
