@@ -746,9 +746,9 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
   root.querySelectorAll('aside.fun').forEach(d=>{const t=d.dataset.t||'Did you know?';const bk=d.querySelector('p').innerHTML;mk(d,t,bk,'知','Did you know? Tap to find out','fun')});
   // group neighbouring did-you-know cards into a labelled deck
   root.querySelectorAll('.fun.flip').forEach(c=>{
-    if(c.parentElement.classList.contains('deck'))return;
-    const d=document.createElement('div');d.className='deck';d.innerHTML='<span class="dl">Did you know? Flip a card</span>';c.before(d);
-    let n=c;while(n&&n.matches&&n.matches('.fun.flip')){const nx=n.nextElementSibling;d.appendChild(n);n=nx}
+    if(c.closest('.deck'))return;
+    const d=document.createElement('div');d.className='deck';d.innerHTML='<span class="dl">Did you know? Flip a card</span><div class="dr"></div>';c.before(d);
+    let n=c;const dr=d.querySelector('.dr');while(n&&n.matches&&n.matches('.fun.flip')){const nx=n.nextElementSibling;dr.appendChild(n);n=nx}
   });
   // reveal
   const sel='.sec > h2, .sec > .sub, .sec > .lead2, .fact, .lf, .wroom, .hist > .flip, .about-fuji > .flip, .looks2 > *, .fun, .num, .atlas, .panel';
