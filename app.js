@@ -758,7 +758,7 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
   const sel='.sec > h2, .sec > .sub, .sec > .lead2, .fact, .lf, .wroom, .hist > .flip, .about-fuji > .flip, .looks2 > *, .fun, .num, .atlas, .panel';
   const els=[...root.querySelectorAll(sel)];
   els.forEach(e=>{e.classList.add('rv');const sibs=e.parentElement?[...e.parentElement.children].filter(x=>x.matches(sel)):[e];e.style.setProperty('--d',Math.min(sibs.indexOf(e),6)*70+'ms')});
-  const pixbox=root.querySelector('.pixbox');if(pixbox){$('#pix').innerHTML=[...Array(40)].map((_,i)=>`<i style="--d:${i*45}ms">${i+1}</i>`).join('');}
+  const pixbox=root.querySelector('.pixbox');if(pixbox){$('#pix').innerHTML=[...Array(80)].map((_,i)=>`<i class="${i<2?'d1':''}" style="--d:${i*22}ms"></i>`).join('');}
   function count(e){const b=e.querySelector('b[data-count]');if(!b||b.dataset.done)return;b.dataset.done=1;const to=+b.dataset.count,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');count(en.target);io.unobserve(en.target)}}),{threshold:.01,rootMargin:'0px 0px -8% 0px'});
@@ -954,6 +954,6 @@ if(/[?&]hot=edit/.test(location.search)){
 
 /* sheets counter for the "40 working days" graphic */
 (function(){const pb=document.querySelector('.pixbox'),d=document.getElementById('pixd'),n=document.getElementById('pixn');if(!pb||!d)return;
-  let ran=0;function run(){if(ran)return;ran=1;const t0=performance.now(),T=1800;(function f(now){const k=Math.min(1,(now-t0)/T),day=Math.round(k*40);d.textContent=day;n.textContent=(day*200).toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
+  let ran=0;function run(){if(ran)return;ran=1;const t0=performance.now(),T=1800;(function f(now){const k=Math.min(1,(now-t0)/T),bl=Math.round(k*80);d.textContent=Math.max(1,Math.ceil(bl/2));n.textContent=(bl*100).toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
   if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){run();o.disconnect()}},{threshold:.4}).observe(pb)}else{d.textContent=40;n.textContent='8,000'}
 })();

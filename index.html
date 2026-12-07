@@ -418,8 +418,14 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .steps li:after{content:"";display:block;clear:both}
 @media(max-width:560px){.stepimg{float:none;width:100%;margin:8px 0}.stepimg img{height:150px}}
 .pixhd{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-size:20px;margin-bottom:8px;color:var(--ink)}.pixbox .pixhd>span{display:inline;flex:none;font-size:20px;margin:0}.pixhd b{color:var(--beni);font-variant-numeric:tabular-nums;font-size:inherit;display:inline;margin:0}
-.pixbox .pix{grid-template-columns:repeat(10,1fr);gap:5px;max-width:none}
-.pixbox .pix i{aspect-ratio:1.5;display:grid;place-items:center;font:600 11px/1 var(--sans,sans-serif);color:#f3d58a;font-style:normal;background:var(--prussian);border-radius:3px;opacity:.14}
+.pixbox .pix{grid-template-columns:repeat(10,1fr);gap:9px;max-width:none}
+.pixbox .pix i{aspect-ratio:1;display:block;border-radius:3px;background:radial-gradient(circle,var(--prussian) 0 36%,transparent 42%) 0 0/10% 10%,#f4ecd6;box-shadow:0 0 0 1px #cfc4a6;opacity:.1;transition:opacity .25s;transition-delay:var(--d,0ms)}
+.pixbox.in .pix i{opacity:1}
+.pixbox .pix i.d1{box-shadow:0 0 0 2px var(--beni)}
+.pixkey{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--soft);margin:2px 0 6px}
+.pixkey span{display:inline-flex;align-items:center;gap:7px}
+.pixkey i{display:inline-block;background:radial-gradient(circle,var(--prussian) 0 36%,transparent 42%) 0 0/10% 10%,#f4ecd6;box-shadow:0 0 0 1px #cfc4a6;border-radius:2px}
+.pixkey .k1{width:9px;height:9px;background:var(--prussian);border-radius:50%;box-shadow:none}.pixkey .k100{width:26px;height:26px}.pixkey .kd{box-shadow:0 0 0 2px var(--beni);width:26px;height:26px;margin-right:2px}
 /* margin layout: cards sit beside the content on wide screens */
 .split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px;align-items:start;margin:8px 0}
 
@@ -427,10 +433,10 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .sp-side{min-width:0}.sp-side .deck{margin:0;padding:10px 8px 12px}.sp-side .dr{flex-direction:column;align-items:center;flex-wrap:nowrap;gap:2px}@media(max-width:1099px){.sp-side .dr{flex-direction:row;align-items:flex-start;flex-wrap:nowrap}}.sp-side .fun.flip{margin:10px 2px}
 @media(min-width:1100px){.sp-side{position:sticky;top:76px}}
 @media(max-width:1099px){.split,.split.pair{display:block}.split .sp-side{margin-top:14px}}
-.pixbox.has-deck{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto auto 1fr;gap:12px 28px;align-items:start}
-.pixbox.has-deck>.pixhd{grid-column:1;grid-row:1}.pixbox.has-deck>.pix{grid-column:1;grid-row:2;max-width:none;flex:none}.pixbox.has-deck>span:last-of-type{grid-column:1;grid-row:3}
-.pixbox.has-deck>.deck{grid-column:2;grid-row:1/4;margin:0}
-@media(max-width:1099px){.pixbox.has-deck{display:flex}.pixbox.has-deck>.pixhd,.pixbox.has-deck>.pix{flex:1 1 100%;width:100%}}
+.pixbox.has-deck{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto auto auto 1fr;gap:12px 28px;align-items:start}
+.pixbox.has-deck>.pixkey{grid-column:1;grid-row:3}.pixbox.has-deck>.pixhd{grid-column:1;grid-row:1}.pixbox.has-deck>.pix{grid-column:1;grid-row:2;max-width:none;flex:none}.pixbox.has-deck>span:last-of-type{grid-column:1;grid-row:4}
+.pixbox.has-deck>.deck{grid-column:2;grid-row:1/5;margin:0}
+@media(max-width:1099px){.pixbox.has-deck{display:flex}.pixbox.has-deck>.pixhd,.pixbox.has-deck>.pix,.pixbox.has-deck>.pixkey{flex:1 1 100%;width:100%}}
 #process .two{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
 #process .two>div:last-child{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:6px 20px 18px;position:sticky;top:76px}
 #process .two>div:last-child h2{font-size:24px}
@@ -648,7 +654,7 @@ footer a{color:var(--ink2)}
         <div class="num"><b data-count="200">200</b><span>sheets a day, roughly, that a printing workshop could produce, according to a review of the show.</span></div>
         <div class="num"><b>≈ 370,000</b><span>sheets if all 46 designs had reached 8,000. That is a ceiling worked out here from the top estimate, not a recorded count.</span></div>
         <div class="num"><b>hundreds</b><span>of Great Wave impressions are known today, says the British Museum. I couldn't find a census for the other designs, so I won't guess a total.</span></div>
-        <div class="num pixbox"><div class="pixhd"><span>Day <b id="pixd">0</b> of 40</span><span><b id="pixn">0</b> sheets</span></div><div class="pix" id="pix" aria-hidden="true"></div><span>One design, one workshop, about 40 working days. Each square is one day of printing at roughly 200 sheets (so 8,000 sheets in all). That is simple arithmetic from the two figures above, not a record: real runs came in batches and varied. Bristol Museums says a print cost about as much as a large meal, which is how they sold in such numbers.</span></div>
+        <div class="num pixbox"><div class="pixhd"><span>Day <b id="pixd">0</b> of 40</span><span><b id="pixn">0</b> sheets</span></div><div class="pix" id="pix" aria-hidden="true"></div><div class="pixkey"><span><i class="k1"></i>1 sheet</span><span><i class="k100"></i>a block of 100 (10 × 10)</span><span><i class="kd"></i>one day at roughly 200 sheets</span></div><span>Every dot is one sheet: 80 blocks of 100 make 8,000. At roughly 200 sheets a day that is about 40 working days for one workshop. That is simple arithmetic from the two figures above, not a record: real runs came in batches and varied. Bristol Museums says a print cost about as much as a large meal, which is how they sold in such numbers.</span></div>
       </div>
       <aside class="fun" data-t="Painting v. prints"><span class="fi">Did you know?</span><p>In Edo, painting ranked above printmaking. A print was a commercial product, made by a team of designer, carver and printer and sold by a publisher, while paintings were one-off works for wealthier patrons. Hokusai made both, and in old age signed himself “old man mad about painting”.</p></aside>
     </div>
