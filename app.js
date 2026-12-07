@@ -1,6 +1,7 @@
 /* Hokusai companion — app.js */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const imgOf=n=>`img/${String(n).padStart(2,'0')}.jpg`;
+const imgOf=n=>n===2.5?'img/2B.jpg':`img/${String(n).padStart(2,'0')}.jpg`;
+const lab=n=>n===2.5?'2B':n;
 const SRC={wall:'Gallery label',rev:'Reviews',note:'Background'};
 let favs=new Set();
 try{favs=new Set(JSON.parse(localStorage.getItem('hk-favs')||'[]'))}catch(e){}
@@ -38,7 +39,7 @@ function renderGrid(){
     return true;
   });
   $('#grid').innerHTML=list.map(p=>`<div class="card ${p.x?'x':''}" data-p="${p.n}" tabindex="0" role="button">
-    <span class="no">${p.n}</span><span class="star ${favs.has(p.n)?'on':''}" data-fav="${p.n}" title="Favourite">★</span>
+    <span class="no">${lab(p.n)}</span><span class="star ${favs.has(p.n)?'on':''}" data-fav="${p.n}" title="Favourite">★</span>
     <div class="ph"><img loading="lazy" src="${imgOf(p.n)}" alt="${p.t}" onerror="this.style.display='none'"></div>
     <h4>${p.t}</h4><div class="jpt">${p.jp}</div></div>`).join('')||'<p class="note">Nothing here yet.</p>';
 }
@@ -115,19 +116,18 @@ function renderSide(){
   const it=V.items[V.i], side=$('#vside');
   if(V.kind==='print'){
     const p=it.p;
-    side.innerHTML=`<div class="jpbig">${p.jp}</div><h2>${p.n}. ${p.t}</h2>${p.alt?`<div class="note" style="margin-top:-6px">also known as “${p.alt}”</div>`:''}
+    side.innerHTML=`<div class="jpbig">${p.jp}</div><h2>${lab(p.n)}. ${p.t}</h2>${p.alt?`<div class="note" style="margin-top:-6px">also known as “${p.alt}”</div>`:''}
     <div class="ro">${p.ro}</div>
     <button class="btn sm dark" id="vfav">${favs.has(p.n)?'★ Favourited':'☆ Add to favourites'}</button>
-    <dl><dt>Series</dt><dd>${p.x?'The extra ten (nos. 37–46)':'Original thirty-six'}</dd><dt>Place</dt><dd>${p.pl}</dd><dt>Province</dt><dd>${p.prov}</dd><dt>Date</dt><dd>c. 1830–33</dd></dl>
+    <dl><dt>Series</dt><dd>${p.v?'A colour variant of no. 2':p.x?'The extra ten (nos. 37–46)':'Original thirty-six'}</dd><dt>Place</dt><dd>${p.pl}</dd><dt>Province</dt><dd>${p.prov}</dd><dt>Date</dt><dd>c. 1830–33</dd></dl>
     <button class="btn sm" id="vspeak" style="border:1.5px solid var(--ink);margin-bottom:10px">▶ Listen</button>
     <p id="vdesc">${p.c}</p><span class="chip ${p.s}">${SRC[p.s]}</span>
     ${p.n===8?EMBOSS_HTML:''}
     <h3 style="font-size:16px;margin-top:20px">Where this is</h3>
     <svg class="minimap" id="vmini" viewBox="0 0 690 405"></svg>
-    ${p.n===2?'<div class="vars"><button class="btn sm" data-var="img/02.jpg">Red Fuji</button> <button class="btn sm" data-var="img/bluefuji.jpg">Blue Fuji</button><p class="note">Blue Fuji: the blue variant of this design. Image © Dulwich Picture Gallery / Iuchi Collection, used with credit.</p></div>':''}
-    <p class="note" style="margin-top:14px">Image: public-domain scan from Wikimedia Commons; a different impression from the one at Dulwich.</p>`;
+    ${p.n===2?'<p class="note"><a href="#" data-p="2.5">See Blue Fuji (2B), the blue variant shown at Dulwich →</a></p>':''}${p.n===2.5?'<p class="note"><a href="#" data-p="2">← Back to Red Fuji (2)</a></p>':''}
+    <p class="note" style="margin-top:14px">${p.cr||'Image: public-domain scan from Wikimedia Commons; a different impression from the one at Dulwich.'}</p>`;
     $('#vfav').onclick=()=>toggleFav(p.n);
-    side.querySelectorAll('[data-var]').forEach(b=>b.onclick=()=>{vimg.style.visibility='hidden';vimg.src=b.dataset.var});
     speakInit(p);
     if(p.n===8)embossInit();
     drawMini($('#vmini'),p);
@@ -220,7 +220,7 @@ function mapInit(){
   if(M.inited)return; M.inited=true;
   let h=mapBase();
   h+='<g id="mklayer"><line id="sight" x1="0" y1="0" x2="0" y2="0" stroke="#b3392b" stroke-width="1.8" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" opacity="0"/>';
-  PRINTS.forEach(p=>{h+=`<g class="mk" data-n="${p.n}" data-cy="${PY(p.ll[0])}"><circle cx="${PX(p.ll[1])}" cy="${PY(p.ll[0])}" r="6" fill="${p.x?'#1d3b6e':'#b3392b'}" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><text x="${PX(p.ll[1])}" y="${PY(p.ll[0])+2.6}" text-anchor="middle" fill="#fff" font-weight="700" style="pointer-events:none;opacity:0">${p.n}</text></g>`});
+  PRINTS.filter(p=>!p.v).forEach(p=>{h+=`<g class="mk" data-n="${p.n}" data-cy="${PY(p.ll[0])}"><circle cx="${PX(p.ll[1])}" cy="${PY(p.ll[0])}" r="6" fill="${p.x?'#1d3b6e':'#b3392b'}" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><text x="${PX(p.ll[1])}" y="${PY(p.ll[0])+2.6}" text-anchor="middle" fill="#fff" font-weight="700" style="pointer-events:none;opacity:0">${p.n}</text></g>`});
   h+='</g>';
   mapEl.innerHTML=h;
   mapEl.addEventListener('click',e=>{const g=e.target.closest('.mk');if(g&&!M.moved)selectMap(+g.dataset.n)});
@@ -276,7 +276,7 @@ function mapCard(){
     <p style="font-size:15px">${p.c.length>230?p.c.slice(0,230).replace(/\s\S*$/,'')+'…':p.c}</p>
     <button class="btn sm dark" data-p="${p.n}">Zoom into the print</button>`;
   }else h+=`<h3>Pick a view</h3><p class="note">Click any dot on the map or choose from the list. The dashed red line shows the direction of Fuji from that spot. Use <b>Edo</b> to zoom into the crowded city.</p>`;
-  h+=`<div class="mlist">${PRINTS.map(q=>`<button data-m="${q.n}" class="${q.n===M.sel?'on':''}">${q.n}. ${q.t}</button>`).join('')}</div>`;
+  h+=`<div class="mlist">${PRINTS.filter(q=>!q.v).map(q=>`<button data-m="${q.n}" class="${q.n===M.sel?'on':''}">${q.n}. ${q.t}</button>`).join('')}</div>`;
   $('#mcard').innerHTML=h;
   $$('#mcard [data-m]').forEach(b=>b.onclick=()=>{const q=byN(+b.dataset.m);selectMap(q.n);
     const cx=PX(q.ll[1]),cy=PY(q.ll[0]);
@@ -584,11 +584,11 @@ function mkUI(soft){
 
 /* ---------------- the show: infographic bits ---------------- */
 (function(){
-  $('#dots46').innerHTML=PRINTS.map(p=>`<i class="${p.x?'x':''}"></i>`).join('');
-  $('#dots3').innerHTML=PRINTS.map((p,i)=>`<i class="${i<3?'no':''}"></i>`).join('');
+  $('#dots46').innerHTML=PRINTS.filter(p=>!p.v).map(p=>`<i class="${p.x?'x':''}"></i>`).join('');
+  $('#dots3').innerHTML=PRINTS.filter(p=>!p.v).map((p,i)=>`<i class="${i<3?'no':''}"></i>`).join('');
   $$('.wcar').forEach(el=>{
     const ns=el.dataset.set.split(',').map(Number);
-    el.innerHTML=`<button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${n}. ${p.t}</b><span class="py">${p.x?'Extra ten':'Original 36'} · c. 1830–33</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
+    el.innerHTML=`<button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${lab(n)}. ${p.t}</b><span class="py">${p.v?'Rare variant of no. 2':p.x?'Extra ten':'Original 36'} · c. 1830–33</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
     const tr=el.querySelector('.track');
     el.querySelector('.l').onclick=()=>tr.scrollBy({left:-tr.clientWidth*.8,behavior:'smooth'});
     el.querySelector('.r').onclick=()=>tr.scrollBy({left:tr.clientWidth*.8,behavior:'smooth'});
@@ -598,12 +598,26 @@ function mkUI(soft){
 
 /* ---------------- three Great Waves ---------------- */
 const WAVES=[
- {src:'img/w/met.jpg',t:'The Metropolitan Museum of Art',c:'Crisp key-block outlines, a cream sky with soft cloud and a dark horizon band.'},
- {src:'img/w/loc.jpg',t:'Library of Congress',c:'A greyer sky and more yellow in the boats. Compare the foam against the first impression.'},
- {src:'img/w/aic.jpg',t:'Art Institute of Chicago',c:'A pink sky, with lighter, more broken outlines in places, which can point to a later or more worn impression.'}
+ {src:'img/w/a_met.jpg',t:'The Metropolitan Museum of Art',c:'Crisp key-block outlines, a cream sky with soft cloud and a dark horizon band.'},
+ {src:'img/w/a_loc.jpg',t:'Library of Congress',c:'A greyer sky and more yellow in the boats. Compare the foam against the first impression.'},
+ {src:'img/w/a_aic.jpg',t:'Art Institute of Chicago',c:'A pink sky, with lighter, more broken outlines in places, which can point to a later or more worn impression.'}
 ];
 function openWaves(i){openViewer(WAVES.map(w=>({src:w.src,title:'The Great Wave: '+w.t,html:`<p>${w.c}</p><p class="note">Three different impressions from public collections, standing in for the three shown together at Dulwich. Use the arrows to flip between them and compare.</p>`})),i||0,'photo')}
-$('#wcomp').innerHTML=WAVES.map((w,i)=>`<button data-cmp="${i}"><img loading="lazy" src="${w.src}" alt="The Great Wave, ${w.t}"><span><b>${w.t}</b></span></button>`).join('');
+(function(){
+  const el=$('#wcomp'); if(!el)return;
+  el.innerHTML=`<div class="wstage" id="wst">${WAVES.map((w,i)=>`<img src="${w.src}" alt="The Great Wave, ${w.t}" ${i?'':'class="b"'}>`).join('')}</div>
+  <div class="wctl"><div class="wtabs">${WAVES.map((w,i)=>`<button data-wi="${i}">${w.t}</button>`).join('')}</div>
+  <input type="range" id="wsl" min="0" max="200" value="0" aria-label="Blend between the three impressions">
+  <div class="wbtns"><button class="btn sm" id="wplay">▶ Cycle</button><button class="btn sm" data-cmp="0">Enlarge</button></div></div>
+  <p class="note" id="wcap"></p>`;
+  const imgs=[...el.querySelectorAll('.wstage img')],sl=$('#wsl'),cap=$('#wcap');let timer=null;
+  function set(t){imgs.forEach((im,i)=>im.style.opacity=Math.max(0,1-Math.abs(t-i)));const n=Math.round(t);cap.innerHTML='<b>'+WAVES[n].t+':</b> '+WAVES[n].c;el.querySelectorAll('[data-wi]').forEach((b,i)=>b.classList.toggle('on',i===n))}
+  function stop(){clearInterval(timer);timer=null;$('#wplay').textContent='▶ Cycle'}
+  sl.oninput=()=>{stop();set(sl.value/100)};
+  el.querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stop();sl.value=b.dataset.wi*100;set(+b.dataset.wi)});
+  $('#wplay').onclick=()=>{if(timer){stop();return}$('#wplay').textContent='■ Stop';let n=Math.round(sl.value/100);timer=setInterval(()=>{n=(n+1)%3;sl.value=n*100;set(n)},1400)};
+  set(0);
+})();
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cmp]');if(c){e.preventDefault();openWaves(+c.dataset.cmp)}});
 
 /* ---------------- boot ---------------- */
@@ -611,4 +625,3 @@ $('#herobg').style.backgroundImage="url('img/02.jpg')";
 renderGrid();
 go(location.hash.slice(1)||'exhibition',true);
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(b){e.preventDefault();openPrint(2);setTimeout(()=>{const x=document.querySelector('[data-var="img/bluefuji.jpg"]');x&&x.click()},50)}});

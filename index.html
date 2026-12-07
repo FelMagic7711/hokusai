@@ -240,6 +240,11 @@ dl.about-fuji{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1f
 .lf{background:var(--paper2);border-radius:6px;overflow:hidden;padding-bottom:10px}.lf img{width:100%;height:150px;object-fit:cover;object-position:top;display:block;margin-bottom:8px}
 .lf .ly{display:block;padding:0 12px;font-size:12px;color:var(--beni);font-weight:700}.lf b{display:block;padding:0 12px;font-family:var(--serif);font-size:16px}.lf p{padding:0 12px;margin:3px 0 0;font-size:14px}
 figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.kuni figcaption{font-size:12.5px;color:var(--soft);margin-top:5px}.kuni.wide{max-width:760px}
+
+.wcmp{max-width:820px}.wstage{position:relative;aspect-ratio:1249/854;background:#eee;border-radius:6px;overflow:hidden}.wstage img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.wstage img.b{opacity:1}
+.wctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.wtabs{display:flex;gap:6px;flex-wrap:wrap}.wtabs button{border:1.5px solid var(--ink);background:#fff;border-radius:16px;padding:4px 12px;font-size:13px;cursor:pointer}.wtabs button.on{background:var(--ink);color:#fff}
+.wctl input{flex:1;min-width:140px}.wbtns{display:flex;gap:6px}
+.hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}.hist>div{background:var(--paper2);border-radius:6px;padding:10px 14px}.hist b{font-family:var(--serif);font-size:16.5px;color:var(--beni)}.hist p{margin:4px 0 0;font-size:14.5px}
 /* make */
 .makewrap{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
 @media(max-width:940px){.makewrap{grid-template-columns:1fr}}
@@ -337,12 +342,12 @@ footer a{color:var(--ink2)}
       <p class="sub">Four rooms, pieced together from published reviews and my own visit. Scroll each room's row to “walk” past its prints, and click one to open it in the viewer with the full story. The rooms follow my visit, checked against reviews; a few placements are from memory.</p>
 
       <div class="walk">
-        <div class="wroom"><div class="wh"><span class="wn">1</span><div><h3>The mountain's size</h3><p>The room opens with Red Fuji and Blue Fuji side by side, a light-blue, indigo-edged variant of the same design, then the stormy <em>Thunderstorm Beneath the Summit</em>. Fuji is the overarching motif, from its full might in Red Fuji to a distant triangle seen from Edo, as at Ryōgoku. Opposite hangs the Great Wave, in <strong>three impressions</strong> with notes on how the blocks wore.</p></div></div>
-          <div class="wcar" data-set="2,3,1,4,5,6,7,22"></div>
-          <div class="inst bf"><button class="bfimg" data-bf="1" aria-label="Open Blue Fuji full size"><img src="img/bluefuji.jpg" alt="Blue Fuji, the blue variant of Clear Day with a Southern Breeze"></button><div><b>Blue Fuji:</b> the same design as Red Fuji (no. 2), printed almost entirely in blue. A review calls it a light-blue variant with its ridge edged in heavy indigo, and the gallery says very few survive and none has been shown in the UK before. You can also flip to it from Red Fuji in the viewer.<span class="cred">Image © Dulwich Picture Gallery / Iuchi Collection, from the gallery's website, used here with credit.</span></div></div>
+        <div class="wroom"><div class="wh"><span class="wn">1</span><div><h3>The mountain's size</h3><p>The room opens with Red Fuji and <a href="#" data-p="2.5">Blue Fuji (2B)</a> side by side, a light-blue, indigo-edged variant of the same design, then the stormy <em>Thunderstorm Beneath the Summit</em>. Fuji is the overarching motif, from its full might in Red Fuji to a distant triangle seen from Edo, as at Ryōgoku. Opposite hangs the Great Wave, in <strong>three impressions</strong> with notes on how the blocks wore.</p></div></div>
+          <div class="wcar" data-set="2,2.5,3,1,4,5,6,7,22"></div>
+          
           <h4 class="sh">Three Great Waves</h4>
-          <p class="note" style="margin:0 0 8px">Dulwich shows three impressions of the Great Wave side by side. These are three different impressions from public collections, standing in for what we saw. Look at the sky, how crisp the outlines are, and the foam. Click one to zoom.</p>
-          <div class="wcomp" id="wcomp"></div>
+          <p class="note" style="margin:0 0 8px">Dulwich shows three impressions of the Great Wave side by side. These are three different impressions from public collections, standing in for what we saw. Look at the sky, how crisp the outlines are, and the foam. The three are lined up on top of each other: click a name or drag the slider to flip between them, or press Cycle.</p>
+          <div class="wcmp" id="wcomp"></div>
           <h4 class="sh">About the mountain</h4>
           <dl class="about-fuji">
             <div><dt>3,776 m</dt><dd>Japan's highest peak, a volcano that last erupted in 1707. Hokusai makes it a tiny triangle under the Great Wave and fills the sky with it in <a href="#" data-p="2">Red Fuji</a>.</dd></div>
@@ -359,7 +364,18 @@ footer a{color:var(--ink2)}
 
         <div class="wroom"><div class="wh"><span class="wn">3</span><div><h3>People beneath the mountain</h3><p>The biggest room. Workers, travellers and pilgrims, a visual joke or two, a lot of green, and lakes and coast as well. Another print is blown up to wall size. Midway, in the mausoleum room, sits a small Japanese dry garden: a mountain-shaped rock, a bed of gravel and a stone lantern, framed like a stage set.</p></div></div>
           <div class="wcar" data-set="9,10,16,18,19,21,23,24,25,26,27,28,29,30,31,32,33,34,35,36"></div>
-          <p class="more">Some views are from the city itself, from Nihonbashi, Ryōgoku and Asakusa; others follow the Tōkaidō highway between Edo and Kyoto. Wherever he stands, Fuji is the backdrop to people at work: carpenters, ferrymen, porters, riders. Hokusai's <em>Manga</em> sketchbooks, filled with studies of ordinary people, are the same eye at work.</p></div>
+          <p class="more">Some views are from the city itself, from Nihonbashi, Ryōgoku and Asakusa; others follow the Tōkaidō highway between Edo and Kyoto. Wherever he stands, Fuji is the backdrop to people at work: carpenters, ferrymen, porters, riders. Hokusai's <em>Manga</em> sketchbooks, filled with studies of ordinary people, are the same eye at work.</p>
+          <h4 class="sh">Edo in the picture</h4>
+          <p class="note">Background notes on the world these prints came from, not gallery text.</p>
+          <div class="hist">
+            <div><b>Peace under the shoguns</b><p>The Tokugawa family ruled Japan from Edo from 1603 to 1868, a stretch of roughly 250 years without major war. The emperor stayed in Kyoto. Peace is why commoners had money, leisure and the wish to buy pictures.</p></div>
+            <div><b>A closed country</b><p>From the 1630s Japan limited foreign contact (<em>sakoku</em>, “closed country”): trade went through the Dutch and Chinese at Nagasaki. The imported Prussian blue in these prints came by that narrow door. The ports were forced open only in 1853–54, long after Hokusai's death.</p></div>
+            <div><b>Roads and checkpoints</b><p>Lords had to spend alternate years in Edo (<em>sankin-kōtai</em>), so the roads were kept busy. Look at the Tōkaidō scenes, <a href="#" data-p="29">Yoshida</a>, <a href="#" data-p="36">Hodogaya</a> and <a href="#" data-p="18">Ejiri</a>. At Hakone, <a href="#" data-p="34">on the lake</a>, a checkpoint inspected travellers' papers.</p></div>
+            <div><b>The biggest city</b><p>Edo had about a million people in the 1700s, among the largest cities in the world. <a href="#" data-p="31">Nihonbashi</a> is the bridge from which distances on Japan's main roads were measured.</p></div>
+            <div><b>Four classes, in theory</b><p>Society ranked warriors, farmers, artisans, merchants, in that order. Merchants were lowest on paper yet richest, and they were the buyers of prints. See the <a href="#" data-p="19">sawyers in the mountains</a> and the busy <a href="#" data-p="21">Mitsui drapery shop</a>, whose family later built one of Japan's great firms.</p></div>
+            <div><b>Water, boats and work</b><p>Edo was fed by sea and river. Fishers and boatmen fill <a href="#" data-p="33">Noboto Bay</a>, <a href="#" data-p="30">the Kazusa sea route</a> and <a href="#" data-p="32">Sekiya Village</a>. Samurai were paid in rice, which is why a <a href="#" data-p="26">watermill</a> mattered.</p></div>
+            <div><b>The 1830s</b><p>These prints appeared as travel boomed and just before the Tenpō famine of the mid-1830s. In the early 1840s the Tenpō reforms cracked down on luxury, actor and courtesan prints, and landscapes and travel scenes grew more popular.</p></div>
+          </div></div>
 
         <div class="wroom"><div class="wh"><span class="wn">4</span><div><h3>The extra ten</h3><p>The later additions are busier, packed with people and activity. The finale takes you up the mountain with pilgrims.</p></div></div>
           <div class="wcar" data-set="37,38,39,40,41,42,43,44,45,46"></div>
