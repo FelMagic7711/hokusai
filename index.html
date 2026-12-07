@@ -18,7 +18,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
 a{color:var(--prussian)}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0 0 .4em}
 button{font:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 
 /* header */
 header.top{position:sticky;top:0;z-index:20;background:rgba(242,235,216,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -288,7 +288,12 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .mini .alegend{gap:5px;margin:6px 0 2px}.mini .alegend button{padding:2px 9px;font-size:13px}.mini .acap{min-height:40px;font-size:14.5px;margin:4px 0 0;color:var(--soft)}
 .fact.mini .alegend button b,.fact.mini .acap b{display:inline;font-size:inherit;font-family:inherit;line-height:inherit}.fact.mini .acap b{color:var(--ink)}.fact.mini .alegend button b{margin-left:4px}.fact.mini .ch{display:inline-block;font-size:0}.fact.mini .ch.lit{transform:scale(1.18);outline-width:1.5px;box-shadow:none}
 @media(max-width:700px){.fact.mini{grid-column:auto}}
+.wrap.sec{padding-left:20px;padding-right:20px}
+@media(max-width:600px){header.top .wrap{gap:6px;padding:0 10px}.brand{font-size:0}nav{gap:0}nav button{padding:8px 9px;font-size:14px}}
 .atlas.full{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:8px 0 18px}.atitle{font-family:var(--serif);font-size:20px;margin:0 0 2px}
+.atlas.full .achips{gap:4px;margin:8px 0}.atlas.full .ch{width:36px;height:32px;font-size:13px;border-radius:5px}.atlas.full .acap{min-height:26px;margin:4px 0 0}
+#t-make .kuni.wide{float:right;width:42%;max-width:none;margin:0 0 16px 28px}#t-make .sub+*{clear:both}
+@media(max-width:800px){#t-make .kuni.wide{float:none;width:100%;margin:10px 0}}
 .lifehero{display:flex;gap:22px;align-items:center;background:linear-gradient(120deg,#1c2a44,#26406f);color:#f4ecd6;border-radius:8px;padding:18px 22px;margin:6px 0 16px;overflow:hidden}
 .lifehero img{width:110px;height:150px;object-fit:cover;object-position:top;border-radius:4px;border:2px solid #f4ecd6;flex:none}
 .hbj{font-family:var(--serif);font-size:56px;letter-spacing:.12em;line-height:1;color:#fff}.hbn{font-family:var(--serif);font-size:22px;margin-top:4px}.hbd{font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:2px 0 8px}.lifehero p{margin:0;font-size:15px;max-width:560px;color:#e8e0c8}
@@ -573,13 +578,13 @@ footer a{color:var(--ink2)}
 <section class="tab" id="t-prints"><div class="wrap sec">
   <h2>All 46 prints</h2>
   <p class="sub">Click a print to zoom and pan (scroll, pinch, double-click). Arrow keys move between prints. These are public-domain images of Hokusai's prints from museum collections, so the exact impressions, colours and condition differ from the Iuchi Collection copies at Dulwich.</p>
-  <div class="atlas full" id="fullAtlas"><h3 class="atitle">The 46, grouped every way</h3><p class="note">Hover a group (or tap it on a phone) to light up its prints, then click any square to open it.</p><div class="achips"></div><div class="alegend"></div><p class="acap" aria-live="polite"></p></div>
+  <div class="atlas full" id="fullAtlas"><h3 class="atitle">The 46, grouped every way</h3><div class="achips"></div><div class="alegend"></div><p class="acap" aria-live="polite"></p></div>
   <div class="toolbar" id="filters">
     <button class="pill on" data-f="all">All 46</button>
     <button class="pill" data-f="orig">Original 36</button>
     <button class="pill" data-f="extra">The extra 10</button>
     <button class="pill" data-f="fav">★ My favourites</button>
-    <input id="q" type="search" placeholder="Search title, place, Japanese…">
+    <input id="q" type="search" placeholder="Search prints">
   </div>
   <div class="grid" id="grid"></div>
 </div></section>
