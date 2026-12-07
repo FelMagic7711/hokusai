@@ -883,25 +883,27 @@ if(/[?&]hot=edit/.test(location.search)){
    {y:1804,l:'Giant Daruma',lv:3,w:1,t:'The giant Daruma',d:'At an Edo festival he is said to have painted a huge portrait of the monk Daruma, around 200 square metres, using a broom and buckets of ink. It was brilliant publicity.'},
    {y:1814,l:'Hokusai Manga',lv:0,w:1,t:'Hokusai Manga',d:'“Manga” here means “random” or “whimsical sketches”, not modern comics. These books gathered drawings of people, animals, gods, landscapes and daily life, and worked as a drawing manual. The first volume came out in 1814; more followed, some after his death. This page shows bathers.',img:'img/car/manga.jpg',cap:'A Hokusai Manga page of bathers'},
    {y:1820,l:'Fame grows',lv:1,t:'Fame across Japan',d:'He changes his name to Iitsu, and a period begins in which he becomes famous throughout Japan.'},
-   {y:1831,l:'Fuji series',lv:2,rt:1,w:1,t:'Thirty-six Views of Mount Fuji',yl:'c. 1830–32',d:'The series in this show, begun when he was about seventy. The Great Wave made his name abroad.',img:'img/w/met.jpg',cap:'The Great Wave off Kanagawa',print:1},
+   {y:1831,l:'The show: 36 Views',lv:0,gold:1,w:1,t:'Thirty-six Views of Mount Fuji',yl:'c. 1830–32',d:'The series in this show, begun when he was about seventy. The Great Wave made his name abroad.',img:'img/w/met.jpg',cap:'The Great Wave off Kanagawa',print:1},
    {y:1832.6,l:'Waterfalls',lv:3,w:1,t:'A Tour of Waterfalls',yl:'c. 1832',d:'Eight prints of waterfalls in different provinces, made in the same years. Here Kirifuri Falls in Shimotsuke.',img:'img/car/falls.jpg',cap:'Kirifuri Waterfall'},
-   {y:1834.5,l:'100 Views',lv:0,w:1,t:'One Hundred Views of Mount Fuji',yl:'1834–35',d:'A different project from the colour prints: a three-volume illustrated book (the third came out later, around 1849) printed in black and grey. It shows Fuji in over a hundred small designs, from a dragon among the clouds to a view through a window. He signed it “Gakyō Rōjin Manji”.',img:'img/car/dragon.jpg',cap:'A dragon rising to Mount Fuji'},
-   {y:1839,l:'Studio fire',lv:1,t:'A fire destroys his studio',d:'A fire in 1839 destroys his studio and much of his work. By then younger artists such as Hiroshige were growing more popular.'},
+   {y:1834.5,l:'100 Views',lv:1,w:1,t:'One Hundred Views of Mount Fuji',yl:'1834–35',d:'A different project from the colour prints: a three-volume illustrated book (the third came out later, around 1849) printed in black and grey. It shows Fuji in over a hundred small designs, from a dragon among the clouds to a view through a window. He signed it “Gakyō Rōjin Manji”.',img:'img/car/dragon.jpg',cap:'A dragon rising to Mount Fuji'},
+   {y:1839,l:'Studio fire',lv:0,t:'A fire destroys his studio',d:'A fire in 1839 destroys his studio and much of his work. By then younger artists such as Hiroshige were growing more popular.'},
    {y:1843,ap:1,l:'To Obuse',lv:2,t:'To the mountains at Obuse',yl:'c. 1843, aged 83',d:'At about 83 he travels to Obuse in Shinano at the invitation of a wealthy farmer, and stays for several years, painting masterpieces including the Masculine and Feminine Waves.'},
    {y:1849,l:'Dies, about 89',lv:3,rt:1,t:'His last years',yl:'10 May 1849',d:'He dies in Edo aged about 89. He is said to have wished for ten more years, or five, to become a true painter.'}
   ];
   const OI={t:'Ōi, his daughter',yl:'later years',d:'Katsushika Ōi (葛飾応為) was a painter in her own right and worked in his studio in his last decades. Scholars are now reassessing how far she shaped his late work. Her best-known painting, <em>Night Scene in the Yoshiwara</em>, is shown here, with its lantern light and deep shadows.',img:'img/car/oi.jpg',cap:'Night Scene in the Yoshiwara, by Ōi'};
   const eraAt=y=>ERAS.find(e=>y>=e.s&&y<e.e)||ERAS[ERAS.length-1],nameAt=y=>NAMES.find(e=>y>=e.s&&y<e.e)||NAMES[NAMES.length-1];
-  let h='<div class="tlbar"><div class="tlread"><b id="tly">1760</b><span id="tla"></span><span class="tlg" id="tln"></span></div><div class="tlbtn"><button id="tlp">‹ Earlier</button><button id="tlx">Later ›</button><button id="tlf">Fuji series</button></div></div>';
+  let h='<div class="tlbar"><div class="tlread"><b id="tly">1760</b><span id="tla"></span><span class="tlg" id="tln"></span></div><div class="tlbtn"><button id="tlp">‹ Earlier</button><button id="tlx">Later ›</button><button id="tlf" class="gold">The show</button></div></div>';
   h+='<div class="tlw"><div class="tls" id="tls" tabindex="0" aria-label="Hokusai timeline, scroll sideways"><div class="tlt" style="width:'+W+'px">';
   h+='<div class="tll tle"><span class="tlab">Work</span>'+ERAS.map((e,i)=>`<button class="tlbar2" data-e="${i}" style="left:${bx(e.s)}px;width:${(e.e-e.s)*PX-4}px;--c:${e.c};--b:${e.b}"><b>${e.t}</b><small>${e.k}</small></button>`).join('')+'</div>';
   h+='<div class="tll tlv"><span class="tlab">Life</span><div class="tlax" style="left:0;width:'+W+'px"></div>';
   for(let y=1760;y<=1850;y+=10)h+=`<div class="tltk" style="left:${bx(y)}px"><i>${y}</i></div>`;
+  h+=`<svg class="tlfuji" style="left:${bx(1831)-70}px;top:6px" width="140" height="82" viewBox="0 0 140 82" aria-hidden="true"><path d="M0 82L52 16Q70 4 88 16L140 82Z" fill="#26406f" opacity=".16"/><path d="M52 16Q70 4 88 16L82 28L74 21L68 31L62 22L57 27Z" fill="#fff" opacity=".95"/></svg>`;
   h+=EV.map((v,i)=>{const lvTop=[8,34,128,152][v.lv],above=v.lv<2,stemT=above?lvTop+11:96,stemH=above?(88-lvTop-11):(lvTop+11-96);
-    return `<button class="tlm ${v.w?'w':''} ${v.ap?'ap':''} ${v.rt?'rt':''}" data-v="${i}" style="left:${bx(v.y)}px" aria-label="${v.l}, ${v.yl||Math.round(v.y)}"><span class="stem" style="top:${stemT}px;height:${stemH}px"></span><span class="dot"></span><span class="lb" style="top:${lvTop}px">${v.l}</span></button>`}).join('')+'</div>';
+    return `<button class="tlm ${v.w?'w':''} ${v.ap?'ap':''} ${v.rt?'rt':''} ${v.gold?'g':''}" data-v="${i}" style="left:${bx(v.y)}px" aria-label="${v.l}, ${v.yl||Math.round(v.y)}"><span class="stem" style="top:${stemT}px;height:${stemH}px"></span><span class="dot">${v.gold?'富':''}</span><span class="lb" style="top:${lvTop}px">${v.l}</span></button>`}).join('')+'</div>';
   h+='<div class="tll tln"><span class="tlab">Names</span>'+NAMES.map((e,i)=>`<button class="tlbar2" data-n="${i}" style="left:${bx(e.s)}px;width:${(e.e-e.s)*PX-4}px"><b>${e.t}</b><small>${e.j}</small></button>`).join('')+'</div>';
+  h+=`<div class="tlgold" style="left:${bx(1830)}px;width:${3*PX}px"></div>`;
   h+='</div></div><div class="tlhead"></div></div>';
-  h+='<div class="tld" id="tld"></div><div class="tl-key"><span><i></i>Life event</span><span><i class="w"></i>Work</span><span><i class="a"></i>Approximate date</span><span>Drag, scroll sideways or use the buttons. Dates for early life are traditional or approximate.</span></div>';
+  h+='<div class="tld" id="tld"></div><div class="tl-key"><span><i></i>Life event</span><span><i class="w"></i>Work</span><span><i class="g"></i>The show</span><span><i class="a"></i>Approximate date</span><span>Drag, scroll sideways or use the buttons. Dates for early life are traditional or approximate.</span></div>';
   root.innerHTML=h;
   const sc=root.querySelector('#tls'),det=root.querySelector('#tld');let cur=-1,lock=false;
   function show(o,chips){
@@ -944,5 +946,7 @@ if(/[?&]hot=edit/.test(location.search)){
   let dn=null;sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button'))return;dn={x:e.clientX,l:sc.scrollLeft};sc.classList.add('drag')});
   addEventListener('pointermove',e=>{if(dn)sc.scrollLeft=dn.l-(e.clientX-dn.x)});
   addEventListener('pointerup',()=>{dn=null;sc.classList.remove('drag')});
-  showEv(0,false);upd();sc.scrollLeft=0;
+  const fi=EV.findIndex(v=>v.print);showEv(fi,false);
+  function startAt(){if(!sc.clientWidth)return false;sc.scrollLeft=bx(EV[fi].y)-sc.clientWidth/2;upd();return true}
+  if(!startAt()&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&startAt())io.disconnect()});io.observe(root)}
 })();
