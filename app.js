@@ -205,10 +205,10 @@ function mapBase(){
   const fx=PX(FUJI[1]),fy=PY(FUJI[0]);
   const hill=(lon,lat,sc)=>{const x=PX(lon),y=PY(lat);return `<path d="M${x-13*sc} ${y+7*sc} Q${x-7*sc} ${y-9*sc} ${x-1*sc} ${y-3*sc} Q${x+5*sc} ${y-11*sc} ${x+13*sc} ${y+7*sc}Z" fill="#8fa89a" stroke="#3b3326" stroke-width=".9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`};
   const mist=(lon,lat,n)=>{let o='';const x0=PX(lon),y0=PY(lat);for(let i=0;i<n;i++)o+=`<ellipse cx="${x0+i*30}" cy="${y0+(i%2)*4}" rx="27" ry="7.5"/>`;return `<g fill="#f7f0dc" stroke="#d6c79c" stroke-width=".8" opacity=".92" vector-effect="non-scaling-stroke">${o}</g>`};
-  return `<defs><pattern id="sgh" width="28" height="14" patternUnits="userSpaceOnUse"><rect width="28" height="14" fill="#bcd2d8"/><g fill="none" stroke="#86a8b5" stroke-width="1" vector-effect="non-scaling-stroke"><circle cx="0" cy="14" r="13"/><circle cx="0" cy="14" r="9"/><circle cx="0" cy="14" r="5"/><circle cx="28" cy="14" r="13"/><circle cx="28" cy="14" r="9"/><circle cx="28" cy="14" r="5"/><circle cx="14" cy="7" r="13"/><circle cx="14" cy="7" r="9"/><circle cx="14" cy="7" r="5"/></g></pattern></defs>
+  return `<defs><pattern id="sgh" width="34" height="17" patternUnits="userSpaceOnUse"><rect width="34" height="17" fill="#d4e3e6"/><g fill="#d4e3e6" stroke="#3f6b7c" stroke-width="1.1" vector-effect="non-scaling-stroke"><circle cx="17" cy="8.5" r="17"/></g><g fill="none" stroke="#3f6b7c" stroke-width="1.1" vector-effect="non-scaling-stroke"><circle cx="17" cy="8.5" r="13"/><circle cx="17" cy="8.5" r="9"/><circle cx="17" cy="8.5" r="5"/></g><g fill="#d4e3e6" stroke="#3f6b7c" stroke-width="1.1" vector-effect="non-scaling-stroke"><circle cx="0" cy="17" r="17"/><circle cx="34" cy="17" r="17"/></g><g fill="none" stroke="#3f6b7c" stroke-width="1.1" vector-effect="non-scaling-stroke"><circle cx="0" cy="17" r="13"/><circle cx="0" cy="17" r="9"/><circle cx="0" cy="17" r="5"/><circle cx="34" cy="17" r="13"/><circle cx="34" cy="17" r="9"/><circle cx="34" cy="17" r="5"/></g></pattern></defs>
   <rect x="-200" y="-200" width="1200" height="900" fill="url(#sgh)"/>
   <polygon points="${polyLL(LAND)}" fill="none" stroke="#f7f0dc" stroke-width="9" stroke-linejoin="round" opacity=".75" vector-effect="non-scaling-stroke"/>
-  <polygon points="${polyLL(LAND)}" fill="#efe2bd" stroke="#2f2a22" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="${polyLL(LAND)}" fill="#ead9a8" stroke="#2f2a22" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
   ${hill(138.9,35.95,1.1)}${hill(139.15,36.15,1)}${hill(138.4,35.75,1.2)}${hill(138.05,35.5,1.3)}${hill(137.65,35.7,1.1)}${hill(138.5,36.6,1.1)}${hill(139.6,36.55,1)}${hill(139.0,36.45,.9)}${hill(137.3,36.2,1)}
   ${lake(36.05,138.08,.05,.04)}${lake(35.20,139.03,.03,.04)}${lake(35.52,138.76,.05,.015)}
   <polyline points="${pts(TOKAIDO)}" fill="none" stroke="#b3392b" stroke-width="2.2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
@@ -216,7 +216,7 @@ function mapBase(){
   <polygon points="${fx-19},${fy+10} ${fx},${fy-17} ${fx+19},${fy+10}" fill="#5b7fae" stroke="#1c2a44" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
   <polygon points="${fx-6.5},${fy-6} ${fx},${fy-17} ${fx+6.5},${fy-6} ${fx+3.5},${fy-8} ${fx+1},${fy-4.5} ${fx-1.5},${fy-8} ${fx-3.5},${fy-5.5}" fill="#fff"/>
   ${mist(136.75,34.95,5)}${mist(140.3,34.95,4)}${mist(136.7,36.8,4)}
-  <g fill="#3f6573" font-style="italic" font-size="11" text-anchor="middle">
+  <g fill="#1f3f4d" stroke="#e6f0f1" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke" font-style="italic" font-size="11" text-anchor="middle">
    <text x="${PX(139.6)}" y="${PY(34.78)}">Pacific Ocean</text>
    <text x="${PX(139.42)}" y="${PY(35.08)}" font-size="8">Sagami Bay 相模湾</text>
    <text x="${PX(138.58)}" y="${PY(34.85)}" font-size="8">Suruga Bay 駿河湾</text>
@@ -229,7 +229,8 @@ function mapBase(){
    <text x="${PX(139.3)}" y="${PY(36.2)}" opacity=".55" font-size="12">KANTŌ PLAIN</text>
    <text x="${PX(138.2)}" y="${PY(36.35)}" opacity=".55" font-size="12">SHINANO 信濃</text>
    <text x="${PX(138.2)}" y="${PY(35.2)}" fill="#b3392b" font-size="9">Tōkaidō 東海道 ···</text>
-  </g>`;
+  </g>
+  ${[['子',345,18],['午',345,392],['卯',676,205],['酉',14,205]].map(r=>`<g><circle cx="${r[1]}" cy="${r[2]}" r="11" fill="#b3392b" stroke="#f7f0dc" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="${r[1]}" y="${r[2]+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#f7f0dc">${r[0]}</text></g>`).join('')}`;
 }
 function drawMini(svg,p){
   const x=PX(p.ll[1]),y=PY(p.ll[0]),fx=PX(FUJI[1]),fy=PY(FUJI[0]);
