@@ -180,7 +180,7 @@ input[type=range]{width:100%}
 .life{position:relative;height:16px;margin:10px 0 0}.life u{position:absolute;top:7px;height:2px;background:var(--line)}
 .life i{position:absolute;top:3px;width:2px;height:10px;background:var(--ink2)}.life em{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--beni)}
 .lifelab{display:flex;justify-content:space-between;font-size:11px!important;margin-bottom:6px}
-.walk{display:grid;gap:18px}
+.walk{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.wroom,.wcar,.wcomp{min-width:0}
 .wroom{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:18px 20px}
 .wh{display:flex;gap:16px;align-items:flex-start}
 .wn{font-family:var(--serif);font-size:44px;font-weight:800;color:var(--line);line-height:1;min-width:30px}
@@ -207,6 +207,32 @@ input[type=range]{width:100%}
 .lk b{font-family:var(--serif);font-size:18px;display:block;padding:10px 14px 0}.lk span{display:block;padding:2px 14px 14px;color:var(--ink2)}
 details.about summary{cursor:pointer;font-weight:700}details.about p:first-of-type{margin-top:10px}
 .emb input{margin-top:6px}
+
+.intro{padding-bottom:8px}.intro .facts{margin-top:18px}
+.lead2{font-size:18px;max-width:820px;margin:0 0 4px}
+h4.sh{font-family:var(--serif);font-size:18px;margin:20px 0 6px}
+.more{font-size:15.5px;max-width:820px;margin:6px 0 0}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:6px}
+@media(max-width:800px){.two2{grid-template-columns:1fr}}
+.wcomp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.wcomp button{border:0;padding:0;background:var(--paper2);border-radius:4px;overflow:hidden;cursor:pointer;text-align:left}
+.wcomp img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.wcomp span{display:block;padding:6px 10px;font-size:13.5px}
+dl.about-fuji{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0}
+.about-fuji div{background:var(--paper2);border-radius:6px;padding:10px 14px;font-size:14.5px}
+.about-fuji dt{font-family:var(--serif);font-size:19px;color:var(--beni);font-weight:600}.about-fuji dd{margin:2px 0 0}
+
+.wcar{position:relative;margin:14px -4px 6px}
+.wcar .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 12px;scrollbar-width:thin}
+.wcar .pc{flex:none;width:210px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;text-align:left;padding:0;box-shadow:0 2px 6px rgba(30,30,10,.08);transition:transform .15s}
+.wcar .pc:hover{transform:translateY(-3px)}
+.wcar .pc img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.wcar .pc .pt{padding:7px 10px 9px;font-size:13px;line-height:1.3}
+.wcar .pc b{font-family:var(--serif);font-size:14.5px;display:block}
+.wcar .pc .py{color:var(--soft);font-size:12px}
+.wcar .pc .rep{color:var(--beni);font-weight:700}
+.wcar .arrow{position:absolute;top:38%;transform:translateY(-50%);width:36px;height:56px;border:0;border-radius:6px;background:rgba(28,42,68,.82);color:#fff;font-size:22px;z-index:2}
+.wcar .arrow.l{left:-6px}.wcar .arrow.r{right:-6px}
 /* make */
 .makewrap{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
 @media(max-width:940px){.makewrap{grid-template-columns:1fr}}
@@ -276,73 +302,84 @@ footer a{color:var(--ink2)}
     </div>
   </div>
   <div class="wrap">
-    <div class="facts">
-      <div class="fact"><b>46</b><div class="dots" id="dots46" aria-hidden="true"></div><span>prints on show: the original 36 (red) plus the ten added after the series sold so well (blue)</span></div>
-      <div class="fact"><b>1st</b><div class="uk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>time the complete set has been shown in the UK, lent from the Iuchi Collection</span></div>
-      <div class="fact"><b>70</b><div class="life" aria-hidden="true"><i style="left:0"></i><u style="left:0;width:100%"></u><em style="left:calc(100%*70/89)"></em></div><span class="lifelab"><span>1760</span><span>c.1830 · aged about 70</span><span>1849</span></span><span>Hokusai was around seventy when the Fuji prints appeared</span></div>
-      <div class="fact"><b>3 of 46</b><div class="dots people" id="dots3" aria-hidden="true"></div><span>prints contain no people at all. One of them is all cranes.</span></div>
-    </div>
-
-    <div class="sec">
-      <h2>Walk through the show</h2>
-      <p class="sub">Four rooms, pieced together from published reviews and my own visit. These cards replace the old text-only summary: click any print to open it full size. Which print hangs in which room is only partly reported, so treat the groupings as a guide, not a floor plan.</p>
-
-      <div class="walk">
-        <div class="wroom"><div class="wh"><span class="wn">1</span><div><h3>The mountain's size</h3><p>Fuji as the overarching motif. Three Fujis hang together: <em>Red Fuji</em>, a light-blue “Blue Fuji” variant, and the stormy <em>Thunderstorm Beneath the Summit</em>. Opposite hangs the Great Wave, in <strong>three impressions</strong> with notes on how the blocks wore.</p></div></div>
-          <div class="wstrip" data-set="2,3,1"></div>
-          <div class="inst"><b>Installation:</b> three Great Wave impressions side by side. Only one scan is shown here, so <a href="#" data-p="1">open the Great Wave</a> and compare the foam with the closer crop below.</div></div>
-
-        <div class="wroom"><div class="wh"><span class="wn">2</span><div><h3>Prussian blue, and how a print is made</h3><p>Prints washed in <em>aizuri-e</em> blue, with gradation from shore to sea. A wall-sized blow-up of Kunisada's 1857 print of the printing workshop (British Museum) walks you through the process.</p></div></div>
-          <div class="wstrip" data-set="20,17,15,8"></div>
-          <div class="inst"><b>Try it:</b> <a href="#make" onclick="go('make');return false">be the printer</a>, step by step.</div></div>
-
-        <div class="wroom"><div class="wh"><span class="wn">3</span><div><h3>People beneath the mountain</h3><p>Another wall-sized print. Workers, travellers and pilgrims, a visual joke or two, and a lot of green. Midway, in the mausoleum room, sits a small Japanese dry garden.</p></div></div>
-          <div class="wstrip" data-set="16,19,36,18,32,24"></div>
-          <div class="inst"><div><b>Installation:</b> the dry garden. A mountain-shaped rock, a bed of gravel and a stone lantern, framed like a stage set.</div></div></div>
-
-        <div class="wroom"><div class="wh"><span class="wn">4</span><div><h3>The extra ten</h3><p>The later additions are busier, packed with people and activity. The finale takes you up the mountain with pilgrims.</p></div></div>
-          <div class="wstrip" data-set="37,38,39,40,41,42,43,44,45,46" data-all="1"></div>
-          <div class="inst"><b>At the exit:</b> a stamp relay lets you build your own Great Wave in four layers, a pocket version of the <a href="#make" onclick="go('make');return false">printing process</a>.</div></div>
+    <div class="sec intro">
+      <h2>Welcome to the show</h2>
+      <p class="lead2">In autumn 2026 Dulwich Picture Gallery in London hung all 46 of Hokusai's Mount Fuji prints together, lent from the Iuchi Collection. It is the first time the complete set has been shown in the UK. This page walks through the show room by room; the other tabs give you every print to zoom into, a map of where Hokusai stood, and a hands-on demo of how the blocks were printed.</p>
+      <div class="facts">
+        <div class="fact"><b>46</b><div class="dots" id="dots46" aria-hidden="true"></div><span>prints on show: the original 36 (red) plus the ten added after the series sold so well (blue)</span></div>
+        <div class="fact"><b>70</b><div class="life" aria-hidden="true"><i style="left:0"></i><u style="left:0;width:100%"></u><em style="left:calc(100%*70/89)"></em></div><span class="lifelab"><span>1760</span><span>c.1830 · aged about 70</span><span>1849</span></span><span>Hokusai was around seventy when the Fuji prints appeared</span></div>
+        <div class="fact"><b>3 of 46</b><div class="dots people" id="dots3" aria-hidden="true"></div><span>prints contain no people at all. One of them is all cranes.</span></div>
       </div>
     </div>
 
     <div class="sec" style="padding-top:8px">
+      <h2>Walk through the show</h2>
+      <p class="sub">Four rooms, pieced together from published reviews and my own visit. Scroll each room's row to “walk” past its prints, and click one to open it in the viewer with the full story. A ★ marks prints that reviews report in that room; the rest are my grouping by theme, so treat it as a guide, not a floor plan.</p>
+
+      <div class="walk">
+        <div class="wroom"><div class="wh"><span class="wn">1</span><div><h3>The mountain's size</h3><p>Fuji as the overarching motif. Three Fujis hang together: <em>Red Fuji</em>, a light-blue “Blue Fuji” variant, and the stormy <em>Thunderstorm Beneath the Summit</em>. Opposite hangs the Great Wave, in <strong>three impressions</strong> with notes on how the blocks wore.</p></div></div>
+          <div class="wcar" data-set="2,3,1,6,9,14,27,34,35"></div>
+          <h4 class="sh">Three Great Waves</h4>
+          <p class="note" style="margin:0 0 8px">Dulwich shows three impressions of the Great Wave side by side. These are three different impressions from public collections, standing in for what we saw. Look at the sky, how crisp the outlines are, and the foam. Click one to zoom.</p>
+          <div class="wcomp" id="wcomp"></div>
+          <h4 class="sh">About the mountain</h4>
+          <dl class="about-fuji">
+            <div><dt>3,776 m</dt><dd>Japan's highest peak, a volcano that last erupted in 1707. Hokusai makes it a tiny triangle under the Great Wave and fills the sky with it in <a href="#" data-p="2">Red Fuji</a>.</dd></div>
+            <div><dt>Sacred</dt><dd>Fuji was worshipped as a holy mountain, and climbing it was a pilgrimage. Edo had devoted Fuji confraternities, and women were barred from the summit until 1872. The finale of the show, <a href="#" data-p="46">Pilgrims Climbing Mount Fuji</a>, shows the climb.</dd></div>
+            <div><dt>“Fuji-san”</dt><dd>The <em>san</em> is not “Mr”: it is the Chinese-derived reading of the character for mountain (山). A popular pun hears the name 富士 as 不死, “immortal”.</dd></div>
+            <div><dt>Hokusai the Buddhist</dt><dd>He is said to have been a follower of Nichiren Buddhism. “Hokusai” comes from <em>Hokushin-sai</em>, “North Star Studio”, and recalls Myōken, the bodhisattva of the North Star; his later name <em>Gakyō Rōjin Manji</em> includes <em>manji</em>, the Buddhist swastika. In a postscript to his <em>One Hundred Views of Mount Fuji</em> he wrote that at 110 every dot and line would be alive.</dd></div>
+          </dl></div>
+
+        <div class="wroom"><div class="wh"><span class="wn">2</span><div><h3>Prussian blue</h3><p>Prints washed in <em>aizuri-e</em> blue, with gradation from shore to sea.</p></div></div>
+          <div class="wcar" data-set="20,17,15,13,8,4,12,22,28,30,33"></div>
+          <h4 class="sh">Blue, and then more blue</h4><p>Prussian blue (<em>bero</em>) reached Japan through international trade and only became affordable for single-sheet prints in the late 1820s. A craze for <em>aizuri-e</em>, “blue prints”, followed, and Hokusai's series rode it. He layered Prussian blue with traditional indigo at different strengths for dusky skies and deep folds in the sea.</p>
+              <p>Several prints in this room lean almost entirely on blue: <a href="#" data-p="20">Ushibori</a>, <a href="#" data-p="17">Lake Suwa</a>, <a href="#" data-p="15">Kajikazawa</a> and <a href="#" data-p="8">Tama River</a>. As the series went on, he added other colours first subtly and then boldly, moving away from an all-blue plan. Compare them with the colour-rich <a href="#" data-p="36">Hodogaya</a>, <a href="#" data-p="39">Gotenyama</a> or <a href="#" data-p="19">Tōtōmi</a>.</p>
+              <p>Wear matters too: the sharp ridges on a fresh block blunt with every sheet pressed down. Early impressions are closest to Hokusai's intent, and the show deliberately leans on rare, early ones.</p><p>Bristol Museums points to <a href="#" data-p="13">Seven-Mile Beach</a> as Hokusai experimenting with Prussian blue, “a chemical ink imported into Japan from Europe from the 1820s”.</p></div>
+
+        <div class="wroom"><div class="wh"><span class="wn">3</span><div><h3>People beneath the mountain</h3><p>Another wall-sized print. Workers, travellers and pilgrims, a visual joke or two, and a lot of green. Midway, in the mausoleum room, sits a small Japanese dry garden: a mountain-shaped rock, a bed of gravel and a stone lantern, framed like a stage set.</p></div></div>
+          <div class="wcar" data-set="16,19,36,5,7,10,11,18,21,23,24,25,26,29,31,32"></div>
+          <p class="more">Some views are from the city itself, from Nihonbashi, Ryōgoku and Asakusa; others follow the Tōkaidō highway between Edo and Kyoto. Wherever he stands, Fuji is the backdrop to people at work: carpenters, ferrymen, porters, riders. Hokusai's <em>Manga</em> sketchbooks, filled with studies of ordinary people, are the same eye at work.</p></div>
+
+        <div class="wroom"><div class="wh"><span class="wn">4</span><div><h3>The extra ten</h3><p>The later additions are busier, packed with people and activity. The finale takes you up the mountain with pilgrims.</p></div></div>
+          <div class="wcar" data-set="37,38,39,40,41,42,43,44,45,46"></div>
+          <p class="more">The ten were added because the series sold so well. They are usually told apart by their black outlines: the original 36 use blue ones. They include the back of Fuji seen from the Minobu River (no. 42) and a dawn at Isawa (no. 41). At the exit, a stamp relay lets you build your own Great Wave in four layers, a pocket version of the <a href="#make" onclick="go('make');return false">printing process</a>.</p></div>
+      </div>
+    </div>
+
+
+    <div class="sec" id="process" style="padding-top:8px">
       <div class="two">
         <div>
           <h2>From drawing to print</h2>
-          <p class="note">The gallery's summary of the Edo-period process, as reported in a review.</p>
+          <p class="note">The gallery's summary of the Edo-period process, as reported in a review. A wall-sized blow-up of Kunisada's 1857 print of the printing workshop (British Museum) walks visitors through it.</p>
           <div class="panel"><ol class="steps">
             <li><b>Commission.</b> The publisher (here Nishimuraya Yohachi) commissions the series, often releasing popular ones in stages.</li>
             <li><b>Design.</b> The artist makes a “block-ready” drawing: charcoal, corrections in red, then a final black outline.</li>
             <li><b>Carving.</b> The drawing is pasted face-down on a cherry-wood block and carved away to leave the <em>key block</em>. The original drawing is destroyed.</li>
             <li><b>Printing.</b> One block per colour, each lined up precisely, then rubbed onto damp paper with a <em>baren</em>.</li>
-            <li><b>Selling.</b> Around two hundred prints a day could be pulled, sold through print and book shops, often for less than a cheap meal.</li>
+            <li><b>Selling.</b> Around two hundred prints a day could be pulled, sold through print and book shops. Bristol Museums says scholars estimate each design was printed as many as 8,000 times, and a print cost about as much as a large meal.</li>
           </ol></div>
-          <p style="margin-top:14px"><button class="btn dark" onclick="go('make')">Be the printer →</button></p>
         </div>
         <div>
-          <h2>Blue, and then more blue</h2>
-          <p>Prussian blue (<em>bero</em>) reached Japan through international trade and only became affordable for single-sheet prints in the late 1820s. A craze for <em>aizuri-e</em>, “blue prints”, followed, and Hokusai's series rode it. He layered Prussian blue with traditional indigo at different strengths for dusky skies and deep folds in the sea.</p>
-          <div class="bluestrip" id="bluestrip"></div>
-          <p class="note" style="margin-top:6px">These four lean almost entirely on blue: <a href="#" data-p="20">Ushibori</a>, <a href="#" data-p="17">Lake Suwa</a>, <a href="#" data-p="15">Kajikazawa</a>, <a href="#" data-p="8">Tama River</a>, and in the Great Wave blue does most of the work too.</p>
-          <p>As the series went on, he added other colours first subtly and then boldly, moving away from an all-blue plan. Compare the four above with the colour-rich <a href="#" data-p="36">Hodogaya</a>, <a href="#" data-p="39">Gotenyama</a> or <a href="#" data-p="19">Tōtōmi</a>.</p>
-          <p>Wear matters too: the sharp ridges on a fresh block blunt with every sheet pressed down. Early impressions are closest to Hokusai's intent, and the show deliberately leans on rare, early ones.</p>
+          <h2>Try it yourself</h2>
+          <p>The “How it was made” tab lets you be the printer: paste the draft on a cherry-wood block, carve it, brush on the ink, lay the damp paper, rub it with the baren and peel the sheet, for each colour, using blocks derived from real prints. There is a fast-forward button if you want the short version.</p>
+          <p><button class="btn dark" onclick="go('make')">Be the printer →</button></p>
         </div>
       </div>
     </div>
 
     <div class="sec" style="padding-top:8px">
       <h2>An artist of many names</h2>
-      <p class="sub">Hokusai changed his name over thirty times, usually when his style or his life changed. Here are the main ones; the pictures are what I could find, and all date from late in his life or just after. I know of no portrait of him as a young man.</p>
+      <p class="sub">Hokusai changed his name over thirty times, usually when his style or his life changed. Here are the main ones; the pictures are what I could find, and from the later names they date from late in his life or just after. I know of no portrait of him as a young man.</p>
       <div class="namerow">
-        <div class="nm"><div class="ny">b. 1760</div><b>Tokitarō</b><span>birth name</span></div>
-        <div class="nm"><div class="ny">1779</div><b>Shunrō</b><span>first master, the actor-print painter Katsukawa Shunshō</span></div>
-        <div class="nm"><div class="ny">c.1795</div><b>Sōri</b><span>after leaving the Katsukawa school</span></div>
-        <div class="nm"><div class="ny">1798</div><b>Hokusai</b><span>“Northern Star Studio”</span></div>
+        <div class="nm"><div class="ny">b. 1760</div><b>Tokitarō</b><span>birth name; born in Edo</span><img src="img/37.jpg" alt="Honjo timberyard" loading="lazy"><small>Honjo, the district of Edo where he is said to have grown up (no. 37)</small></div>
+        <div class="nm"><div class="ny">1779</div><b>Shunrō</b><span>first master, the actor-print painter Katsukawa Shunshō</span><img src="img/names/shunro.jpg" alt="Actor print signed Shunrō" loading="lazy"><small>Kabuki actor print of 1791, signed Shunrō (春朗) at the bottom</small></div>
+        <div class="nm"><div class="ny">c.1795</div><b>Sōri</b><span>after leaving the Katsukawa school</span><small>Name used from about 1795 after he left the Katsukawa school. I could not find an image I can confidently attribute to this period.</small></div>
+        <div class="nm"><div class="ny">1798</div><b>Hokusai</b><span>“Northern Star Studio”</span><small>I could not find an image I can confidently attribute to the first years of this name.</small></div>
         <div class="nm"><div class="ny">1811–20</div><b>Taitō</b><span>the Manga sketchbooks began in 1814</span><img src="img/names/manga.jpg" alt="A page from the Hokusai Manga" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='none'"><small>Hokusai Manga page</small></div>
         <div class="nm on"><div class="ny">1820–34</div><b>Iitsu</b><span>the Fuji series is signed this way</span><img src="img/names/sig.jpg" alt="Signature on the Great Wave" loading="lazy"><small>Signature on the Great Wave</small></div>
         <div class="nm"><div class="ny">1834 on</div><b>Gakyō Rōjin Manji</b><span>“Old Man Mad About Painting”</span><img src="img/names/self.jpg" alt="Self-portrait as an old man" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='none'"><small>Self-portrait as an old man</small></div>
-        <div class="nm"><div class="ny">before 1848</div><b>As others saw him</b><span>a portrait by his pupil Keisai Eisen</span><img src="img/names/eisen.jpg" alt="Portrait of Hokusai by Keisai Eisen" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='none'"></div>
+        <div class="nm"><div class="ny">before 1848</div><b>As others saw him</b><span>a portrait by his pupil Keisai Eisen</span><img src="img/names/eisen.jpg" alt="Portrait of Hokusai by Keisai Eisen" loading="lazy"></div>
       </div>
     </div>
 
@@ -357,7 +394,7 @@ footer a{color:var(--ink2)}
         <div class="lk"><button data-p="14"><img src="img/d/umezawa.jpg" alt="" loading="lazy"></button><b>The empty ones</b><span>Only three prints have no people; Umezawa is all cranes.</span></div>
         <div class="lk"><button data-p="39"><img src="img/d/goten.jpg" alt="" loading="lazy"></button><b>The publisher's mark</b><span>At Gotenyama the press name, Nishimuraya Yohachi, appears inside the picture, on a boy's bundle.</span></div>
         <div class="lk"><button data-p="36"><img src="img/d/hodo.jpg" alt="" loading="lazy"></button><b>Green, not blue</b><span>Where green carries the mood: Hodogaya's pines.</span></div>
-        <div class="lk"><button data-p="1"><img src="img/d/wave.jpg" alt="" loading="lazy"></button><b>Same wave, three times</b><span>Compare impressions in room 1: look at how the foam fingers wear.</span></div>
+        <div class="lk"><button data-cmp="0"><img src="img/d/wave.jpg" alt="" loading="lazy"></button><b>Same wave, three times</b><span>Compare three impressions of the Great Wave, as in room 1. <a href="#" data-cmp="0">Open the comparison</a>.</span></div>
         <div class="lk"><button data-p="21"><img src="img/d/mitsui.jpg" alt="" loading="lazy"></button><b>Roof and kite</b><span>At the Mitsui shop in Suruga-chō, workmen on the roof and a kite in the sky.</span></div>
       </div>
     </div>
@@ -438,6 +475,7 @@ footer a{color:var(--ink2)}
     <li><a href="https://www.theupcoming.co.uk/2026/11/16/hokusai-thirty-six-views-of-mount-fuji-at-dulwich-picture-gallery-exhibition-review/">The Upcoming</a> (rooms 1 and 2, Prussian blue prints)</li>
     <li><a href="https://britbrief.co.uk/entertainment/arts/hokusais-mount-fuji-a-sublime-meditation-on-endurance.html">Brit Brief</a> (Kanaya, Koishikawa, Ejiri, Great Wave reading)</li>
     <li><a href="https://andasian.com/hokusai-thirty-six-views-of-mount-fuji-review-a-vital-unmissable-exhibition/">ASIAN</a> (map of vantage points, stamp relay)</li>
+    <li><a href="https://exhibitions.bristolmuseums.org.uk/japanese-prints/hokusai-hiroshige-landscapes/">Bristol Museums</a> (print notes, Prussian blue, print runs) · <a href="https://www.fujibi.or.jp/en/collection/artwork/06900/">Tokyo Fuji Art Museum</a> (Hokusai's names)</li>
     <li><a href="https://www.timeout.com/london/art/hokusai-thirty-six-views-of-mount-fuji">Time Out</a> · <a href="https://theweek.com/uk/culture-life/art/hokusai-thirty-six-views-of-mount-fuji-review">The Week</a> · <a href="https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji">Wikipedia</a> (print list)</li>
   </ul></details>
 </div></footer>

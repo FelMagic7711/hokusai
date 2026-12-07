@@ -584,11 +584,26 @@ function mkUI(soft){
 (function(){
   $('#dots46').innerHTML=PRINTS.map(p=>`<i class="${p.x?'x':''}"></i>`).join('');
   $('#dots3').innerHTML=PRINTS.map((p,i)=>`<i class="${i<3?'no':''}"></i>`).join('');
-  $$('.wstrip').forEach(el=>{
-    el.innerHTML=el.dataset.set.split(',').map(Number).map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button data-p="${n}" title="${p.t}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><span>${n}. ${p.t.replace(/ in .* Province$/,'').replace(/^Fuji from /,'')}</span></button>`}).join('');
+  const REP=new Set([1,2,3,20,17,15,16,19,36,37,38,39,40,41,42,43,44,45,46]);
+  $$('.wcar').forEach(el=>{
+    const ns=el.dataset.set.split(',').map(Number);
+    el.innerHTML=`<button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${n}. ${p.t}</b><span class="py">${p.x?'Extra ten':'Original 36'} · c. 1830–33 ${REP.has(n)?'<span class="rep" title="Reported by reviews in this room">★</span>':''}</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
+    const tr=el.querySelector('.track');
+    el.querySelector('.l').onclick=()=>tr.scrollBy({left:-tr.clientWidth*.8,behavior:'smooth'});
+    el.querySelector('.r').onclick=()=>tr.scrollBy({left:tr.clientWidth*.8,behavior:'smooth'});
   });
-  $('#bluestrip').innerHTML=[1,20,17,15,8].map(n=>`<button data-p="${n}" title="${PRINTS.find(x=>x.n===n).t}"><img loading="lazy" src="${imgOf(n)}" alt=""></button>`).join('');
 })();
+
+
+/* ---------------- three Great Waves ---------------- */
+const WAVES=[
+ {src:'img/w/met.jpg',t:'The Metropolitan Museum of Art',c:'Crisp key-block outlines, a cream sky with soft cloud and a dark horizon band.'},
+ {src:'img/w/loc.jpg',t:'Library of Congress',c:'A greyer sky and more yellow in the boats. Compare the foam against the first impression.'},
+ {src:'img/w/aic.jpg',t:'Art Institute of Chicago',c:'A pink sky, with lighter, more broken outlines in places, which can point to a later or more worn impression.'}
+];
+function openWaves(i){openViewer(WAVES.map(w=>({src:w.src,title:'The Great Wave: '+w.t,html:`<p>${w.c}</p><p class="note">Three different impressions from public collections, standing in for the three shown together at Dulwich. Use the arrows to flip between them and compare.</p>`})),i||0,'photo')}
+$('#wcomp').innerHTML=WAVES.map((w,i)=>`<button data-cmp="${i}"><img loading="lazy" src="${w.src}" alt="The Great Wave, ${w.t}"><span><b>${w.t}</b></span></button>`).join('');
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cmp]');if(c){e.preventDefault();openWaves(+c.dataset.cmp)}});
 
 /* ---------------- boot ---------------- */
 $('#herobg').style.backgroundImage="url('img/02.jpg')";
