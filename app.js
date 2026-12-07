@@ -86,17 +86,34 @@ function zoomAt(f,cx,cy){
   const ns=Math.max(V.fit*.6,Math.min(V.fit*7,V.s*f)),r=ns/V.s;
   V.tx=cx-(cx-V.tx)*r; V.ty=cy-(cy-V.ty)*r; V.s=ns; applyT();
 }
+let _vtok=0;
 function showItem(i){
   speakStop();
-  V.i=(i+V.items.length)%V.items.length; const it=V.items[V.i];
-  vimg.style.visibility='hidden'; vimg.onload=()=>{V.iw=vimg.naturalWidth;V.ih=vimg.naturalHeight;vimg.style.width=V.iw+'px';vimg.style.height=V.ih+'px';fitView();vimg.style.visibility='visible'};
-  $('#hcap').classList.remove('on');vimg.src=it.src; vimg.alt=it.title; renderSide();placeHot();
+  V.i=(i+V.items.length)%V.items.length; const it=V.items[V.i],tok=++_vtok;
+  vimg.style.visibility='hidden';
+  const setDims=(w,h)=>{V.iw=w;V.ih=h;vimg.style.width=w+'px';vimg.style.height=h+'px'};
+  const loadHi=()=>{const hi=new Image();hi.onload=()=>{if(tok!==_vtok)return;
+      // swap in the sharp version without moving what the user sees
+      const k=V.iw?V.iw/hi.naturalWidth:1,sameSize=!V.iw;
+      vimg.onload=null;vimg.src=hi.src;setDims(hi.naturalWidth,hi.naturalHeight);
+      if(sameSize||vimg.style.visibility==='hidden'){fitView();vimg.style.visibility='visible'}else{V.s*=k;V.fit*=k;applyT()}
+      vimg.classList.remove('lo')};hi.src=it.src};
+  if(it.lo){
+    vimg.classList.add('lo');
+    vimg.onload=()=>{if(tok!==_vtok)return;const w=vimg.naturalWidth,h=vimg.naturalHeight,k=1500/w;setDims(Math.round(w*k),Math.round(h*k));fitView();vimg.style.visibility='visible';loadHi()};
+    vimg.src=it.lo;
+  }else{
+    vimg.classList.remove('lo');
+    vimg.onload=()=>{setDims(vimg.naturalWidth,vimg.naturalHeight);fitView();vimg.style.visibility='visible'};
+    vimg.src=it.src;
+  }
+  $('#hcap').classList.remove('on');vimg.alt=it.title; renderSide();placeHot();
   $('#vprev').style.display=$('#vnext').style.display=V.items.length>1?'':'none';
 }
 function openViewer(items,i,kind){V.items=items;V.kind=kind;V.on=true;$('#viewer').classList.add('on');document.body.style.overflow='hidden';showItem(i)}
 function closeViewer(){speakStop();V.on=false;$('#viewer').classList.remove('on');document.body.style.overflow=''}
 function openPrint(n){
-  const items=PRINTS.map(p=>({src:imgOf(p.n),title:p.t,p}));
+  const items=PRINTS.map(p=>({src:imgOf(p.n),lo:thumbOf(p.n),title:p.t,p}));
   openViewer(items,PRINTS.findIndex(p=>p.n===n),'print');
 }
 /* ---------------- listen (read the description aloud) ---------------- */
