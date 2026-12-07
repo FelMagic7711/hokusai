@@ -413,6 +413,13 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .wcar .pc .py{color:#333;font-size:12.5px}
 .wcar .arrow{top:42%;background:rgba(255,255,255,.92);color:#1c2a44;box-shadow:0 2px 8px rgba(30,50,52,.4)}
 .wcar .arrow.l{left:6px}.wcar .arrow.r{right:6px}
+
+.stepimg{float:right;width:150px;margin:0 0 8px 16px}.stepimg img{width:100%;height:108px;object-fit:cover;border-radius:4px;display:block;border:2px solid #fffaf0;box-shadow:0 0 0 1px #8a7a5c}.stepimg figcaption{font-size:12.5px;color:var(--soft);margin-top:3px}
+.steps li:after{content:"";display:block;clear:both}
+@media(max-width:560px){.stepimg{float:none;width:100%;margin:8px 0}.stepimg img{height:150px}}
+.pixhd{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-size:20px;margin-bottom:8px;color:var(--ink)}.pixbox .pixhd>span{display:inline;flex:none;font-size:20px;margin:0}.pixhd b{color:var(--beni);font-variant-numeric:tabular-nums;font-size:inherit;display:inline;margin:0}
+.pixbox .pix{grid-template-columns:repeat(10,1fr);gap:5px;max-width:none}
+.pixbox .pix i{aspect-ratio:1.5;display:grid;place-items:center;font:600 11px/1 var(--sans,sans-serif);color:#f3d58a;font-style:normal;background:var(--prussian);border-radius:3px;opacity:.14}
 /* margin layout: cards sit beside the content on wide screens */
 .split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px;align-items:start;margin:8px 0}
 
@@ -420,10 +427,10 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .sp-side{min-width:0}.sp-side .deck{margin:0;padding:10px 8px 12px}.sp-side .dr{flex-direction:column;align-items:center;flex-wrap:nowrap;gap:2px}@media(max-width:1099px){.sp-side .dr{flex-direction:row;align-items:flex-start;flex-wrap:nowrap}}.sp-side .fun.flip{margin:10px 2px}
 @media(min-width:1100px){.sp-side{position:sticky;top:76px}}
 @media(max-width:1099px){.split,.split.pair{display:block}.split .sp-side{margin-top:14px}}
-.pixbox.has-deck{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto 1fr;gap:12px 28px;align-items:start}
-.pixbox.has-deck>.pix{grid-column:1;grid-row:1;max-width:none;flex:none}.pixbox.has-deck>span{grid-column:1;grid-row:2}
-.pixbox.has-deck>.deck{grid-column:2;grid-row:1/3;margin:0}
-@media(max-width:1099px){.pixbox.has-deck{display:flex}}
+.pixbox.has-deck{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto auto 1fr;gap:12px 28px;align-items:start}
+.pixbox.has-deck>.pixhd{grid-column:1;grid-row:1}.pixbox.has-deck>.pix{grid-column:1;grid-row:2;max-width:none;flex:none}.pixbox.has-deck>span:last-of-type{grid-column:1;grid-row:3}
+.pixbox.has-deck>.deck{grid-column:2;grid-row:1/4;margin:0}
+@media(max-width:1099px){.pixbox.has-deck{display:flex}.pixbox.has-deck>.pixhd,.pixbox.has-deck>.pix{flex:1 1 100%;width:100%}}
 #process .two{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
 #process .two>div:last-child{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:6px 20px 18px;position:sticky;top:76px}
 #process .two>div:last-child h2{font-size:24px}
@@ -618,9 +625,9 @@ footer a{color:var(--ink2)}
           <p class="note">This is how the gallery explained it. A wall-sized blow-up of Kunisada's 1857 print of a printing workshop (British Museum) walked you through the steps.</p>
           <div class="panel"><ol class="steps">
             <li><b>Commission.</b> The publisher (here Nishimuraya Yohachi) commissions the series, often releasing popular ones in stages. <strong>Look out for his emblem:</strong> a white swirl that turns up on a porter's pack and a horse's saddle-cloth, as in the two details below.</li>
-            <li><b>Design.</b> The artist makes a “block-ready” drawing: charcoal, corrections in red, then a final black outline.</li>
-            <li><b>Carving.</b> The drawing is pasted face-down on a cherry-wood block and carved away to leave the <em>key block</em>. The original drawing is destroyed.</li>
-            <li><b>Printing.</b> One block per colour, each lined up precisely, then rubbed onto damp paper with a <em>baren</em>.</li>
+            <li><figure class="stepimg"><img loading="lazy" src="img/step-design.jpg" alt="A woman drawing a design at a low desk"><figcaption>Drawing the design</figcaption></figure><b>Design.</b> The artist makes a “block-ready” drawing: charcoal, corrections in red, then a final black outline. The crop is from Kunisada's triptych above, as are the next two.</li>
+            <li><figure class="stepimg"><img loading="lazy" src="img/step-carve.jpg" alt="A woman carving a block with a mallet and chisel"><figcaption>Carving with mallet and chisel</figcaption></figure><b>Carving.</b> The drawing is pasted face-down on a cherry-wood block and carved away to leave the <em>key block</em>. The original drawing is destroyed.</li>
+            <li><figure class="stepimg"><img loading="lazy" src="img/step-print.jpg" alt="A woman rubbing a sheet with a baren on a block"><figcaption>Rubbing with the baren</figcaption></figure><b>Printing.</b> One block per colour, each lined up precisely, then rubbed onto damp paper with a <em>baren</em>.</li>
             <li><b>Selling.</b> Around two hundred prints a day could be pulled, sold through print and book shops. Bristol Museums says scholars estimate each design was printed as many as 8,000 times, and a print cost about as much as a large meal.</li>
           </ol><div class="emb2"><figure><img loading="lazy" src="img/emblem1.jpg" alt="Detail: a porter with a swirl emblem on his pack"><figcaption>On a porter's pack (no. 40)</figcaption></figure><figure><img loading="lazy" src="img/emblem2.jpg" alt="Detail: a swirl emblem on a horse's saddle-cloth"><figcaption>On a horse's saddle-cloth (no. 36)</figcaption></figure></div>
           <p class="note" style="margin-top:12px"><b>Why early impressions matter.</b> The sharp ridges on a fresh block blunt with every sheet pressed down, so early impressions are the closest to Hokusai's intent. The show deliberately leans on rare, early ones.</p></div>
@@ -641,7 +648,7 @@ footer a{color:var(--ink2)}
         <div class="num"><b data-count="200">200</b><span>sheets a day, roughly, that a printing workshop could produce, according to a review of the show.</span></div>
         <div class="num"><b>≈ 370,000</b><span>sheets if all 46 designs had reached 8,000. That is a ceiling worked out here from the top estimate, not a recorded count.</span></div>
         <div class="num"><b>hundreds</b><span>of Great Wave impressions are known today, says the British Museum. I couldn't find a census for the other designs, so I won't guess a total.</span></div>
-        <div class="num pixbox"><div class="pix" id="pix" aria-hidden="true"></div><span>One design printed 8,000 times: each square stands for 80 sheets. Illustration only. Bristol Museums says a print cost about as much as a large meal, so they could be sold in huge numbers.</span></div>
+        <div class="num pixbox"><div class="pixhd"><span>Day <b id="pixd">0</b> of 40</span><span><b id="pixn">0</b> sheets</span></div><div class="pix" id="pix" aria-hidden="true"></div><span>One design, one workshop, about 40 working days. Each square is one day of printing at roughly 200 sheets (so 8,000 sheets in all). That is simple arithmetic from the two figures above, not a record: real runs came in batches and varied. Bristol Museums says a print cost about as much as a large meal, which is how they sold in such numbers.</span></div>
       </div>
       <aside class="fun" data-t="Painting v. prints"><span class="fi">Did you know?</span><p>In Edo, painting ranked above printmaking. A print was a commercial product, made by a team of designer, carver and printer and sold by a publisher, while paintings were one-off works for wealthier patrons. Hokusai made both, and in old age signed himself “old man mad about painting”.</p></aside>
     </div>
