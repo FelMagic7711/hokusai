@@ -275,12 +275,8 @@ function mapCard(){
     h+=`<img src="${imgOf(p.n)}" alt="${p.t}" data-p="${p.n}"><h3>${p.n}. ${p.t}</h3><div class="note">${p.jp} · ${p.pl}</div>
     <p style="font-size:15px">${p.c.length>230?p.c.slice(0,230).replace(/\s\S*$/,'')+'…':p.c}</p>
     <button class="btn sm dark" data-p="${p.n}">Zoom into the print</button>`;
-  }else h+=`<h3>Pick a view</h3><p class="note">Click any dot on the map or choose from the list. The dashed red line shows the direction of Fuji from that spot. Use <b>Edo</b> to zoom into the crowded city.</p>`;
-  h+=`<div class="mlist">${PRINTS.filter(q=>!q.v).map(q=>`<button data-m="${q.n}" class="${q.n===M.sel?'on':''}">${q.n}. ${q.t}</button>`).join('')}</div>`;
+  }else h+=`<h3>Click a dot</h3><p class="note">Click any dot on the map. The dashed red line shows the direction of Fuji from that spot. Use <b>Edo</b> to zoom into the crowded city.</p>`;
   $('#mcard').innerHTML=h;
-  $$('#mcard [data-m]').forEach(b=>b.onclick=()=>{const q=byN(+b.dataset.m);selectMap(q.n);
-    const cx=PX(q.ll[1]),cy=PY(q.ll[0]);
-    if(M.vb.x>cx||M.vb.x+M.vb.w<cx||M.vb.y>cy||M.vb.y+M.vb.h<cy)setVB(clampVB({x:cx-M.vb.w/2,y:cy-M.vb.h/2,w:M.vb.w,h:0}));});
 }
 
 /* ---------------- how it was made: a hands-on printing workshop ---------------- */
@@ -315,8 +311,8 @@ function mkInit(){
   $$('#mpicks button').forEach(b=>b.onclick=()=>mkLoad(+b.dataset.i));
   const cv=$('#mc');
   const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height,px:e.clientX-r.left,py:e.clientY-r.top}};
-  cv.addEventListener('pointerdown',e=>{if(!MK.ready)return;cv.setPointerCapture(e.pointerId);MK.down=true;const p=pos(e);MK.last=p;mkDown(p);});
-  cv.addEventListener('pointermove',e=>{const p=pos(e);mkTool(p,true);if(MK.down&&MK.ready)mkMove(p);MK.last=p});
+  cv.addEventListener('pointerdown',e=>{if(!MK.ready||MK.auto)return;cv.setPointerCapture(e.pointerId);MK.down=true;const p=pos(e);MK.last=p;mkDown(p);});
+  cv.addEventListener('pointermove',e=>{if(MK.auto)return;const p=pos(e);mkTool(p,true);if(MK.down&&MK.ready)mkMove(p);MK.last=p});
   const up=e=>{if(!MK.down)return;MK.down=false;mkUp(pos(e))};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('pointerleave',()=>{$('#tool').style.display='none'});
@@ -333,7 +329,7 @@ function mkLoop(t){
 }
 function mkAnim(dur,done){MK.anim={t0:performance.now(),dur,p:0,done}}
 function mkLoad(i){
-  MK.pi=i;MK.ready=false;$$('#mpicks button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  MK.auto=false;MK.pi=i;MK.ready=false;$$('#mpicks button').forEach((b,j)=>b.classList.toggle('on',j===i));
   const g=GAME.find(x=>x.key===MKP[i][0]);MK.g=g;MK.w=g.w;MK.h=g.h;
   g.rgb=g.orig.map(hex2rgb);
   const cv=$('#mc');cv.width=g.w;cv.height=g.h;MK.ctx=cv.getContext('2d');
@@ -343,7 +339,7 @@ function mkLoad(i){
     const {w,h}=MK,c=mkCanvas(w,h),x=c.getContext('2d');x.drawImage(im,0,0);
     const d=x.getImageData(0,0,w,h).data;const L=new Uint8Array(w*h);for(let k=0;k<L.length;k++)L[k]=d[k*4];
     MK.L=L;MK.LM=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)MK.LM[y*w+xx]=L[y*w+(w-1-xx)];
-    mkBuild();mkStart();
+    mkBuild();mkStart();mkRack();
   };im.src=g.png;
 }
 function mkBuild(){
@@ -457,25 +453,56 @@ function mkButton(){
 
 
 /* ----- fast track ----- */
+function mkAuto(done){
+  const s=MK.step,sp={carve:22,brush:46,rub:38}[s];
+  if(!sp){done();return}
+  const {w,h}=MK,cv=$('#mc'),rows=Math.ceil(h/sp)+1,dur=s==='carve'?3400:2600,t0=performance.now();
+  MK.auto=true;MK.last=null;MK.down=false;let first=true;
+  const at=u=>{const r=Math.min(rows-1,Math.floor(u*rows)),f=Math.min(1,u*rows-r);return{x:(r%2?1-f:f)*(w+20)-10,y:Math.min(h,r*sp+sp/2)}};
+  (function step(now){
+    if(!MK.auto||!MK.active)return;
+    const u=Math.min(1,(now-t0)/dur),p=at(u),r=cv.getBoundingClientRect(),k=r.width/cv.width;
+    p.px=p.x*k;p.py=p.y*k;mkTool(p);mkMove(p,first);first=false;MK.last=p;
+    if(u<1)requestAnimationFrame(step);else{MK.auto=false;$('#tool').style.display='none';done()}
+  })(t0);
+}
 function mkSkipStep(){
-  if(MK.anim)return;
+  if(MK.anim||MK.auto)return;
   const s=MK.step,{w,h,g}=MK,b=mkBlock();
   if(s==='paste'){MK.sx=MK.sy=0;MK.step='pasting';mkUI();mkAnim(500,()=>{MK.step='carve';MK.gCarve=new Grid(w,h,mkFlags(0,false));mkUI();MK.dirty=true})}
-  else if(s==='carve'){mkButton()}
-  else if(s==='brush'){const x=MK.inkRaw.getContext('2d'),c=g.rgb[b];x.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;x.fillRect(0,0,w,h);mkEnterLay()}
+  else if(s==='carve'){mkAuto(()=>mkButton())}
+  else if(s==='brush'){mkAuto(()=>{const x=MK.inkRaw.getContext('2d'),c=g.rgb[b];x.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;x.fillRect(0,0,w,h);mkEnterLay()})}
   else if(s==='lay'){MK.sx=MK.sy=0;MK.step='laying';mkAnim(250,()=>mkEnterRub())}
-  else if(s==='rub'){const x=MK.press.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);MK.step='peel';MK.peel=0;mkUI();MK.dirty=true}
+  else if(s==='rub'){mkAuto(()=>{const x=MK.press.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);MK.step='peel';MK.peel=0;mkUI();MK.dirty=true})}
   else if(s==='peel'){mkPeeled()}
   else if(s==='peeled'){mkNextBlock()}
   MK.dirty=true;
 }
 function mkSkipAll(){
-  MK.anim=null;MK.down=false;
+  MK.anim=null;MK.down=false;MK.auto=false;$('#tool').style.display='none';
   const {w,h,g,L}=MK,x=MK.printCtx,id=x.getImageData(0,0,w,h),o=id.data;
   for(const b of MK.order){if(MK.done.includes(b))continue;const c=g.rgb[b];
     for(let i=0;i<L.length;i++)if(L[i]===b){const n=.94+Math.random()*.06;o[i*4]=c[0]*n;o[i*4+1]=c[1]*n;o[i*4+2]=c[2]*n;o[i*4+3]=255}
     MK.done.push(b)}
   x.putImageData(id,0,0);MK.bi=MK.order.length;MK.step='done';mkUI();MK.dirty=true;
+}
+
+
+/* ----- rack of blocks ----- */
+function mkRack(){
+  const el=$('#mrack');if(!el)return;
+  const {w,h,g,L}=MK,tw=104,th=Math.round(tw*h/w);el.innerHTML='';
+  MK.order.forEach((b,i)=>{
+    const c=document.createElement('canvas');c.width=tw;c.height=th;const x=c.getContext('2d'),id=x.createImageData(tw,th),o=id.data,ink=g.rgb[b];
+    for(let y=0;y<th;y++)for(let xx=0;xx<tw;xx++){const k=(y*tw+xx)*4,on=L[Math.floor(y*h/th)*w+Math.floor(xx*w/tw)]===b,n=Math.sin(y*.9+xx*.05)*5;
+      if(on){o[k]=ink[0]*.92;o[k+1]=ink[1]*.92;o[k+2]=ink[2]*.92}else{o[k]=206+n;o[k+1]=158+n;o[k+2]=108+n}o[k+3]=255}
+    x.putImageData(id,0,0);
+    const d=document.createElement('div');d.className='rb';d.innerHTML='<div class="rc"></div><span>'+(i===0?'Key block':'Block '+(i+1))+'</span>';d.querySelector('.rc').appendChild(c);el.appendChild(d)});
+  mkRackUpdate();
+}
+function mkRackUpdate(){
+  const el=$('#mrack');if(!el||!MK.order)return;
+  el.querySelectorAll('.rb').forEach((d,i)=>{const b=MK.order[i];d.classList.toggle('done',MK.done.includes(b));d.classList.toggle('cur',i===MK.bi&&MK.step!=='done')});
 }
 
 /* ----- drawing ----- */
@@ -558,7 +585,7 @@ function mkUI(soft){
   const s=MK.step,t=STEPTXT[s]||['',''],b=MK.order[MK.bi],g=MK.g;
   const prog=s==='carve'?MK.gCarve.ratio():s==='brush'?MK.gBrush.ratio():s==='rub'?MK.gRub.ratio():null;
   const need={carve:.55,brush:.8,rub:.8}[s];
-  if(!soft){
+  if(!soft){mkRackUpdate();
     const label=b===undefined?'':b===0?'Key block, the darkest tones':'Block '+(MK.bi+1)+', closest pigment: '+nearestInk(g.rgb[b])[0];
     let title=t[0],text=t[1],note=t[2];
     if(s==='peeled'){title='Printed: '+(MK.bi+1)+' of '+MK.order.length;
@@ -601,21 +628,31 @@ const WAVES=[
  {src:'img/w/a_aic.jpg',t:'Art Institute of Chicago',c:'A pink sky, with lighter, more broken outlines in places, which can point to a later or more worn impression.'}
 ];
 function openWaves(i){openViewer(WAVES.map(w=>({src:w.src,title:'The Great Wave: '+w.t,html:`<p>${w.c}</p><p class="note">Three different impressions from public collections, standing in for the three shown together at Dulwich. Use the arrows to flip between them and compare.</p>`})),i||0,'photo')}
-(function(){
-  const el=$('#wcomp'); if(!el)return;
-  el.innerHTML=`<div class="wstage" id="wst">${WAVES.map((w,i)=>`<img src="${w.src}" alt="The Great Wave, ${w.t}" ${i?'':'class="b"'}>`).join('')}</div>
-  <div class="wctl"><div class="wtabs">${WAVES.map((w,i)=>`<button data-wi="${i}">${w.t}</button>`).join('')}</div>
-  <input type="range" id="wsl" min="0" max="200" value="0" aria-label="Blend between the three impressions">
-  <div class="wbtns"><button class="btn sm" id="wplay">▶ Cycle</button><button class="btn sm" data-cmp="0">Enlarge</button></div></div>
-  <p class="note" id="wcap"></p>`;
-  const imgs=[...el.querySelectorAll('.wstage img')],sl=$('#wsl'),cap=$('#wcap');let timer=null;
-  function set(t){imgs.forEach((im,i)=>im.style.opacity=Math.max(0,1-Math.abs(t-i)));const n=Math.round(t);cap.innerHTML='<b>'+WAVES[n].t+':</b> '+WAVES[n].c;el.querySelectorAll('[data-wi]').forEach((b,i)=>b.classList.toggle('on',i===n))}
-  function stop(){clearInterval(timer);timer=null;$('#wplay').textContent='▶ Cycle'}
+function cmpWidget(el,items,label){
+  if(!el)return;
+  el.innerHTML=`<div class="wstage">${items.map((w,i)=>`<img src="${w.src}" alt="${label}, ${w.t}" ${i?'':'class="b"'}>`).join('')}</div>
+  <div class="wctl"><div class="wtabs">${items.map((w,i)=>`<button data-wi="${i}">${w.t}</button>`).join('')}</div>
+  ${items.length>2?`<input type="range" class="wsl" min="0" max="${(items.length-1)*100}" value="0" aria-label="Blend between impressions">`:`<input type="range" class="wsl" min="0" max="100" value="0" aria-label="Blend between impressions">`}
+  <div class="wbtns"><button class="btn sm wplay">▶ Cycle</button><button class="btn sm wbig">Enlarge</button></div></div>
+  <p class="note wcap"></p>`;
+  const imgs=[...el.querySelectorAll('.wstage img')],sl=el.querySelector('.wsl'),cap=el.querySelector('.wcap'),pb=el.querySelector('.wplay');let timer=null,cur=0;const N=items.length;
+  function set(t){imgs.forEach((im,i)=>im.style.opacity=Math.max(0,1-Math.abs(t-i)));cur=Math.round(t);cap.innerHTML='<b>'+items[cur].t+':</b> '+items[cur].c;el.querySelectorAll('[data-wi]').forEach((b,i)=>b.classList.toggle('on',i===cur))}
+  function stop(){clearInterval(timer);timer=null;pb.textContent='▶ Cycle'}
   sl.oninput=()=>{stop();set(sl.value/100)};
   el.querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stop();sl.value=b.dataset.wi*100;set(+b.dataset.wi)});
-  $('#wplay').onclick=()=>{if(timer){stop();return}$('#wplay').textContent='■ Stop';let n=Math.round(sl.value/100);timer=setInterval(()=>{n=(n+1)%3;sl.value=n*100;set(n)},1400)};
+  pb.onclick=()=>{if(timer){stop();return}pb.textContent='■ Stop';let n=cur;timer=setInterval(()=>{n=(n+1)%N;sl.value=n*100;set(n)},1400)};
+  el.querySelector('.wbig').onclick=()=>openViewer(items.map(w=>({src:w.src,title:label+': '+w.t,html:`<p>${w.c}</p><p class="note">${w.n||'Different impressions from public collections.'}</p>`})),cur,'photo');
   set(0);
-})();
+}
+cmpWidget($('#wcomp'),WAVES,'The Great Wave');
+const CMP=[
+ [{src:'img/cmp/tsu_0.jpg',t:'Met: all blue',c:'Almost all blue: pale blue sky and water, blue-green island, buff boats.'},{src:'img/cmp/tsu_1.jpg',t:'Met: red boats',c:'The same blue plan with colour added: orange-red boats, a yellow band in the sky and green hills.'},{src:'img/cmp/tsu_2.jpg',t:'Library of Congress',c:'A third impression with a strong ochre sky, a dark green island and orange boats.'}],
+ [{src:'img/cmp/hon_0.jpg',t:'Met: pink ground',c:'Blue washes with a pink-flesh ground and touches of green on the roofs.'},{src:'img/cmp/hon_1.jpg',t:'Library of Congress',c:'A darker, browner impression: the pink ground has gone to tan.'}]
+].map(set=>set.map(x=>({...x,n:'Different impressions of the same design from the Met and the Library of Congress, lined up on top of each other. They stand in for what Dulwich showed; I do not know which printing came first.'})));
+const cc=$('#ccomp');
+if(cc){cc.innerHTML=CMP.map((_,i)=>`<div class="cw" data-cw="${i}" ${i?'style="display:none"':''}></div>`).join('');
+ CMP.forEach((set,i)=>cmpWidget(cc.querySelector(`[data-cw="${i}"]`),set,['Tsukuda Island','Asakusa Hongan-ji'][i]));
+ $$('#cset button').forEach(b=>b.onclick=()=>{$$('#cset button').forEach(x=>x.classList.toggle('on',x===b));cc.querySelectorAll('.cw').forEach((w,i)=>w.style.display=i==b.dataset.c?'':'none')})}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cmp]');if(c){e.preventDefault();openWaves(+c.dataset.cmp)}});
 
 /* ---------------- boot ---------------- */
@@ -673,8 +710,11 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
   rail.querySelectorAll('button').forEach(b=>b.onclick=()=>chapters[b.dataset.i].sec.scrollIntoView({behavior:'smooth'}));
   // flip cards
   const KJ={about:['高','聖','富','仏'],hist:['平','鎖','道','都','士','舟','時']};
-  function mk(el,front,back,seal,hint,cls){const w=document.createElement('div');w.className='flip '+(cls||'');w.tabIndex=0;w.setAttribute('role','button');w.setAttribute('aria-pressed','false');
-    w.innerHTML=`<div class="fin"><div class="ff"><span class="seal">${seal}</span><div class="ft">${front}</div><div class="fh">${hint}</div></div><div class="fb">${back}</div></div>`;
+  let fi=0;const ROT=[-1.8,1.3,-0.9,1.9,-1.4,0.8,-1.1,1.6],TY=[0,4,-3,2,-2,5,1,-4];
+  const TURN='<svg class="turn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3.8v4.6h-4.6"/></svg>';
+  function mk(el,front,back,seal,hint,cls){const w=document.createElement('div');w.className='flip '+(cls||'');w.tabIndex=0;w.setAttribute('role','button');w.setAttribute('aria-pressed','false');w.setAttribute('aria-label','Turn the card over');
+    w.style.setProperty('--rot',ROT[fi%ROT.length]+'deg');w.style.setProperty('--ty',TY[(fi*3)%TY.length]+'px');fi++;
+    w.innerHTML=`<div class="fin"><div class="ff"><span class="seal">${seal}</span><div class="ft">${front}</div>${TURN}</div><div class="fb">${back}${TURN}</div></div>`;
     el.replaceWith(w);const tog=()=>{w.classList.toggle('on');w.setAttribute('aria-pressed',w.classList.contains('on'))};
     w.addEventListener('click',e=>{if(e.target.closest('a'))return;tog()});w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});return w}
   root.querySelectorAll('dl.about-fuji > div').forEach((d,i)=>{mk(d,d.querySelector('dt').innerHTML,d.querySelector('dd').innerHTML,KJ.about[i]||'山','Tap to turn')});
