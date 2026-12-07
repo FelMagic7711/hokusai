@@ -452,7 +452,6 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .mpanel,.mcard{border:2px solid #1c2a44;border-radius:4px;box-shadow:0 0 0 4px #fffaf0,0 0 0 5px #8a7a5c,0 6px 16px rgba(30,20,10,.14)}
 .stagebox{border:2px solid #1c2a44;box-shadow:0 0 0 4px #fffaf0,0 0 0 5px #8a7a5c,0 14px 34px rgba(30,20,10,.3);border-radius:4px}
 .mapbox{background:#a9bec6;border:11px solid #e6d8b4;border-radius:2px;box-shadow:inset 0 0 0 2px #3a3326,0 0 0 1px #b9a87c,0 8px 22px rgba(30,20,10,.22)}
-.mapbox:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,transparent calc(25% - 1px),rgba(70,50,20,.22) 25%,transparent calc(25% + 2px),transparent calc(50% - 1px),rgba(70,50,20,.22) 50%,transparent calc(50% + 2px),transparent calc(75% - 1px),rgba(70,50,20,.22) 75%,transparent calc(75% + 2px)),radial-gradient(ellipse at center,transparent 70%,rgba(90,60,20,.1))}
 .mapkey{position:absolute;right:14px;bottom:14px;z-index:3;background:#f1e6c8;border:2px solid #3a3326;padding:8px 12px 9px;font-size:13px;color:#2f2a22;pointer-events:none;min-width:150px}
 .mapkey b{display:block;font:700 15px var(--serif);letter-spacing:.08em;text-align:center;border-bottom:1.5px solid #3a3326;padding-bottom:3px;margin-bottom:5px}
 .mapkey span{display:flex;align-items:center;gap:8px;margin:3px 0}
@@ -737,9 +736,9 @@ footer a{color:var(--ink2)}
 <section class="tab" id="t-map"><div class="wrap sec">
   <span class="eyebrow">The route</span><h2>Where Hokusai stood</h2>
   <p class="sub">An approximate, hand-drawn map of the Kantō–Tōkai region: each dot is the place a view is named for. Click a dot to see that view and the line of sight to Fuji. The coastline is schematic and positions are approximate.</p>
-  <div class="legend"><span><i style="background:#b3392b"></i>Original 36</span><span><i style="background:#1d3b6e"></i>The extra 10</span><span><i style="background:#5b7fae;border:1px solid #1c2a44"></i>Mount Fuji</span></div>
+  <div class="legend"><span><i style="background:#b3392b"></i>Original 36</span><span><i style="background:#1d3b6e"></i>The extra 10</span><span><svg width="22" height="14" viewBox="0 0 72 46" style="vertical-align:-2px;margin-right:4px"><path d="M0 44 C14 41 25 25 30 8 Q36 3 42 8 C47 25 58 41 72 44Z" fill="#5877a8" stroke="#1c2a44" stroke-width="2.5"/><path d="M30 8 Q36 3 42 8 C43 11 44 14 45 17 L42 15 L40 20 L37 16 L34 21 L32 15 L29 18 C29.4 14 29.6 11 30 8Z" fill="#fff"/></svg>Mount Fuji</span></div>
   <div class="mapwrap">
-    <div class="mapbox"><div class="mapkey" aria-hidden="true"><b>MAP KEY</b><span><i style="background:#b3392b"></i>Original 36</span><span><i style="background:#1d3b6e"></i>The extra 10</span><span><i class="tri"></i>Mount Fuji</span><span><i class="rd"></i>Tōkaidō road</span></div><div class="mapcart" aria-hidden="true"><b>冨嶽三十六景</b><i>景</i></div>
+    <div class="mapbox"><div class="mapkey" aria-hidden="true"><b>MAP KEY</b><span><i style="background:#b3392b"></i>Original 36</span><span><i style="background:#1d3b6e"></i>The extra 10</span><span><svg width="26" height="16" viewBox="0 0 72 46" style="flex:none"><path d="M0 44 C14 41 25 25 30 8 Q36 3 42 8 C47 25 58 41 72 44Z" fill="#5877a8" stroke="#1c2a44" stroke-width="2.5"/><path d="M30 8 Q36 3 42 8 C43 11 44 14 45 17 L42 15 L40 20 L37 16 L34 21 L32 15 L29 18 C29.4 14 29.6 11 30 8Z" fill="#fff" stroke="#1c2a44" stroke-width="1.6"/></svg>Mount Fuji</span><span><i class="rd"></i>Tōkaidō road</span></div><div class="mapcart" aria-hidden="true"><b>冨嶽三十六景</b><i>景</i></div>
       <div class="mapctl"><button id="mz+">+</button><button id="mz-">−</button><button class="w" id="mzedo">Edo</button><button class="w" id="mzall">All</button></div>
       <svg id="map" viewBox="0 0 720 430" preserveAspectRatio="xMidYMid meet"></svg>
       <div id="maptip"></div>

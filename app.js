@@ -200,6 +200,13 @@ const KOSHU=[[35.684,139.74],[35.66,139.34],[35.67,139.07],[35.66,138.57]];
 const FUJI=[35.361,138.727];
 const pts=a=>a.map(c=>`${PX(c[1]).toFixed(1)},${PY(c[0]).toFixed(1)}`).join(' ');
 const polyLL=a=>a.map(c=>`${PX(c[0]).toFixed(1)},${PY(c[1]).toFixed(1)}`).join(' ');
+const MAPSYM=`<defs>
+<symbol id="s-pine" viewBox="0 0 12 17" overflow="visible"><path d="M5.5 12.5h1V17h-1z" fill="#6b4a2b"/><g fill="#4f7a43" stroke="#26401f" stroke-width=".6" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M6 0.5 L9.2 6 Q7.6 5.6 6 6.4 Q4.4 5.6 2.8 6 Z"/><path d="M6 3.5 L10.4 9.6 Q8.2 9 6 10 Q3.8 9 1.6 9.6 Z"/><path d="M6 6.8 L11.6 13.4 Q8.8 12.6 6 13.6 Q3.2 12.6 0.4 13.4 Z"/></g></symbol>
+<symbol id="s-pine2" viewBox="0 0 12 17" overflow="visible"><path d="M5.5 12.5h1V17h-1z" fill="#6b4a2b"/><g fill="#c8663a" stroke="#6e2f17" stroke-width=".6" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M6 0.5 L9.2 6 Q7.6 5.6 6 6.4 Q4.4 5.6 2.8 6 Z"/><path d="M6 3.5 L10.4 9.6 Q8.2 9 6 10 Q3.8 9 1.6 9.6 Z"/><path d="M6 6.8 L11.6 13.4 Q8.8 12.6 6 13.6 Q3.2 12.6 0.4 13.4 Z"/></g></symbol>
+<symbol id="s-mtn" viewBox="0 0 48 26" overflow="visible"><g stroke="#6b4a2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"><path d="M0 26 L9 10 L13 14 L22 1 L32 15 L36 11 L48 26Z" fill="#f4ead0"/><path d="M22 1 L32 15 L36 11 L48 26 L27 26 L25 17Z" fill="#dcc79a"/><path d="M9 10 L13 14 L17 26 L5 26Z" fill="#dcc79a"/><path d="M22 1 L20 9 M22 1 L24 8 M18 12 L16 20 M29 17 L31 24 M38 15 L41 22 M10 16 L9 22" fill="none" stroke-width=".8"/></g><g fill="#4f7a43" stroke="#26401f" stroke-width=".5" vector-effect="non-scaling-stroke"><path d="M14 22l2 -5l2 5z"/><path d="M33 23l2 -5l2 5z"/><path d="M40 24l1.6 -4l1.6 4z"/></g></symbol>
+<symbol id="s-wave" viewBox="0 0 34 12" overflow="visible"><g fill="none" stroke="#4d6b78" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"><path d="M1 5 q3 -5 7 -2 q-3 1 -2 3 q3 -4 7 -1 q4 3 8 0 q3 -3 7 0"/><path d="M8 10 q4 -4 8 0 t8 0 t7 -1"/></g></symbol>
+<symbol id="s-fuji" viewBox="0 0 72 46" overflow="visible"><path d="M0 44 C14 41 25 25 30 8 Q36 3 42 8 C47 25 58 41 72 44Z" fill="#5877a8" stroke="#1c2a44" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M42 8 C47 25 58 41 72 44 L58 44 C52 36 47 26 44 16Z" fill="#3d5a8c"/><path d="M12 36 q10 -3 22 -2M18 29 q8 -2 17 -2M50 33 q7 3 14 7M26 22 q5 -1 9 -1" fill="none" stroke="#8fa8cc" stroke-width=".9" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M30 8 Q36 3 42 8 C43 11 44 14 45 17 L42 15 L40 20 L37 16 L34 21 L32 15 L29 18 C29.4 14 29.6 11 30 8Z" fill="#fff" stroke="#1c2a44" stroke-width=".8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><g fill="#f7f0dc" stroke="#cdbf94" stroke-width=".7" vector-effect="non-scaling-stroke"><ellipse cx="12" cy="42" rx="12" ry="3.4"/><ellipse cx="34" cy="43" rx="14" ry="3"/><ellipse cx="58" cy="42" rx="13" ry="3.4"/></g></symbol>
+</defs>`;
 let _mapDeco=null;
 function mapDeco(){
   if(_mapDeco)return _mapDeco;
@@ -209,30 +216,30 @@ function mapDeco(){
   // inner (shrunk) test: also require the point to be a little away from the coast
   const nearCoast=(x,y)=>{let m=1e9;for(let i=0;i<poly.length;i++){const d=Math.hypot(poly[i][0]-x,poly[i][1]-y);if(d<m)m=d}return m<9};
   let sea='';
-  for(let i=0,n=0;i<1500&&n<95;i++){const x=-60+rnd()*840,y=-50+rnd()*520,k=.7+rnd()*.7;if(inside(x,y,poly))continue;n++;
-    sea+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${(4*k).toFixed(1)} ${(-5*k).toFixed(1)} ${(9*k).toFixed(1)} 0t${(9*k).toFixed(1)} 0t${(9*k).toFixed(1)} 0M${(x+6).toFixed(1)} ${(y+5).toFixed(1)}q${(4*k).toFixed(1)} ${(-5*k).toFixed(1)} ${(9*k).toFixed(1)} 0t${(9*k).toFixed(1)} 0"/>`}
+  for(let i=0,n=0;i<1500&&n<80;i++){const x=-60+rnd()*840,y=-50+rnd()*520,k=.9+rnd()*.7;if(inside(x,y,poly))continue;n++;
+    sea+=`<use href="#s-wave" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(34*k).toFixed(1)}" height="${(12*k).toFixed(1)}"/>`}
   let trees='';
-  for(let i=0,n=0;i<4000&&n<150;i++){const x=rnd()*720,y=rnd()*430;if(!inside(x,y,poly)||nearCoast(x,y))continue;n++;
-    trees+=`<path d="M${x.toFixed(1)} ${(y-4.5).toFixed(1)}l3 6h-6z"/>`;if(n%3===0)trees+=`<path d="M${(x+5).toFixed(1)} ${(y-2.5).toFixed(1)}l2.5 5h-5z"/>`}
+  const groves=[];for(let i=0;i<5000&&groves.length<34;i++){const x=rnd()*720,y=rnd()*430;if(!inside(x,y,poly)||nearCoast(x,y))continue;groves.push([x,y])}
+  groves.forEach(g=>{const m=2+Math.floor(rnd()*3);for(let j=0;j<m;j++){const x=g[0]+(rnd()-.5)*26,y=g[1]+(rnd()-.5)*16;if(!inside(x,y,poly))continue;const k=.8+rnd()*.35,id=rnd()<.14?'s-pine2':'s-pine';
+    trees+=`<use href="#${id}" x="${(x-6*k).toFixed(1)}" y="${(y-17*k).toFixed(1)}" width="${(12*k).toFixed(1)}" height="${(17*k).toFixed(1)}"/>`}});
   return _mapDeco={sea,trees}
 }
 function mapBase(){
   const lake=(lat,lon,rx,ry)=>`<ellipse cx="${PX(lon)}" cy="${PY(lat)}" rx="${rx*.815*K}" ry="${ry*K}" fill="#a9bec6" stroke="#b5654a" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
   const fx=PX(FUJI[1]),fy=PY(FUJI[0]);
-  const hill=(lon,lat,sc)=>{const x=PX(lon),y=PY(lat);return `<g fill="#f4ead0" stroke="#7a5a3c" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M${x-14*sc} ${y+7*sc} L${x-6*sc} ${y-8*sc} L${x} ${y+1*sc} L${x+5*sc} ${y-11*sc} L${x+14*sc} ${y+7*sc}Z"/><path d="M${x-6*sc} ${y-8*sc} L${x-4*sc} ${y+3*sc}M${x+5*sc} ${y-11*sc} L${x+6*sc} ${y+2*sc}" fill="none"/></g>`};
+  const hill=(lon,lat,sc)=>{const x=PX(lon),y=PY(lat);return `<use href="#s-mtn" x="${(x-24*sc*.8).toFixed(1)}" y="${(y-13*sc*.8).toFixed(1)}" width="${48*sc*.8}" height="${26*sc*.8}"/>`};
   const ship=(lon,lat,f)=>{const x=PX(lon),y=PY(lat);return `<g transform="translate(${x} ${y}) scale(${f})" stroke="#4a2f22" stroke-width=".7" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M-10 0L10 0L6 5L-6 5Z" fill="#b5654a"/><path d="M0 0V-13" fill="none"/><path d="M1 -12L1 -1L9 -1Z" fill="#f4ead0"/><path d="M-1 -9L-1 -1L-7 -1Z" fill="#f4ead0"/></g>`};
   const D=mapDeco();
-  return `<rect x="-200" y="-200" width="1200" height="900" fill="#a9bec6"/>
-  <g fill="none" stroke="#55737f" stroke-width="1.1" stroke-linecap="round" opacity=".85" vector-effect="non-scaling-stroke">${D.sea}</g>
+  return MAPSYM+`<rect x="-200" y="-200" width="1200" height="900" fill="#a9bec6"/>
+  <g opacity=".9">${D.sea}</g>
   <polygon points="${polyLL(LAND)}" fill="#efe3c4" stroke="#b5654a" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
   <polygon points="${polyLL(LAND)}" fill="none" stroke="#f7f0dc" stroke-width="1" stroke-dasharray="3 3" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".9"/>
-  <g fill="#6f9060" opacity=".85">${D.trees}</g>
+  <g>${D.trees}</g>
   ${hill(138.9,35.95,1.15)}${hill(139.15,36.15,1)}${hill(138.4,35.75,1.25)}${hill(138.05,35.5,1.35)}${hill(137.65,35.7,1.1)}${hill(138.5,36.6,1.1)}${hill(139.6,36.55,1)}${hill(139.0,36.45,.9)}${hill(137.3,36.2,1)}
   ${lake(36.05,138.08,.05,.04)}${lake(35.20,139.03,.03,.04)}${lake(35.52,138.76,.05,.015)}
   <polyline points="${pts(TOKAIDO)}" fill="none" stroke="#b3392b" stroke-width="2.2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
   <polyline points="${pts(KOSHU)}" fill="none" stroke="#8a6a2b" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-  <polygon points="${fx-19},${fy+10} ${fx},${fy-17} ${fx+19},${fy+10}" fill="#5b7fae" stroke="#1c2a44" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-  <polygon points="${fx-6.5},${fy-6} ${fx},${fy-17} ${fx+6.5},${fy-6} ${fx+3.5},${fy-8} ${fx+1},${fy-4.5} ${fx-1.5},${fy-8} ${fx-3.5},${fy-5.5}" fill="#fff"/>
+  <use href="#s-fuji" x="${fx-45}" y="${fy-46}" width="90" height="57.7"/>
   ${ship(139.55,34.95,1)}${ship(140.4,34.95,.9)}${ship(138.55,34.72,1)}${ship(137.3,34.82,.9)}${ship(139.35,35.18,.8)}${ship(140.5,35.9,.85)}
   <g fill="#23303a" stroke="#e3ecee" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-style="italic" font-size="11" text-anchor="middle">
    <text x="${PX(139.6)}" y="${PY(34.78)}">Pacific Ocean</text>
