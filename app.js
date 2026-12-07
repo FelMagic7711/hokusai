@@ -724,7 +724,7 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
 (function(){
   const root=$('#t-exhibition'); if(!root)return;
   const secs=[...root.querySelectorAll('.wrap > .sec')];
-  const EY={'Welcome to the show':'The set','A life in works':'The artist','Walk through the show':'The visit','By the numbers':'The scale','An artist of many names':'The names','Things to look for':'Look closer'};
+  const EY={'Welcome to the show':'The set','A life in works':'The artist','Walk through the show':'The visit','By the numbers':'The scale','Things to look for':'Look closer'};
   const rail=$('#rail'),prog=$('#prog');
   const chapters=[];
   secs.forEach(sec=>{const h=sec.querySelector('h2');if(!h)return;const t=h.textContent.trim();
@@ -839,7 +839,7 @@ if(/[?&]hot=edit/.test(location.search)){
   decks.forEach(d=>{
     const n=d.querySelectorAll('.fun.flip').length,cls=n>1?'pair':'',pv=d.previousElementSibling,pr=d.parentElement;
     if(pr.classList.contains('wrap-fun')){const intro=document.querySelector('.sec.intro');if(intro){split([intro],d,cls);pr.remove()}}
-    else if(pv&&pv.classList.contains('lifew')){split([pv],d,cls)}
+    else if(pv&&(pv.classList.contains('lifew')||pv.id==='tl')){split([pv],d,cls)}
     else if(pv&&pv.id==='wcomp'){const note=pv.previousElementSibling,hd=note&&note.previousElementSibling;split([hd,note,pv].filter(Boolean),d,cls)}
     else if(pv&&pv.classList.contains('numgrid')){const pb=pv.querySelector('.pixbox');if(pb){pb.classList.add('has-deck');pb.appendChild(d)}}
     else if(pr.closest('.wh')||pr.classList.contains('wh')){
@@ -849,4 +849,100 @@ if(/[?&]hot=edit/.test(location.search)){
   // emblem crops belong with the Commission step
   const li=document.querySelector('#process .steps li'),em=document.querySelector('#process .emb2');
   if(li&&em)li.appendChild(em);
+})();
+
+/* ---------------- life timeline ---------------- */
+(function(){
+  const root=document.getElementById('tl');if(!root)return;
+  const Y0=1760,Y1=1850,PX=30,X0=400,W=X0+(Y1-Y0)*PX+400,bx=y=>X0+(y-Y0)*PX;
+  const ERAS=[
+   {s:1760,e:1779,t:'Learning the trade',k:'Edo, 1760s–70s',c:'#efe6cf',b:'#b9a77a',d:'He grows up in Edo and learns the craft of the woodblock print before joining a famous studio at about nineteen.'},
+   {s:1779,e:1794,t:'Actor prints',k:'Katsukawa school',c:'#f1dcc8',b:'#c9794a',d:'In the studio of Katsukawa Shunshō he designs prints of kabuki actors, the celebrity trading cards of the day.'},
+   {s:1794,e:1810,t:'Surimono and poems',k:'on his own',c:'#e0e6dc',b:'#6f8f6a',d:'Free of the Katsukawa school, he makes <em>surimono</em> (privately commissioned prints for special occasions) and illustrates books of comic poems, and turns from portraits towards landscape.'},
+   {s:1810,e:1820,t:'Manga and manuals',k:'Taitō years',c:'#dde5ee',b:'#5d7fa8',d:'Drawing manuals (<em>etehon</em>) from 1812 and the first <em>Hokusai Manga</em> in 1814: books made to teach students and sell well.'},
+   {s:1820,e:1834,t:'Fame across Japan',k:'Iitsu years',c:'#f0d9d3',b:'#b3392b',d:'The years of the Fuji series, the waterfall tour and other landscape sets, which made him famous throughout Japan.'},
+   {s:1834,e:1849.4,t:'The old man mad about painting',k:'late masterpieces',c:'#dcd9ea',b:'#5a4f93',d:'<em>One Hundred Views of Mount Fuji</em>, big paintings, a studio fire in 1839 and a stay in the mountains at Obuse.'}
+  ];
+  const NAMES=[
+   {s:1760,e:1779,t:'Tokitarō',j:'時太郎',d:'His birth name. He is said to have grown up in Honjo, the Edo district shown in <a href="#" data-p="37">no. 37, the timberyard</a>.',img:'img/37.jpg',cap:'Honjo timberyard, no. 37'},
+   {s:1779,e:1795,t:'Shunrō',j:'春朗',d:'The name his master Katsukawa Shunshō gave him. He signed his first published prints, of kabuki actors, with it.',img:'img/names/shunro.jpg',cap:'Kabuki actor print of 1791, signed Shunrō (春朗) at the bottom'},
+   {s:1795,e:1798,t:'Sōri',j:'宗理',d:'After leaving the Katsukawa school he worked for a time as Tawaraya Sōri, making surimono and illustrations for comic poem books. I could not find an image I can safely attribute to this name.'},
+   {s:1798,e:1810,t:'Hokusai',j:'北斎',d:'“Northern Star Studio”. He passed his old name on to a pupil in 1798 and went independent; he later added Katsushika, the district he came from, and became Katsushika Hokusai. I could not find an image I can safely attribute to the early years of this name.'},
+   {s:1810,e:1820,t:'Taitō',j:'戴斗',d:'The name he used while the <em>Hokusai Manga</em> sketchbooks began in 1814.',img:'img/names/manga.jpg',cap:'A Hokusai Manga page'},
+   {s:1820,e:1834,t:'Iitsu',j:'為一',d:'“One again”. The Fuji series is signed “Hokusai aratame Iitsu”, Hokusai changed to Iitsu.',img:'img/names/sig.jpg',cap:'Signature on the Great Wave'},
+   {s:1834,e:1849.4,t:'Gakyō Rōjin Manji',j:'画狂老人卍',d:'“Old Man Mad About Painting”, the name he took for his last years. He is said to have used around thirty names in all; treat the exact count as tradition.',img:'img/names/eisen.jpg',cap:'A portrait of Hokusai by his pupil Keisai Eisen, before 1848'}
+  ];
+  const EV=[
+   {y:1760,ap:1,l:'Born in Edo',lv:0,t:'Born in Edo',d:'Traditionally in 1760, in the city that would become Tokyo. Named Tokitarō. He is said to have grown up in Honjo, the district shown in <a href="#" data-p="37">no. 37</a>.',img:'img/37.jpg',cap:'Honjo timberyard, from the Fuji series (no. 37)'},
+   {y:1779,l:'First prints',lv:1,w:1,t:'First prints, as Shunrō',d:'He joins the studio of Katsukawa Shunshō, a leading actor-print designer, and takes the name Shunrō. His first published prints, of kabuki actors, appear in 1779.',img:'img/names/shunro.jpg',cap:'An actor print of 1791 signed Shunrō'},
+   {y:1786,ap:1,l:'Marries',lv:2,t:'First marriage',d:'During his years with Shunshō he marries. Very little is known about his first wife.',yl:'1780s'},
+   {y:1792,ap:1,l:'First wife dies',lv:3,t:'His first wife dies',d:'She dies in the early 1790s.',yl:'early 1790s'},
+   {y:1793,l:'Shunshō dies',lv:0,t:'His master dies',d:'After Shunshō dies, Hokusai starts exploring other styles, including European ones seen in imported Dutch and French copper engravings. He is soon expelled from the Katsukawa school by Shunshō’s chief disciple, Shunkō. He later said the embarrassment drove his art.'},
+   {y:1797,l:'Marries again',lv:1,t:'A second marriage',d:'He marries again, but this wife also dies after a short time. Between the two wives he had two sons and three daughters; the youngest daughter, Ei, known as Ōi, became his assistant and a painter in her own right.',more:'oi'},
+   {y:1798,l:'Goes independent',lv:2,t:'On his own',d:'He passes his old name on to a pupil and sets out as an independent artist, free of any school for the first time, as Hokusai.'},
+   {y:1804,l:'Giant Daruma',lv:3,w:1,t:'The giant Daruma',d:'At an Edo festival he is said to have painted a huge portrait of the monk Daruma, around 200 square metres, using a broom and buckets of ink. It was brilliant publicity.'},
+   {y:1814,l:'Hokusai Manga',lv:0,w:1,t:'Hokusai Manga',d:'“Manga” here means “random” or “whimsical sketches”, not modern comics. These books gathered drawings of people, animals, gods, landscapes and daily life, and worked as a drawing manual. The first volume came out in 1814; more followed, some after his death. This page shows bathers.',img:'img/car/manga.jpg',cap:'A Hokusai Manga page of bathers'},
+   {y:1820,l:'Fame grows',lv:1,t:'Fame across Japan',d:'He changes his name to Iitsu, and a period begins in which he becomes famous throughout Japan.'},
+   {y:1831,l:'Fuji series',lv:2,w:1,t:'Thirty-six Views of Mount Fuji',yl:'c. 1830–32',d:'The series in this show, begun when he was about seventy. The Great Wave made his name abroad.',img:'img/w/met.jpg',cap:'The Great Wave off Kanagawa',print:1},
+   {y:1832.6,l:'Waterfalls',lv:3,w:1,t:'A Tour of Waterfalls',yl:'c. 1832',d:'Eight prints of waterfalls in different provinces, made in the same years. Here Kirifuri Falls in Shimotsuke.',img:'img/car/falls.jpg',cap:'Kirifuri Waterfall'},
+   {y:1834.5,l:'100 Views',lv:0,w:1,t:'One Hundred Views of Mount Fuji',yl:'1834–35',d:'A different project from the colour prints: a three-volume illustrated book (the third came out later, around 1849) printed in black and grey. It shows Fuji in over a hundred small designs, from a dragon among the clouds to a view through a window. He signed it “Gakyō Rōjin Manji”.',img:'img/car/dragon.jpg',cap:'A dragon rising to Mount Fuji'},
+   {y:1839,l:'Studio fire',lv:1,t:'A fire destroys his studio',d:'A fire in 1839 destroys his studio and much of his work. By then younger artists such as Hiroshige were growing more popular.'},
+   {y:1843,ap:1,l:'To Obuse',lv:2,t:'To the mountains at Obuse',yl:'c. 1843, aged 83',d:'At about 83 he travels to Obuse in Shinano at the invitation of a wealthy farmer, and stays for several years, painting masterpieces including the Masculine and Feminine Waves.'},
+   {y:1849,l:'Dies, about 89',lv:3,rt:1,t:'His last years',yl:'10 May 1849',d:'He dies in Edo aged about 89. He is said to have wished for ten more years, or five, to become a true painter.'}
+  ];
+  const OI={t:'Ōi, his daughter',yl:'later years',d:'Katsushika Ōi (葛飾応為) was a painter in her own right and worked in his studio in his last decades. Scholars are now reassessing how far she shaped his late work. Her best-known painting, <em>Night Scene in the Yoshiwara</em>, is shown here, with its lantern light and deep shadows.',img:'img/car/oi.jpg',cap:'Night Scene in the Yoshiwara, by Ōi'};
+  const eraAt=y=>ERAS.find(e=>y>=e.s&&y<e.e)||ERAS[ERAS.length-1],nameAt=y=>NAMES.find(e=>y>=e.s&&y<e.e)||NAMES[NAMES.length-1];
+  let h='<div class="tlbar"><div class="tlread"><b id="tly">1760</b><span id="tla"></span><span class="tlg" id="tln"></span></div><div class="tlbtn"><button id="tlp">‹ Earlier</button><button id="tlx">Later ›</button><button id="tlf">Fuji series</button></div></div>';
+  h+='<div class="tlw"><div class="tls" id="tls" tabindex="0" aria-label="Hokusai timeline, scroll sideways"><div class="tlt" style="width:'+W+'px">';
+  h+='<div class="tll tle"><span class="tlab">Work</span>'+ERAS.map((e,i)=>`<button class="tlbar2" data-e="${i}" style="left:${bx(e.s)}px;width:${(e.e-e.s)*PX-4}px;--c:${e.c};--b:${e.b}"><b>${e.t}</b><small>${e.k}</small></button>`).join('')+'</div>';
+  h+='<div class="tll tlv"><span class="tlab">Life</span><div class="tlax" style="left:0;width:'+W+'px"></div>';
+  for(let y=1760;y<=1850;y+=10)h+=`<div class="tltk" style="left:${bx(y)}px"><i>${y}</i></div>`;
+  h+=EV.map((v,i)=>{const lvTop=[8,34,128,152][v.lv],above=v.lv<2,stemT=above?lvTop+20:96,stemH=above?(88-lvTop-20):(lvTop-96);
+    return `<button class="tlm ${v.w?'w':''} ${v.ap?'ap':''} ${v.rt?'rt':''}" data-v="${i}" style="left:${bx(v.y)}px" aria-label="${v.l}, ${v.yl||Math.round(v.y)}"><span class="stem" style="top:${stemT}px;height:${stemH}px"></span><span class="dot"></span><span class="lb" style="top:${lvTop}px">${v.l}</span></button>`}).join('')+'</div>';
+  h+='<div class="tll tln"><span class="tlab">Names</span>'+NAMES.map((e,i)=>`<button class="tlbar2" data-n="${i}" style="left:${bx(e.s)}px;width:${(e.e-e.s)*PX-4}px"><b>${e.t}</b><small>${e.j}</small></button>`).join('')+'</div>';
+  h+='</div></div><div class="tlhead"></div></div>';
+  h+='<div class="tld" id="tld"></div><div class="tl-key"><span><i></i>Life event</span><span><i class="w"></i>Work</span><span><i class="a"></i>Approximate date</span><span>Drag, scroll sideways or use the buttons. Dates for early life are traditional or approximate.</span></div>';
+  root.innerHTML=h;
+  const sc=root.querySelector('#tls'),det=root.querySelector('#tld');let cur=-1,lock=false;
+  function show(o,chips){
+    const img=o.img?`<figure><img src="${o.img}" alt="${o.cap||''}" loading="lazy"><figcaption>${o.cap||''}</figcaption></figure>`:'';
+    det.className='tld'+(o.img?'':' noimg');
+    det.innerHTML=img+`<div><div class="tky">${o.yl||''}</div><h3>${o.t}</h3><p>${o.d}</p>${chips||''}</div>`;
+    if(typeof glossify==='function')glossify(det)}
+  const cc=(y)=>{const e=eraAt(y),n=nameAt(y);return `<div class="tlc"><button data-je="${ERAS.indexOf(e)}">Work era: ${e.t}</button><button data-jn="${NAMES.indexOf(n)}">Name then: ${n.t}</button></div>`};
+  function showEv(i,go){
+    cur=i;const v=EV[i];
+    root.querySelectorAll('.tlm').forEach((b,j)=>b.classList.toggle('on',j===i));
+    const age=Math.round(v.y)-1760;
+    let ch=cc(v.y);if(v.print)ch=ch.replace('</div>','<a href="#" data-p="1">Open the Great Wave</a></div>');if(v.more==='oi')ch=ch.replace('</div>','<button data-oi="1">More on Ōi</button></div>');
+    show(Object.assign({},v,{yl:(v.yl||Math.round(v.y))+(age>0&&!/aged/.test(v.yl||'')?' · age '+age:'')}),ch);
+    if(go)goTo(v.y)}
+  function goTo(y){lock=true;sc.scrollTo({left:bx(y)-sc.clientWidth/2,behavior:'smooth'});setTimeout(()=>{lock=false;upd()},650)}
+  function yearNow(){const y=Y0+(sc.scrollLeft+sc.clientWidth/2-X0)/PX;return Math.max(Y0,Math.min(1849.4,y))}
+  function upd(){
+    const y=yearNow(),e=eraAt(y),n=nameAt(y);
+    root.querySelector('#tly').textContent=Math.round(y);root.querySelector('#tla').textContent='age '+Math.max(0,Math.round(y)-1760);root.querySelector('#tln').textContent='working as '+n.t+' · '+e.t;
+    root.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',ERAS[b.dataset.e]===e));
+    root.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',NAMES[b.dataset.n]===n));
+  }
+  let tmr;sc.addEventListener('scroll',()=>{upd();if(lock)return;clearTimeout(tmr);tmr=setTimeout(()=>{const y=yearNow();let bi=-1,bd=1.8;EV.forEach((v,i)=>{const d=Math.abs(v.y-y);if(d<bd){bd=d;bi=i}});if(bi>=0&&bi!==cur)showEv(bi,false)},220)});
+  root.addEventListener('click',e=>{
+    const v=e.target.closest('.tlm');if(v){showEv(+v.dataset.v,true);return}
+    const era=e.target.closest('[data-e]'),nm=e.target.closest('[data-n]');
+    if(era){const o=ERAS[era.dataset.e];show({t:o.t,yl:Math.round(o.s)+'–'+Math.round(o.e),d:o.d},null);cur=-1;root.querySelectorAll('.tlm').forEach(b=>b.classList.remove('on'));goTo((o.s+o.e)/2);return}
+    if(nm){const o=NAMES[nm.dataset.n];show({t:o.t+' ('+o.j+')',yl:'Name, '+Math.round(o.s)+'–'+(o.e>1849?'1849':Math.round(o.e)),d:o.d,img:o.img,cap:o.cap},null);cur=-1;root.querySelectorAll('.tlm').forEach(b=>b.classList.remove('on'));goTo((o.s+Math.min(o.e,1849))/2);return}
+    const je=e.target.closest('[data-je]'),jn=e.target.closest('[data-jn]');
+    if(je){const o=ERAS[je.dataset.je];show({t:o.t,yl:Math.round(o.s)+'–'+Math.round(o.e),d:o.d},null);goTo((o.s+o.e)/2);return}
+    if(jn){const o=NAMES[jn.dataset.jn];show({t:o.t+' ('+o.j+')',yl:'Name',d:o.d,img:o.img,cap:o.cap},null);goTo((o.s+Math.min(o.e,1849))/2);return}
+    if(e.target.closest('[data-oi]')){show(OI,'');return}
+  });
+  root.querySelector('#tlp').onclick=()=>{const y=yearNow();let i=-1;EV.forEach((v,j)=>{if(v.y<y-.4)i=j});showEv(i<0?0:i,true)};
+  root.querySelector('#tlx').onclick=()=>{const y=yearNow();let i=EV.findIndex(v=>v.y>y+.4);showEv(i<0?EV.length-1:i,true)};
+  root.querySelector('#tlf').onclick=()=>showEv(EV.findIndex(v=>v.print),true);
+  sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){sc.scrollBy({left:140,behavior:'smooth'});e.preventDefault()}if(e.key==='ArrowLeft'){sc.scrollBy({left:-140,behavior:'smooth'});e.preventDefault()}});
+  // mouse drag to pan
+  let dn=null;sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button'))return;dn={x:e.clientX,l:sc.scrollLeft};sc.classList.add('drag')});
+  addEventListener('pointermove',e=>{if(dn)sc.scrollLeft=dn.l-(e.clientX-dn.x)});
+  addEventListener('pointerup',()=>{dn=null;sc.classList.remove('drag')});
+  showEv(0,false);upd();sc.scrollLeft=0;
 })();

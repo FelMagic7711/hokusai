@@ -323,6 +323,46 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 @media(max-width:900px){.introrow{grid-template-columns:1fr}.wh{flex-wrap:wrap}.wh .deck.in{margin:10px 0 0}}
 .deck{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start;margin:22px 0;padding:8px 16px 10px;background:rgba(38,64,111,.06);border-radius:12px}
 
+
+/* life timeline */
+.tl{margin:14px 0 4px;background:#fffaf0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tlbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#1c2a44;color:#f4ecd6}
+.tlread{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:15px}.tlread b{font-family:var(--serif);font-size:24px;color:#fff;min-width:3.2ch}
+.tlread span{opacity:.85}.tlread .tlg{border-left:1px solid rgba(255,255,255,.3);padding-left:10px}
+.tlbtn{display:flex;gap:6px}.tlbtn button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer}
+.tlbtn button:hover{background:rgba(255,255,255,.25)}
+.tlw{position:relative}
+.tls{overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;outline:none;-webkit-overflow-scrolling:touch}.tls.drag{cursor:grabbing;user-select:none}
+.tlt{position:relative}
+.tll{position:relative;border-bottom:1px dashed var(--line)}
+.tle{height:92px}.tlv{height:178px;background:linear-gradient(#fffaf0,#fbf2de)}.tln{height:84px;border-bottom:0}
+.tlab{position:sticky;left:8px;z-index:4;display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);background:rgba(255,250,240,.9);padding:2px 8px;border-radius:99px;margin:6px 0 0 8px}
+.tlbar2{position:absolute;top:30px;bottom:8px;border:0;border-radius:8px;padding:7px 10px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;font-size:14px;line-height:1.25;overflow:hidden;transition:background .25s,box-shadow .25s,transform .25s}
+.tle .tlbar2{background:var(--c);border-left:4px solid var(--b)}.tle .tlbar2 b{display:block;font-family:var(--serif);font-size:15px}.tle .tlbar2 small{font-size:12.5px;color:var(--ink2)}
+.tln .tlbar2{background:#26406f;color:#f6eed8;border-left:4px solid var(--beni)}.tln .tlbar2 b{display:block;font-family:var(--serif);font-size:17px;white-space:nowrap}.tln .tlbar2 small{opacity:.8;font-size:12.5px;white-space:nowrap}
+.tlbar2.on{box-shadow:0 0 0 3px var(--beni);transform:translateY(-2px)}
+.tlbar2:hover{filter:brightness(1.06)}
+.tlax{position:absolute;left:0;right:0;top:88px;height:2px;background:#8a7a5c}
+.tltk{position:absolute;top:84px;width:1px;height:10px;background:#8a7a5c}.tltk i{position:absolute;top:22px;left:-18px;width:36px;text-align:center;font:600 12px var(--sans,inherit);font-style:normal;color:var(--soft)}
+.tlm{position:absolute;top:0;height:178px;width:0;border:0;background:none;padding:0;cursor:pointer}
+.tlm .dot{position:absolute;left:-8px;top:81px;width:16px;height:16px;border-radius:50%;background:var(--beni);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}
+.tlm.w .dot{background:#1d3b6e;border-radius:3px;transform:rotate(45deg)}
+.tlm.ap .dot{background:#fff;border:3px solid var(--beni)}.tlm.w.ap .dot{border-color:#1d3b6e}
+.tlm .stem{position:absolute;left:-1px;width:2px;background:rgba(138,122,92,.5)}
+.tlm .lb{position:absolute;left:6px;white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--ink);background:rgba(255,250,240,.92);padding:1px 6px 1px 4px;border-radius:4px;text-align:left}
+.tlm.rt .lb{left:auto;right:6px;text-align:right}
+.tlm.on .dot{transform:scale(1.35)}.tlm.w.on .dot{transform:rotate(45deg) scale(1.35)}.tlm.on .lb{color:var(--beni)}
+.tlm:focus-visible .dot{outline:3px solid var(--beni);outline-offset:2px}
+.tlhead{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:2px solid var(--beni);pointer-events:none;z-index:5;opacity:.8}
+.tlhead:before{content:"";position:absolute;left:-7px;top:-1px;border:6px solid transparent;border-top:8px solid var(--beni);border-bottom:0}
+.tld{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 18px;border-top:1px solid var(--line);min-height:150px;background:#fffaf0}
+.tld.noimg{grid-template-columns:1fr}
+.tld figure{margin:0;width:190px}.tld img{width:100%;max-height:200px;object-fit:cover;object-position:top;border-radius:4px;display:block;border:1px solid var(--line)}.tld figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+.tld .tky{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--beni);font-weight:700}
+.tld h3{font-family:var(--serif);font-size:22px;margin:2px 0 6px}.tld p{margin:0 0 8px;font-size:15.5px}
+.tld .tlc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tld .tlc button,.tld .tlc a{border:1.5px solid var(--ink2);background:#fff;border-radius:99px;padding:3px 11px;font-size:13.5px;cursor:pointer;color:var(--ink);text-decoration:none}
+.tl-key{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);padding:8px 14px;border-top:1px solid var(--line);background:#fbf5e6}.tl-key i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;background:var(--beni);border-radius:50%}.tl-key i.w{background:#1d3b6e;border-radius:2px;transform:rotate(45deg)}.tl-key i.a{background:#fff;border:2px solid var(--beni)}
+@media(max-width:700px){.tld{grid-template-columns:1fr}.tld figure{width:100%;max-width:260px}.tlread b{font-size:21px}}
 /* margin layout: cards sit beside the content on wide screens */
 .split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px;align-items:start;margin:8px 0}
 
@@ -460,17 +500,9 @@ footer a{color:var(--ink2)}
 
     <div class="sec" style="padding-top:8px">
       <h2>A life in works</h2>
-      <p class="sub">Born in Edo in 1760 and working until he died in 1849, Hokusai spent seventy years drawing. The Fuji series came when he was in his seventies.</p>
+      <p class="sub">Born in Edo in 1760 and working until he died in 1849, Hokusai spent seventy years drawing, and changed his name along the way. Slide through his life: eras of work on top, life events in the middle, and the names he used below.</p>
       <div class="lifehero"><img src="img/names/self.jpg" alt="Hokusai, self-portrait as an old man"><div><div class="hbj" aria-hidden="true">葛飾北斎</div><div class="hbn">Katsushika Hokusai</div><div class="hbd">born Edo 1760 · died Edo 1849</div><p>Painter, print designer and book illustrator, and a man who kept changing his name. This is the story of the seventy years it took to get to Fuji.</p></div></div>
-      <div class="lifew">
-        <div class="lf"><span class="ly">c. 1778</span><b>Apprentice</b><p>Joins the studio of Katsukawa Shunshō, a leading actor-print designer, and learns the craft of the woodblock print. After Shunshō died in 1793 he left the school and went his own way.</p></div>
-        <div class="lf"><img loading="lazy" src="img/car/manga.jpg" alt="A Hokusai Manga page of figures bathing"><span class="ly">from 1814</span><b>Hokusai Manga</b><p>“Manga” here means “random” or “whimsical sketches”, not modern comics. These books gathered drawings of people, animals, gods, landscapes and daily life, and worked as a drawing manual for pupils and artists. The first volume came out in 1814 and further volumes followed, some after his death. This page shows bathers.</p></div>
-        <div class="lf"><img loading="lazy" src="img/w/met.jpg" alt="The Great Wave off Kanagawa"><span class="ly">c. 1830–32</span><b>Thirty-six Views of Mount Fuji</b><p>The series in this show, begun when he was about seventy. The Great Wave made his name abroad.</p></div>
-        <div class="lf"><img loading="lazy" src="img/car/falls.jpg" alt="Kirifuri Waterfall, from A Tour of Waterfalls in Various Provinces"><span class="ly">c. 1832</span><b>A Tour of Waterfalls</b><p>Eight prints of waterfalls in different provinces, made in the same years. Here Kirifuri Falls in Shimotsuke.</p></div>
-        <div class="lf"><img loading="lazy" src="img/car/dragon.jpg" alt="A dragon rising to Mount Fuji, from One Hundred Views of Mount Fuji"><span class="ly">1834–35</span><b>One Hundred Views of Mount Fuji</b><p>A different project from the colour prints: a three-volume illustrated book (the third came out later, around 1849) printed in black and grey. It shows Fuji in over a hundred small designs, from a dragon among the clouds to a view through a window. He signed it “Gakyō Rōjin Manji”, “old man mad about painting”.</p></div>
-        <div class="lf"><img loading="lazy" src="img/car/oi.jpg" alt="Night Scene in the Yoshiwara, by Katsushika Ōi"><span class="ly">his daughter</span><b>Ōi</b><p>Katsushika Ōi (葛飾応為) was a painter in her own right and worked in his studio in his last decades. Scholars are now reassessing how far she shaped his late work. Her best-known painting, <em>Night Scene in the Yoshiwara</em>, is shown here, with its lantern light and deep shadows.</p></div>
-        <div class="lf"><span class="ly">1849</span><b>Last years</b><p>He is said to have wished for ten more years, or five, to become a true painter. He died in Edo aged about 89.</p></div>
-      </div>
+      <div class="tl" id="tl"></div>
       <aside class="fun" data-t="A late bloomer"><span class="fi">Did you know?</span><p>Hokusai was about seventy when the Fuji prints appeared (born 1760, series c. 1830–32), and about 89 when he died in 1849. He is said to have called everything before seventy “not worth bothering about”.</p></aside>
       <aside class="fun" data-t="Names, and ninety homes"><span class="fi">Did you know?</span><p>Hokusai is said to have used around thirty different names and to have moved house about ninety times, often because he could not be bothered to clean. The usual story says he signed the Fuji series “Hokusai aratame Iitsu”, “Hokusai, changed to Iitsu”. Treat the exact counts as tradition, not record.</p></aside>
     </div>
@@ -562,21 +594,6 @@ footer a{color:var(--ink2)}
         <div class="num pixbox"><div class="pix" id="pix" aria-hidden="true"></div><span>One design printed 8,000 times: each square stands for 80 sheets. Illustration only. Bristol Museums says a print cost about as much as a large meal, so they could be sold in huge numbers.</span></div>
       </div>
       <aside class="fun" data-t="Painting v. prints"><span class="fi">Did you know?</span><p>In Edo, painting ranked above printmaking. A print was a commercial product, made by a team of designer, carver and printer and sold by a publisher, while paintings were one-off works for wealthier patrons. Hokusai made both, and in old age signed himself “old man mad about painting”.</p></aside>
-    </div>
-
-    <div class="sec" style="padding-top:8px">
-      <h2>An artist of many names</h2>
-      <p class="sub">Hokusai changed his name over thirty times, usually when his style or his life changed. Here are the main ones. The pictures are the best I could find, from late in his life or just after; I don't know of any portrait of him as a young man.</p>
-      <div class="namerow">
-        <div class="nm"><div class="ny">b. 1760</div><b>Tokitarō</b><span>birth name; born in Edo</span><img src="img/37.jpg" alt="Honjo timberyard" loading="lazy"><small>Honjo, the district of Edo where he is said to have grown up (no. 37)</small></div>
-        <div class="nm"><div class="ny">1779</div><b>Shunrō</b><span>first master, the actor-print painter Katsukawa Shunshō</span><img src="img/names/shunro.jpg" alt="Actor print signed Shunrō" loading="lazy"><small>Kabuki actor print of 1791, signed Shunrō (春朗) at the bottom</small></div>
-        <div class="nm"><div class="ny">c.1795</div><b>Sōri</b><span>after leaving the Katsukawa school</span><small>Name used from about 1795 after he left the Katsukawa school. I couldn't find an image I can safely attribute to this period.</small></div>
-        <div class="nm"><div class="ny">1798</div><b>Hokusai</b><span>“Northern Star Studio”</span><small>I couldn't find an image I can safely attribute to the early years of this name.</small></div>
-        <div class="nm"><div class="ny">1811–20</div><b>Taitō</b><span>the Manga sketchbooks began in 1814</span><img src="img/names/manga.jpg" alt="A page from the Hokusai Manga" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='none'"><small>Hokusai Manga page</small></div>
-        <div class="nm on"><div class="ny">1820–34</div><b>Iitsu</b><span>the Fuji series is signed this way</span><img src="img/names/sig.jpg" alt="Signature on the Great Wave" loading="lazy"><small>Signature on the Great Wave</small></div>
-        <div class="nm"><div class="ny">1834 on</div><b>Gakyō Rōjin Manji</b><span>“Old Man Mad About Painting”</span><img src="img/names/self.jpg" alt="Self-portrait as an old man" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='none'"><small>Self-portrait as an old man</small></div>
-        <div class="nm"><div class="ny">before 1848</div><b>As others saw him</b><span>a portrait by his pupil Keisai Eisen</span><img src="img/names/eisen.jpg" alt="Portrait of Hokusai by Keisai Eisen" loading="lazy"></div>
-      </div>
     </div>
 
     <div class="sec" style="padding-top:8px">
