@@ -59,21 +59,24 @@ const vhot=document.createElement('div');vhot.id='vhot';stage.appendChild(vhot);
 function hotList(){return V.kind==='print'&&V.items[V.i]?(typeof HOT!=='undefined'&&HOT[V.items[V.i].p.n])||[]:[]}
 function placeHot(){
   const hs=hotList();
-  if(vhot.dataset.k!==String(V.i)+V.kind){vhot.dataset.k=String(V.i)+V.kind;vhot.innerHTML=hs.map((h,i)=>`<button class="hot" data-h="${i}" aria-label="${h.t}"><i></i></button>`).join('')}
-  vhot.querySelectorAll('.hot').forEach((b,i)=>{const h=hs[i];b.style.left=(V.tx+h.x*V.iw*V.s)+'px';b.style.top=(V.ty+h.y*V.ih*V.s)+'px'});
+  if(vhot.dataset.k!==String(V.i)+V.kind){vhot.dataset.k=String(V.i)+V.kind;vhot.textContent='';HOTI=-1;const lb=$('#vlook');lb.style.display=hs.length?'':'none';lb.textContent='◎ Look closer'}
+  const h=hs[HOTI];if(!h){vhot.textContent='';return}
+  if(!vhot.firstChild)vhot.innerHTML='<div class="hot"><i></i></div>';
+  const b=vhot.firstChild;b.style.left=(V.tx+h.x*V.iw*V.s)+'px';b.style.top=(V.ty+h.y*V.ih*V.s)+'px';
 }
+let HOTI=-1;
+function hotClear(){HOTI=-1;vhot.textContent='';$('#hcap').classList.remove('on');$$('#vside .lc button').forEach(b=>b.classList.remove('on'));const lb=$('#vlook');if(lb)lb.textContent='◎ Look closer'}
 function hotGo(i){
-  const h=hotList()[i];if(!h)return;
+  const h=hotList()[i];if(!h)return;HOTI=i;const lb=$('#vlook');lb.textContent='◎ Next detail ('+(i+1)+'/'+hotList().length+')';
   const W=stage.clientWidth,H=stage.clientHeight,ns=Math.min(V.fit*7,V.fit*h.z);
-  const tx=W/2-h.x*V.iw*ns,ty=H*.42-h.y*V.ih*ns,t0=performance.now(),a={s:V.s,x:V.tx,y:V.ty};
+  const cl=(v,len,box)=>len>=box?Math.min(0,Math.max(box-len,v)):(box-len)/2,tx=cl(W/2-h.x*V.iw*ns,V.iw*ns,W),ty=cl(H*.42-h.y*V.ih*ns,V.ih*ns,H),t0=performance.now(),a={s:V.s,x:V.tx,y:V.ty};
   stage.classList.add('anim');
   (function f(now){const u=Math.min(1,(now-t0)/650),e=1-Math.pow(1-u,3);V.s=a.s+(ns-a.s)*e;V.tx=a.x+(tx-a.x)*e;V.ty=a.y+(ty-a.y)*e;applyT();if(u<1)requestAnimationFrame(f);else stage.classList.remove('anim')})(t0);
   const c=$('#hcap');c.innerHTML=`<b>${h.t}</b><span>${h.d}</span><button aria-label="Close">✕</button>`;c.classList.add('on');
-  c.querySelector('button').onclick=()=>c.classList.remove('on');
+  c.querySelector('button').onclick=()=>hotClear();
   $$('#vside .lc button').forEach((b,j)=>b.classList.toggle('on',j===i));
 }
-vhot.addEventListener('click',e=>{const b=e.target.closest('.hot');if(b){e.stopPropagation();hotGo(+b.dataset.h)}});
-vhot.addEventListener('pointerdown',e=>{if(e.target.closest('.hot'))e.stopPropagation()});
+$('#vlook').onclick=()=>{const n=hotList().length;if(n)hotGo((HOTI+1)%n)};
 function fitView(){
   const W=stage.clientWidth,H=stage.clientHeight; if(!V.iw)return;
   V.fit=Math.min(W/V.iw,H/V.ih)*.94; V.s=V.fit; V.tx=(W-V.iw*V.s)/2; V.ty=(H-V.ih*V.s)/2; applyT();
@@ -160,7 +163,7 @@ function renderSide(){
 $('#vclose').onclick=closeViewer; $('#vprev').onclick=()=>showItem(V.i-1); $('#vnext').onclick=()=>showItem(V.i+1);
 $('#vzi').onclick=()=>zoomAt(1.5,stage.clientWidth/2,stage.clientHeight/2);
 $('#vzo').onclick=()=>zoomAt(1/1.5,stage.clientWidth/2,stage.clientHeight/2);
-$('#vfit').onclick=fitView;
+$('#vfit').onclick=()=>{hotClear();fitView()};
 window.addEventListener('keydown',e=>{
   if(!V.on)return;
   if(e.key==='Escape')closeViewer(); else if(e.key==='ArrowLeft')showItem(V.i-1); else if(e.key==='ArrowRight')showItem(V.i+1);

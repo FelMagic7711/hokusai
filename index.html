@@ -108,8 +108,8 @@ section.tab.on{display:block}
 #gtip{position:fixed;z-index:200;max-width:260px;background:#1f1812;color:#fff;font-size:14px;line-height:1.4;padding:9px 12px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .15s}
 #gtip.on{opacity:1}#gtip b{display:block;margin-bottom:2px}
 #vhot{position:absolute;inset:0;pointer-events:none}
-.hot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto}
-.hot i{position:absolute;inset:8px;border-radius:50%;background:var(--beni);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.hot{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none}
+.hot i{position:absolute;inset:6px;border-radius:50%;border:3px solid var(--beni);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 1px 6px rgba(0,0,0,.5)}
 .hot i:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--beni);opacity:.7;animation:hp 1.8s ease-out infinite}
 @keyframes hp{from{transform:scale(.5);opacity:.9}to{transform:scale(1.25);opacity:0}}
 #hcap{position:absolute;left:50%;bottom:64px;transform:translate(-50%,10px);width:min(420px,86%);background:rgba(20,14,8,.9);color:#fff;border-radius:10px;padding:12px 38px 12px 14px;font-size:15px;line-height:1.45;opacity:0;pointer-events:none;transition:.25s}
@@ -670,7 +670,7 @@ footer a{color:var(--ink2)}
     <button class="vclose" id="vclose" aria-label="Close">✕</button>
     <button class="vnav l" id="vprev" aria-label="Previous">‹</button>
     <button class="vnav r" id="vnext" aria-label="Next">›</button>
-    <div class="vbar"><button id="vzo" aria-label="Zoom out">−</button><button id="vfit" aria-label="Fit" style="font-size:15px;width:auto;padding:0 12px;border-radius:99px">Fit</button><button id="vzi" aria-label="Zoom in">+</button></div>
+    <div class="vbar"><button id="vzo" aria-label="Zoom out">−</button><button id="vfit" aria-label="Fit" style="font-size:15px;width:auto;padding:0 12px;border-radius:99px">Fit</button><button id="vzi" aria-label="Zoom in">+</button><button id="vlook" style="display:none;font-size:15px;width:auto;padding:0 14px;border-radius:99px;white-space:nowrap">◎ Look closer</button></div>
   </div>
   <aside id="vside"></aside>
 </div>
