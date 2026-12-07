@@ -421,11 +421,43 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .pixbox .pix{grid-template-columns:repeat(10,1fr);gap:9px;max-width:none}
 .pixbox .pix i{aspect-ratio:1;display:block;border-radius:3px;background:radial-gradient(circle,var(--prussian) 0 36%,transparent 42%) 0 0/10% 10%,#f4ecd6;box-shadow:0 0 0 1px #cfc4a6;opacity:.1;transition:opacity .25s;transition-delay:var(--d,0ms)}
 .pixbox.in .pix i{opacity:1}
-.pixbox .pix i.d1{box-shadow:0 0 0 2px var(--beni)}
+.pixwrap{position:relative;padding-top:38px}
+.pixbr{position:absolute;left:0;top:0;height:34px;width:calc((100% - 81px)/10*2 + 9px)}
+.pixbr i{position:absolute;left:0;right:0;bottom:4px;height:12px;border:2px solid var(--beni);border-bottom:0;border-radius:3px 3px 0 0}
+.pixbr span{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;font-weight:700;color:var(--beni)}
+@media(max-width:560px){.pixwrap{padding-top:50px}.pixbr span{white-space:normal;width:230px}}
 .pixkey{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--soft);margin:2px 0 6px}
 .pixkey span{display:inline-flex;align-items:center;gap:7px}
 .pixkey i{display:inline-block;background:radial-gradient(circle,var(--prussian) 0 36%,transparent 42%) 0 0/10% 10%,#f4ecd6;box-shadow:0 0 0 1px #cfc4a6;border-radius:2px}
-.pixkey .k1{width:9px;height:9px;background:var(--prussian);border-radius:50%;box-shadow:none}.pixkey .k100{width:26px;height:26px}.pixkey .kd{box-shadow:0 0 0 2px var(--beni);width:26px;height:26px;margin-right:2px}
+.pixkey .k1{width:9px;height:9px;background:var(--prussian);border-radius:50%;box-shadow:none}.pixkey .k100{width:26px;height:26px}
+/* the show page breathes: more air between sections, a thread to follow, the ones out of focus fade */
+@media(min-width:700px){
+#t-exhibition .sec{position:relative;margin-top:120px;transition:opacity .5s ease}
+#t-exhibition .sec.intro{margin-top:40px}
+#t-exhibition .sec:not(.intro):before{content:"";position:absolute;left:50%;top:-104px;height:92px;width:2px;margin-left:-1px;background:linear-gradient(rgba(179,57,43,0),var(--beni) 70%);pointer-events:none}
+#t-exhibition .sec:not(.intro):after{content:"";position:absolute;left:50%;top:-14px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--beni);box-shadow:0 0 0 4px var(--paper);pointer-events:none}
+}
+/* all-46 grid hung on the wall */
+#t-prints .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:36px 28px;padding:30px 26px 38px;border-radius:6px;overflow:hidden;background:radial-gradient(ellipse 80% 30% at 50% -4%,rgba(255,255,255,.3),transparent 70%),#8fa7a8;box-shadow:inset 0 0 40px rgba(40,60,62,.25),0 3px 10px rgba(30,20,10,.2)}
+#t-prints .card{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+#t-prints .card:hover{transform:translateY(-4px);box-shadow:none}
+#t-prints .card .ph{box-sizing:border-box;padding:16px 18px;background:#f4efe2;border:5px solid #dcc08f;border-radius:0;box-shadow:0 8px 14px rgba(30,50,52,.35),inset 0 0 0 1px #e2d9c0,0 0 0 1px #b99c68}
+#t-prints .card img{object-fit:contain}
+#t-prints .card .no{left:-8px;top:12px;z-index:2;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+#t-prints .card .star{top:10px;right:10px;z-index:2}
+#t-prints .card .pt{width:80%;margin:12px 0 0 auto;padding:7px 10px 8px;background:#fff;box-shadow:0 2px 5px rgba(30,50,52,.3);color:#111}
+#t-prints .card h4{margin:0;font-family:inherit;font-style:italic;text-transform:uppercase;font-size:12.5px;letter-spacing:.01em;line-height:1.3}
+#t-prints .card .jpt{margin:2px 0 0;color:#333;font-size:13px}
+/* a little ukiyo-e on the other tabs */
+.mpanel,.mcard{border:2px solid #1c2a44;border-radius:4px;box-shadow:0 0 0 4px #fffaf0,0 0 0 5px #8a7a5c,0 6px 16px rgba(30,20,10,.14)}
+.stagebox{border:2px solid #1c2a44;box-shadow:0 0 0 4px #fffaf0,0 0 0 5px #8a7a5c,0 14px 34px rgba(30,20,10,.3);border-radius:4px}
+.mapbox{background:#b9cfd6;border:3px solid #1c2a44;border-radius:3px;box-shadow:0 0 0 4px #fffaf0,0 0 0 5px #8a7a5c,0 8px 22px rgba(30,20,10,.18)}
+.mapctl button{background:#f7f0dc;border:1.5px solid #1c2a44;border-radius:3px;color:#1c2a44}
+.mk circle{stroke:#f7f0dc}
+.mapcart{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;gap:7px;align-items:flex-start;background:#f7f0dc;border:2px solid var(--beni);padding:8px 6px;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.mapcart b{writing-mode:vertical-rl;font:700 15px/1.1 var(--serif);color:#1c2a44;letter-spacing:.14em}
+.mapcart i{font-style:normal;background:var(--beni);color:#fff;width:22px;height:22px;display:grid;place-items:center;font:700 14px/1 var(--serif);border-radius:2px;margin-top:2px}
+.tab>.wrap.sec>h2{position:relative}
 /* margin layout: cards sit beside the content on wide screens */
 .split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px;align-items:start;margin:8px 0}
 
@@ -434,9 +466,9 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 @media(min-width:1100px){.sp-side{position:sticky;top:76px}}
 @media(max-width:1099px){.split,.split.pair{display:block}.split .sp-side{margin-top:14px}}
 .pixbox.has-deck{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto auto auto 1fr;gap:12px 28px;align-items:start}
-.pixbox.has-deck>.pixkey{grid-column:1;grid-row:3}.pixbox.has-deck>.pixhd{grid-column:1;grid-row:1}.pixbox.has-deck>.pix{grid-column:1;grid-row:2;max-width:none;flex:none}.pixbox.has-deck>span:last-of-type{grid-column:1;grid-row:4}
+.pixbox.has-deck>.pixkey{grid-column:1;grid-row:3}.pixbox.has-deck>.pixhd{grid-column:1;grid-row:1}.pixbox.has-deck>.pixwrap{grid-column:1;grid-row:2}.pixbox.has-deck .pix{max-width:none;flex:none}.pixbox.has-deck>span:last-of-type{grid-column:1;grid-row:4}
 .pixbox.has-deck>.deck{grid-column:2;grid-row:1/5;margin:0}
-@media(max-width:1099px){.pixbox.has-deck{display:flex}.pixbox.has-deck>.pixhd,.pixbox.has-deck>.pix,.pixbox.has-deck>.pixkey{flex:1 1 100%;width:100%}}
+@media(max-width:1099px){.pixbox.has-deck{display:flex}.pixbox.has-deck>.pixhd,.pixbox.has-deck>.pixwrap,.pixbox.has-deck>.pixkey{flex:1 1 100%;width:100%}}
 #process .two{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
 #process .two>div:last-child{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:6px 20px 18px;position:sticky;top:76px}
 #process .two>div:last-child h2{font-size:24px}
@@ -651,10 +683,10 @@ footer a{color:var(--ink2)}
       <p class="sub">These were mass-market prints, not one-offs.</p>
       <div class="numgrid">
         <div class="num"><b data-count="8000">8,000</b><span>impressions of one design, as many as were pulled in the early runs, according to Bristol Museums and the British Museum. Other sources give lower figures (CNN says up to 5,000 for the Great Wave), so read it as a range.</span></div>
-        <div class="num"><b data-count="200">200</b><span>sheets a day, roughly, that a printing workshop could produce, according to a review of the show.</span></div>
+        <div class="num"><b data-count="200">200</b><span>sheets a day, roughly, that one printer could pull (all the colours of a finished print), a figure given by a review of the show, Columbia's JAANUS glossary and the Asian Art Museum. It is an estimate, not an Edo record.</span></div>
         <div class="num"><b>≈ 370,000</b><span>sheets if all 46 designs had reached 8,000. That is a ceiling worked out here from the top estimate, not a recorded count.</span></div>
         <div class="num"><b>hundreds</b><span>of Great Wave impressions are known today, says the British Museum. I couldn't find a census for the other designs, so I won't guess a total.</span></div>
-        <div class="num pixbox"><div class="pixhd"><span>Day <b id="pixd">0</b> of 40</span><span><b id="pixn">0</b> sheets</span></div><div class="pix" id="pix" aria-hidden="true"></div><div class="pixkey"><span><i class="k1"></i>1 sheet</span><span><i class="k100"></i>a block of 100 (10 × 10)</span><span><i class="kd"></i>one day at roughly 200 sheets</span></div><span>Every dot is one sheet: 80 blocks of 100 make 8,000. At roughly 200 sheets a day that is about 40 working days for one workshop. That is simple arithmetic from the two figures above, not a record: real runs came in batches and varied. Bristol Museums says a print cost about as much as a large meal, which is how they sold in such numbers.</span></div>
+        <div class="num pixbox"><div class="pixhd"><span>One design, printed as many as</span><span><b id="pixn">0</b> sheets</span></div><div class="pixwrap"><div class="pixbr" aria-hidden="true"><i></i><span>about 200 sheets: one printer's day</span></div><div class="pix" id="pix" aria-hidden="true"></div></div><div class="pixkey"><span><i class="k1"></i>1 sheet</span><span><i class="k100"></i>a block of 100 (10 × 10)</span><span>80 blocks = 8,000</span></div><span>Every dot is one sheet. The bracket marks the figure usually given for what one printer could pull in a day, about 200 finished prints (<a href="https://projects.mcah.columbia.edu/jaanus/record/ippai" target="_blank" rel="noopener">Columbia's JAANUS glossary</a>; the <a href="https://education.asianart.org/resources/the-ukiyo-e-woodblock-printing-process/" target="_blank" rel="noopener">Asian Art Museum</a> gives the same rough figure). So 8,000 sheets is about 40 printer-days. I could not find a primary Edo record of any single run, so treat both numbers as estimates. Bristol Museums says a print cost about as much as a large meal, which is how they sold in such numbers.</span></div>
       </div>
       <aside class="fun" data-t="Painting v. prints"><span class="fi">Did you know?</span><p>In Edo, painting ranked above printmaking. A print was a commercial product, made by a team of designer, carver and printer and sold by a publisher, while paintings were one-off works for wealthier patrons. Hokusai made both, and in old age signed himself “old man mad about painting”.</p></aside>
     </div>
@@ -679,7 +711,7 @@ footer a{color:var(--ink2)}
 
 <!-- ===================== PRINTS ===================== -->
 <section class="tab" id="t-prints"><div class="wrap sec">
-  <h2>All 46 prints</h2>
+  <span class="eyebrow">The whole set</span><h2>All 46 prints</h2>
   <p class="sub">Click a print to zoom and pan (scroll, pinch, double-click). Arrow keys move between prints. These are public-domain images of Hokusai's prints from museum collections, so the exact impressions, colours and condition differ from the Iuchi Collection copies at Dulwich.</p>
   <div class="atlas full" id="fullAtlas"><h3 class="atitle">The 46, grouped every way</h3><div class="achips"></div><div class="alegend"></div><p class="acap" aria-live="polite"></p></div>
   <div class="toolbar" id="filters">
@@ -694,11 +726,11 @@ footer a{color:var(--ink2)}
 
 <!-- ===================== MAP ===================== -->
 <section class="tab" id="t-map"><div class="wrap sec">
-  <h2>Where Hokusai stood</h2>
+  <span class="eyebrow">The route</span><h2>Where Hokusai stood</h2>
   <p class="sub">An approximate, hand-drawn map of the Kantō–Tōkai region: each dot is the place a view is named for. Click a dot to see that view and the line of sight to Fuji. The coastline is schematic and positions are approximate.</p>
-  <div class="legend"><span><i style="background:#b3392b"></i>Original 36</span><span><i style="background:#1d3b6e"></i>The extra 10</span><span><i style="background:#f4c542;border:1px solid #333"></i>Mount Fuji</span></div>
+  <div class="legend"><span><i style="background:#b3392b"></i>Original 36</span><span><i style="background:#1d3b6e"></i>The extra 10</span><span><i style="background:#5b7fae;border:1px solid #1c2a44"></i>Mount Fuji</span></div>
   <div class="mapwrap">
-    <div class="mapbox">
+    <div class="mapbox"><div class="mapcart" aria-hidden="true"><b>冨嶽三十六景</b><i>景</i></div>
       <div class="mapctl"><button id="mz+">+</button><button id="mz-">−</button><button class="w" id="mzedo">Edo</button><button class="w" id="mzall">All</button></div>
       <svg id="map" viewBox="0 0 720 430" preserveAspectRatio="xMidYMid meet"></svg>
       <div id="maptip"></div>
@@ -709,7 +741,7 @@ footer a{color:var(--ink2)}
 
 <!-- ===================== COLOUR ===================== -->
 <section class="tab" id="t-make"><div class="wrap sec">
-  <h2>How it was made: be the printer</h2>
+  <span class="eyebrow">The craft</span><h2>How it was made: be the printer</h2>
   <figure class="kuni wide"><a href="#process"><img loading="lazy" src="img/kunisada.jpg" alt="Kunisada's triptych of women making woodblock prints"></a><figcaption>The workshop as Kunisada drew it in 1857, with women at every stage. The gallery showed it wall-sized. <a href="#process">Read the steps</a>.</figcaption></figure>
   <p class="sub">Do each step with your own hands, in the order the Edo workshop did it: paste the artist's draft on a cherry-wood block, carve it, brush on the ink, lay the damp paper, rub it with the baren and peel the sheet. Then repeat for every colour. The blocks here are derived from real prints.</p>
   <div class="picks" id="mpicks"></div>

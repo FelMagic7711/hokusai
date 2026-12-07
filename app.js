@@ -41,7 +41,7 @@ function renderGrid(){
   $('#grid').innerHTML=list.map(p=>`<div class="card ${p.x?'x':''}" data-p="${p.n}" tabindex="0" role="button">
     <span class="no">${lab(p.n)}</span><span class="star ${favs.has(p.n)?'on':''}" data-fav="${p.n}" title="Favourite">★</span>
     <div class="ph"><img loading="lazy" src="${imgOf(p.n)}" alt="${p.t}" onerror="this.style.display='none'"></div>
-    <h4>${p.t}</h4><div class="jpt">${p.jp}</div></div>`).join('')||'<p class="note">Nothing here yet.</p>';
+    <div class="pt"><h4>${p.t}</h4><div class="jpt">${p.jp}</div></div></div>`).join('')||'<p class="note">Nothing here yet.</p>';
 }
 $('#grid').addEventListener('click',e=>{
   const s=e.target.closest('[data-fav]'); if(s){e.stopPropagation();toggleFav(+s.dataset.fav);}
@@ -201,28 +201,34 @@ const FUJI=[35.361,138.727];
 const pts=a=>a.map(c=>`${PX(c[1]).toFixed(1)},${PY(c[0]).toFixed(1)}`).join(' ');
 const polyLL=a=>a.map(c=>`${PX(c[0]).toFixed(1)},${PY(c[1]).toFixed(1)}`).join(' ');
 function mapBase(){
-  const lake=(lat,lon,rx,ry)=>`<ellipse cx="${PX(lon)}" cy="${PY(lat)}" rx="${rx*.815*K}" ry="${ry*K}" fill="#cfdcdb" stroke="#97a8a6" stroke-width=".8" vector-effect="non-scaling-stroke"/>`;
+  const lake=(lat,lon,rx,ry)=>`<ellipse cx="${PX(lon)}" cy="${PY(lat)}" rx="${rx*.815*K}" ry="${ry*K}" fill="#b9cfd6" stroke="#4a6470" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
   const fx=PX(FUJI[1]),fy=PY(FUJI[0]);
-  return `<rect x="-200" y="-200" width="1200" height="900" fill="#c9d9dc"/>
-  <polygon points="${polyLL(LAND)}" fill="#ece3c8" stroke="#a79b72" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  const hill=(lon,lat,sc)=>{const x=PX(lon),y=PY(lat);return `<path d="M${x-13*sc} ${y+7*sc} Q${x-7*sc} ${y-9*sc} ${x-1*sc} ${y-3*sc} Q${x+5*sc} ${y-11*sc} ${x+13*sc} ${y+7*sc}Z" fill="#8fa89a" stroke="#3b3326" stroke-width=".9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`};
+  const mist=(lon,lat,n)=>{let o='';const x0=PX(lon),y0=PY(lat);for(let i=0;i<n;i++)o+=`<ellipse cx="${x0+i*30}" cy="${y0+(i%2)*4}" rx="27" ry="7.5"/>`;return `<g fill="#f7f0dc" stroke="#d6c79c" stroke-width=".8" opacity=".92" vector-effect="non-scaling-stroke">${o}</g>`};
+  return `<defs><pattern id="sgh" width="28" height="14" patternUnits="userSpaceOnUse"><rect width="28" height="14" fill="#bcd2d8"/><g fill="none" stroke="#86a8b5" stroke-width="1" vector-effect="non-scaling-stroke"><circle cx="0" cy="14" r="13"/><circle cx="0" cy="14" r="9"/><circle cx="0" cy="14" r="5"/><circle cx="28" cy="14" r="13"/><circle cx="28" cy="14" r="9"/><circle cx="28" cy="14" r="5"/><circle cx="14" cy="7" r="13"/><circle cx="14" cy="7" r="9"/><circle cx="14" cy="7" r="5"/></g></pattern></defs>
+  <rect x="-200" y="-200" width="1200" height="900" fill="url(#sgh)"/>
+  <polygon points="${polyLL(LAND)}" fill="none" stroke="#f7f0dc" stroke-width="9" stroke-linejoin="round" opacity=".75" vector-effect="non-scaling-stroke"/>
+  <polygon points="${polyLL(LAND)}" fill="#efe2bd" stroke="#2f2a22" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  ${hill(138.9,35.95,1.1)}${hill(139.15,36.15,1)}${hill(138.4,35.75,1.2)}${hill(138.05,35.5,1.3)}${hill(137.65,35.7,1.1)}${hill(138.5,36.6,1.1)}${hill(139.6,36.55,1)}${hill(139.0,36.45,.9)}${hill(137.3,36.2,1)}
   ${lake(36.05,138.08,.05,.04)}${lake(35.20,139.03,.03,.04)}${lake(35.52,138.76,.05,.015)}
-  <polyline points="${pts(TOKAIDO)}" fill="none" stroke="#a78b52" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-  <polyline points="${pts(KOSHU)}" fill="none" stroke="#a78b52" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-  <polygon points="${fx-17},${fy+9} ${fx},${fy-15} ${fx+17},${fy+9}" fill="#f4c542" stroke="#333" stroke-width="1" vector-effect="non-scaling-stroke"/>
-  <polygon points="${fx-5.5},${fy-5} ${fx},${fy-15} ${fx+5.5},${fy-5} ${fx+2.5},${fy-6.5} ${fx},${fy-4.5} ${fx-2.5},${fy-6.5}" fill="#fff"/>
-  <g fill="#5a7a85" font-style="italic" font-size="11" text-anchor="middle" opacity=".85">
+  <polyline points="${pts(TOKAIDO)}" fill="none" stroke="#b3392b" stroke-width="2.2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  <polyline points="${pts(KOSHU)}" fill="none" stroke="#8a6a2b" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="${fx-19},${fy+10} ${fx},${fy-17} ${fx+19},${fy+10}" fill="#5b7fae" stroke="#1c2a44" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="${fx-6.5},${fy-6} ${fx},${fy-17} ${fx+6.5},${fy-6} ${fx+3.5},${fy-8} ${fx+1},${fy-4.5} ${fx-1.5},${fy-8} ${fx-3.5},${fy-5.5}" fill="#fff"/>
+  ${mist(136.75,34.95,5)}${mist(140.3,34.95,4)}${mist(136.7,36.8,4)}
+  <g fill="#3f6573" font-style="italic" font-size="11" text-anchor="middle">
    <text x="${PX(139.6)}" y="${PY(34.78)}">Pacific Ocean</text>
-   <text x="${PX(139.42)}" y="${PY(35.08)}" font-size="8">Sagami Bay</text>
-   <text x="${PX(138.58)}" y="${PY(34.85)}" font-size="8">Suruga Bay</text>
+   <text x="${PX(139.42)}" y="${PY(35.08)}" font-size="8">Sagami Bay 相模湾</text>
+   <text x="${PX(138.58)}" y="${PY(34.85)}" font-size="8">Suruga Bay 駿河湾</text>
    <text x="${PX(139.96)}" y="${PY(35.50)}" font-size="7" transform="rotate(-70 ${PX(139.96)} ${PY(35.5)})">Edo Bay</text>
   </g>
-  <g fill="#6a5c33" font-size="9" text-anchor="middle">
-   <text x="${fx}" y="${fy+24}" font-weight="700">Mt Fuji</text>
-   <text x="${PX(139.77)}" y="${PY(35.78)}" font-weight="700">Edo (Tokyo)</text>
-   <text x="${PX(136.95)}" y="${PY(35.3)}">Owari (Nagoya)</text>
-   <text x="${PX(139.3)}" y="${PY(36.2)}" opacity=".5" font-size="12">KANTŌ PLAIN</text>
-   <text x="${PX(138.2)}" y="${PY(36.35)}" opacity=".5" font-size="12">SHINANO</text>
-   <text x="${PX(138.2)}" y="${PY(35.2)}" opacity=".5" font-size="9" transform="rotate(0)">Tōkaidō ···</text>
+  <g fill="#2f2a22" font-size="9" text-anchor="middle">
+   <text x="${fx}" y="${fy+25}" font-weight="700">Mt Fuji 富士山</text>
+   <text x="${PX(139.77)}" y="${PY(35.78)}" font-weight="700">Edo 江戸</text>
+   <text x="${PX(136.95)}" y="${PY(35.3)}">Owari 尾張</text>
+   <text x="${PX(139.3)}" y="${PY(36.2)}" opacity=".55" font-size="12">KANTŌ PLAIN</text>
+   <text x="${PX(138.2)}" y="${PY(36.35)}" opacity=".55" font-size="12">SHINANO 信濃</text>
+   <text x="${PX(138.2)}" y="${PY(35.2)}" fill="#b3392b" font-size="9">Tōkaidō 東海道 ···</text>
   </g>`;
 }
 function drawMini(svg,p){
@@ -758,7 +764,7 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
   const sel='.sec > h2, .sec > .sub, .sec > .lead2, .fact, .lf, .wroom, .hist > .flip, .about-fuji > .flip, .looks2 > *, .fun, .num, .atlas, .panel';
   const els=[...root.querySelectorAll(sel)];
   els.forEach(e=>{e.classList.add('rv');const sibs=e.parentElement?[...e.parentElement.children].filter(x=>x.matches(sel)):[e];e.style.setProperty('--d',Math.min(sibs.indexOf(e),6)*70+'ms')});
-  const pixbox=root.querySelector('.pixbox');if(pixbox){$('#pix').innerHTML=[...Array(80)].map((_,i)=>`<i class="${i<2?'d1':''}" style="--d:${i*22}ms"></i>`).join('');}
+  const pixbox=root.querySelector('.pixbox');if(pixbox){$('#pix').innerHTML=[...Array(80)].map((_,i)=>`<i class="${''}" style="--d:${i*22}ms"></i>`).join('');}
   function count(e){const b=e.querySelector('b[data-count]');if(!b||b.dataset.done)return;b.dataset.done=1;const to=+b.dataset.count,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');count(en.target);io.unobserve(en.target)}}),{threshold:.01,rootMargin:'0px 0px -8% 0px'});
@@ -953,7 +959,18 @@ if(/[?&]hot=edit/.test(location.search)){
 })();
 
 /* sheets counter for the "40 working days" graphic */
-(function(){const pb=document.querySelector('.pixbox'),d=document.getElementById('pixd'),n=document.getElementById('pixn');if(!pb||!d)return;
-  let ran=0;function run(){if(ran)return;ran=1;const t0=performance.now(),T=1800;(function f(now){const k=Math.min(1,(now-t0)/T),bl=Math.round(k*80);d.textContent=Math.max(1,Math.ceil(bl/2));n.textContent=(bl*100).toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
-  if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){run();o.disconnect()}},{threshold:.4}).observe(pb)}else{d.textContent=40;n.textContent='8,000'}
+(function(){const pb=document.querySelector('.pixbox'),n=document.getElementById('pixn');if(!pb||!n)return;
+  let ran=0;function run(){if(ran)return;ran=1;const t0=performance.now(),T=1800;(function f(now){const k=Math.min(1,(now-t0)/T),bl=Math.round(k*80);n.textContent=(bl*100).toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
+  if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){run();o.disconnect()}},{threshold:.4}).observe(pb)}else{n.textContent='8,000'}
+})();
+
+/* the show page: sections out of focus fade away */
+(function(){
+  const mq=matchMedia('(min-width:700px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');let tk=0;
+  function upd(){tk=0;const tab=document.getElementById('t-exhibition'),secs=[...document.querySelectorAll('#t-exhibition .sec')];
+    if(!tab||!tab.classList.contains('on')||!mq.matches||rm.matches){secs.forEach(e=>e.style.opacity='');return}
+    const vh=innerHeight,vc=vh*.5;
+    secs.forEach(e=>{const r=e.getBoundingClientRect();let o=1;if(r.top>vc||r.bottom<vc){const d=r.top>vc?r.top-vc:vc-r.bottom;o=Math.max(.08,1-d/(vh*.42))}e.style.opacity=o.toFixed(2)})}
+  const q=()=>{if(!tk)tk=requestAnimationFrame(upd)};
+  addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('hashchange',()=>setTimeout(q,60));setTimeout(q,300);
 })();
