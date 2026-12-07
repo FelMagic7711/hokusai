@@ -200,37 +200,54 @@ const KOSHU=[[35.684,139.74],[35.66,139.34],[35.67,139.07],[35.66,138.57]];
 const FUJI=[35.361,138.727];
 const pts=a=>a.map(c=>`${PX(c[1]).toFixed(1)},${PY(c[0]).toFixed(1)}`).join(' ');
 const polyLL=a=>a.map(c=>`${PX(c[0]).toFixed(1)},${PY(c[1]).toFixed(1)}`).join(' ');
+let _mapDeco=null;
+function mapDeco(){
+  if(_mapDeco)return _mapDeco;
+  let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  const poly=LAND.map(c=>[PX(c[0]),PY(c[1])]);
+  const inside=(x,y,pg)=>{let r=false;for(let i=0,j=pg.length-1;i<pg.length;j=i++){const a=pg[i],b=pg[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])r=!r}return r};
+  // inner (shrunk) test: also require the point to be a little away from the coast
+  const nearCoast=(x,y)=>{let m=1e9;for(let i=0;i<poly.length;i++){const d=Math.hypot(poly[i][0]-x,poly[i][1]-y);if(d<m)m=d}return m<9};
+  let sea='';
+  for(let i=0,n=0;i<1500&&n<95;i++){const x=-60+rnd()*840,y=-50+rnd()*520,k=.7+rnd()*.7;if(inside(x,y,poly))continue;n++;
+    sea+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${(4*k).toFixed(1)} ${(-5*k).toFixed(1)} ${(9*k).toFixed(1)} 0t${(9*k).toFixed(1)} 0t${(9*k).toFixed(1)} 0M${(x+6).toFixed(1)} ${(y+5).toFixed(1)}q${(4*k).toFixed(1)} ${(-5*k).toFixed(1)} ${(9*k).toFixed(1)} 0t${(9*k).toFixed(1)} 0"/>`}
+  let trees='';
+  for(let i=0,n=0;i<4000&&n<150;i++){const x=rnd()*720,y=rnd()*430;if(!inside(x,y,poly)||nearCoast(x,y))continue;n++;
+    trees+=`<path d="M${x.toFixed(1)} ${(y-4.5).toFixed(1)}l3 6h-6z"/>`;if(n%3===0)trees+=`<path d="M${(x+5).toFixed(1)} ${(y-2.5).toFixed(1)}l2.5 5h-5z"/>`}
+  return _mapDeco={sea,trees}
+}
 function mapBase(){
-  const lake=(lat,lon,rx,ry)=>`<ellipse cx="${PX(lon)}" cy="${PY(lat)}" rx="${rx*.815*K}" ry="${ry*K}" fill="#b9cfd6" stroke="#4a6470" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  const lake=(lat,lon,rx,ry)=>`<ellipse cx="${PX(lon)}" cy="${PY(lat)}" rx="${rx*.815*K}" ry="${ry*K}" fill="#a9bec6" stroke="#b5654a" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
   const fx=PX(FUJI[1]),fy=PY(FUJI[0]);
-  const hill=(lon,lat,sc)=>{const x=PX(lon),y=PY(lat);return `<path d="M${x-13*sc} ${y+7*sc} Q${x-7*sc} ${y-9*sc} ${x-1*sc} ${y-3*sc} Q${x+5*sc} ${y-11*sc} ${x+13*sc} ${y+7*sc}Z" fill="#8fa89a" stroke="#3b3326" stroke-width=".9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`};
-  const mist=(lon,lat,n)=>{let o='';const x0=PX(lon),y0=PY(lat);for(let i=0;i<n;i++)o+=`<ellipse cx="${x0+i*30}" cy="${y0+(i%2)*4}" rx="27" ry="7.5"/>`;return `<g fill="#f7f0dc" stroke="#d6c79c" stroke-width=".8" opacity=".92" vector-effect="non-scaling-stroke">${o}</g>`};
-  return `<defs><pattern id="sgh" width="34" height="17" patternUnits="userSpaceOnUse"><rect width="34" height="17" fill="#d4e3e6"/><g fill="#d4e3e6" stroke="#3f6b7c" stroke-width="1.1" vector-effect="non-scaling-stroke"><circle cx="17" cy="8.5" r="17"/></g><g fill="none" stroke="#3f6b7c" stroke-width="1.1" vector-effect="non-scaling-stroke"><circle cx="17" cy="8.5" r="13"/><circle cx="17" cy="8.5" r="9"/><circle cx="17" cy="8.5" r="5"/></g><g fill="#d4e3e6" stroke="#3f6b7c" stroke-width="1.1" vector-effect="non-scaling-stroke"><circle cx="0" cy="17" r="17"/><circle cx="34" cy="17" r="17"/></g><g fill="none" stroke="#3f6b7c" stroke-width="1.1" vector-effect="non-scaling-stroke"><circle cx="0" cy="17" r="13"/><circle cx="0" cy="17" r="9"/><circle cx="0" cy="17" r="5"/><circle cx="34" cy="17" r="13"/><circle cx="34" cy="17" r="9"/><circle cx="34" cy="17" r="5"/></g></pattern></defs>
-  <rect x="-200" y="-200" width="1200" height="900" fill="url(#sgh)"/>
-  <polygon points="${polyLL(LAND)}" fill="none" stroke="#f7f0dc" stroke-width="9" stroke-linejoin="round" opacity=".75" vector-effect="non-scaling-stroke"/>
-  <polygon points="${polyLL(LAND)}" fill="#ead9a8" stroke="#2f2a22" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-  ${hill(138.9,35.95,1.1)}${hill(139.15,36.15,1)}${hill(138.4,35.75,1.2)}${hill(138.05,35.5,1.3)}${hill(137.65,35.7,1.1)}${hill(138.5,36.6,1.1)}${hill(139.6,36.55,1)}${hill(139.0,36.45,.9)}${hill(137.3,36.2,1)}
+  const hill=(lon,lat,sc)=>{const x=PX(lon),y=PY(lat);return `<g fill="#f4ead0" stroke="#7a5a3c" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M${x-14*sc} ${y+7*sc} L${x-6*sc} ${y-8*sc} L${x} ${y+1*sc} L${x+5*sc} ${y-11*sc} L${x+14*sc} ${y+7*sc}Z"/><path d="M${x-6*sc} ${y-8*sc} L${x-4*sc} ${y+3*sc}M${x+5*sc} ${y-11*sc} L${x+6*sc} ${y+2*sc}" fill="none"/></g>`};
+  const ship=(lon,lat,f)=>{const x=PX(lon),y=PY(lat);return `<g transform="translate(${x} ${y}) scale(${f})" stroke="#4a2f22" stroke-width=".7" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M-10 0L10 0L6 5L-6 5Z" fill="#b5654a"/><path d="M0 0V-13" fill="none"/><path d="M1 -12L1 -1L9 -1Z" fill="#f4ead0"/><path d="M-1 -9L-1 -1L-7 -1Z" fill="#f4ead0"/></g>`};
+  const D=mapDeco();
+  return `<rect x="-200" y="-200" width="1200" height="900" fill="#a9bec6"/>
+  <g fill="none" stroke="#55737f" stroke-width="1.1" stroke-linecap="round" opacity=".85" vector-effect="non-scaling-stroke">${D.sea}</g>
+  <polygon points="${polyLL(LAND)}" fill="#efe3c4" stroke="#b5654a" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="${polyLL(LAND)}" fill="none" stroke="#f7f0dc" stroke-width="1" stroke-dasharray="3 3" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".9"/>
+  <g fill="#6f9060" opacity=".85">${D.trees}</g>
+  ${hill(138.9,35.95,1.15)}${hill(139.15,36.15,1)}${hill(138.4,35.75,1.25)}${hill(138.05,35.5,1.35)}${hill(137.65,35.7,1.1)}${hill(138.5,36.6,1.1)}${hill(139.6,36.55,1)}${hill(139.0,36.45,.9)}${hill(137.3,36.2,1)}
   ${lake(36.05,138.08,.05,.04)}${lake(35.20,139.03,.03,.04)}${lake(35.52,138.76,.05,.015)}
   <polyline points="${pts(TOKAIDO)}" fill="none" stroke="#b3392b" stroke-width="2.2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
   <polyline points="${pts(KOSHU)}" fill="none" stroke="#8a6a2b" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
   <polygon points="${fx-19},${fy+10} ${fx},${fy-17} ${fx+19},${fy+10}" fill="#5b7fae" stroke="#1c2a44" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
   <polygon points="${fx-6.5},${fy-6} ${fx},${fy-17} ${fx+6.5},${fy-6} ${fx+3.5},${fy-8} ${fx+1},${fy-4.5} ${fx-1.5},${fy-8} ${fx-3.5},${fy-5.5}" fill="#fff"/>
-  ${mist(136.75,34.95,5)}${mist(140.3,34.95,4)}${mist(136.7,36.8,4)}
-  <g fill="#1f3f4d" stroke="#e6f0f1" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke" font-style="italic" font-size="11" text-anchor="middle">
+  ${ship(139.55,34.95,1)}${ship(140.4,34.95,.9)}${ship(138.55,34.72,1)}${ship(137.3,34.82,.9)}${ship(139.35,35.18,.8)}${ship(140.5,35.9,.85)}
+  <g fill="#23303a" stroke="#e3ecee" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-style="italic" font-size="11" text-anchor="middle">
    <text x="${PX(139.6)}" y="${PY(34.78)}">Pacific Ocean</text>
    <text x="${PX(139.42)}" y="${PY(35.08)}" font-size="8">Sagami Bay 相模湾</text>
    <text x="${PX(138.58)}" y="${PY(34.85)}" font-size="8">Suruga Bay 駿河湾</text>
    <text x="${PX(139.96)}" y="${PY(35.50)}" font-size="7" transform="rotate(-70 ${PX(139.96)} ${PY(35.5)})">Edo Bay</text>
   </g>
-  <g fill="#2f2a22" font-size="9" text-anchor="middle">
+  <g fill="#2f2a22" stroke="#f4ead0" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-size="9" text-anchor="middle">
    <text x="${fx}" y="${fy+25}" font-weight="700">Mt Fuji 富士山</text>
    <text x="${PX(139.77)}" y="${PY(35.78)}" font-weight="700">Edo 江戸</text>
    <text x="${PX(136.95)}" y="${PY(35.3)}">Owari 尾張</text>
-   <text x="${PX(139.3)}" y="${PY(36.2)}" opacity=".55" font-size="12">KANTŌ PLAIN</text>
-   <text x="${PX(138.2)}" y="${PY(36.35)}" opacity=".55" font-size="12">SHINANO 信濃</text>
+   <text x="${PX(139.3)}" y="${PY(36.2)}" opacity=".6" font-size="12">KANTŌ PLAIN</text>
+   <text x="${PX(138.2)}" y="${PY(36.35)}" opacity=".6" font-size="12">SHINANO 信濃</text>
    <text x="${PX(138.2)}" y="${PY(35.2)}" fill="#b3392b" font-size="9">Tōkaidō 東海道 ···</text>
-  </g>
-  ${[['子',345,18],['午',345,392],['卯',676,205],['酉',14,205]].map(r=>`<g><circle cx="${r[1]}" cy="${r[2]}" r="11" fill="#b3392b" stroke="#f7f0dc" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="${r[1]}" y="${r[2]+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#f7f0dc">${r[0]}</text></g>`).join('')}`;
+  </g>`;
 }
 function drawMini(svg,p){
   const x=PX(p.ll[1]),y=PY(p.ll[0]),fx=PX(FUJI[1]),fy=PY(FUJI[0]);
