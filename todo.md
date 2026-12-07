@@ -1,7 +1,7 @@
 # Hokusai companion: to do
 
 ## Facts to verify
-- Dates: originals c. 1830-32, extra ten c. 1832-33. Check against the Dulwich labels.
+- Dates: now 1830-33 everywhere, as on the Dulwich label for Kajikazawa. Other rooms' wall colours may differ from the sage used for the carousels.
 - Prussian blue arrival date (1820s) and the Manga / One Hundred Views volume details.
 - Oi details (what the exhibition said about current research).
 - Right-to-left reading of the Great Wave (fishermen as protagonists, allegory of Edo-era view of the outside world). Still unconfirmed.

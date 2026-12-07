@@ -399,18 +399,19 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .tlbtn button.gold{background:linear-gradient(135deg,#f7dc8a,#d9a21b);color:#3d2800;font-weight:700}
 .tl-key i.g{background:linear-gradient(135deg,#f7dc8a,#d9a21b);border:2px solid #7a5200;border-radius:2px;transform:none}
 
-/* the carousels are the gallery wall */
-.wcar{margin:16px 0 8px;padding:0 0 22px;border-radius:6px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% -8%,rgba(255,238,190,.30),transparent 72%),repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 3px,rgba(0,0,0,.02) 3px 6px),#2d2b36;box-shadow:inset 0 0 40px rgba(0,0,0,.45),0 3px 10px rgba(30,20,10,.25)}
-.wcar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(#4a4452,#1b1722);border-top:1px solid #5d566a}
-.wallhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px 2px;color:#d9d2c0;font-size:14px}
-.wallhd .wpl{background:linear-gradient(135deg,#e9cf86,#b98f2e);color:#2a1d00;font-weight:700;letter-spacing:.14em;font-size:12.5px;padding:3px 12px;border-radius:2px;border:1px solid #6d5210;box-shadow:0 2px 5px rgba(0,0,0,.4)}
-.wcar .track{padding:14px 16px 16px;gap:22px}
-.wcar .pc{width:236px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;color:#222}
+/* the carousels are the gallery wall (colours from the Dulwich rooms) */
+.wcar{margin:16px 0 8px;padding:0 0 22px;border-radius:6px;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% -10%,rgba(255,255,255,.28),transparent 70%),#8fa7a8;box-shadow:inset 0 0 40px rgba(40,60,62,.25),0 3px 10px rgba(30,20,10,.2)}
+.wcar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(#7a9294,#5f7779);border-top:1px solid #a9bcbd}
+.wallhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px 2px;color:#1d2b2c;font-size:14px}
+.wallhd .wpl{background:#fff;color:#1c2a44;font-weight:700;letter-spacing:.14em;font-size:12.5px;padding:3px 12px;border-radius:1px;box-shadow:0 2px 5px rgba(30,50,52,.35)}
+.wcar .track{padding:14px 16px 16px;gap:26px}
+.wcar .pc{width:262px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;color:#222}
 .wcar .pc:hover{transform:translateY(-4px)}
-.wcar .pc img{box-sizing:border-box;padding:9px;background:#f4ecd8;border:7px solid #1b130d;aspect-ratio:3/2;box-shadow:0 10px 16px rgba(0,0,0,.55),inset 0 0 0 1px #c9b98f}
-.wcar .pc .pt{width:88%;margin:13px auto 0;padding:7px 10px 8px;background:#f7f2e5;border:1px solid #cdbf9e;box-shadow:0 3px 6px rgba(0,0,0,.4);color:#222}
-.wcar .pc .pt b{font-size:14.5px}.wcar .pc .py{color:#6b6350}
-.wcar .arrow{top:44%;background:rgba(244,236,216,.9);color:#1c2a44;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.wcar .pc img{box-sizing:border-box;padding:22px 24px;background:#f4efe2;border:5px solid #dcc08f;aspect-ratio:3/2;box-shadow:0 8px 14px rgba(30,50,52,.35),inset 0 0 0 1px #e2d9c0,0 0 0 1px #b99c68}
+.wcar .pc .pt{width:78%;margin:14px 0 0 auto;padding:8px 10px 9px;background:#fff;border:0;border-radius:0;box-shadow:0 2px 5px rgba(30,50,52,.3);color:#111}
+.wcar .pc .pt b{font-family:inherit;font-style:italic;text-transform:uppercase;font-size:12.5px;letter-spacing:.01em;line-height:1.3}
+.wcar .pc .py{color:#333;font-size:12.5px}
+.wcar .arrow{top:42%;background:rgba(255,255,255,.92);color:#1c2a44;box-shadow:0 2px 8px rgba(30,50,52,.4)}
 .wcar .arrow.l{left:6px}.wcar .arrow.r{right:6px}
 /* margin layout: cards sit beside the content on wide screens */
 .split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px;align-items:start;margin:8px 0}
@@ -552,7 +553,7 @@ footer a{color:var(--ink2)}
       <p class="sub">Born in Edo in 1760 and working until he died in 1849, Hokusai spent seventy years drawing, and changed his name along the way. Slide through his life: eras of work on top, life events in the middle, and the names he used below.</p>
       <div class="lifehero"><img src="img/names/self.jpg" alt="Hokusai, self-portrait as an old man"><div><div class="hbj" aria-hidden="true">葛飾北斎</div><div class="hbn">Katsushika Hokusai</div><div class="hbd">born Edo 1760 · died Edo 1849</div><p>Painter, print designer and book illustrator, and a man who kept changing his name. This is the story of the seventy years it took to get to Fuji.</p></div></div>
       <div class="tl" id="tl"></div>
-      <aside class="fun" data-t="A late bloomer"><span class="fi">Did you know?</span><p>Hokusai was about seventy when the Fuji prints appeared (born 1760, series c. 1830–32), and about 89 when he died in 1849. He is said to have called everything before seventy “not worth bothering about”.</p></aside>
+      <aside class="fun" data-t="A late bloomer"><span class="fi">Did you know?</span><p>Hokusai was about seventy when the Fuji prints appeared (born 1760, series 1830–33), and about 89 when he died in 1849. He is said to have called everything before seventy “not worth bothering about”.</p></aside>
       <aside class="fun" data-t="Names, and ninety homes"><span class="fi">Did you know?</span><p>Hokusai is said to have used around thirty different names and to have moved house about ninety times, often because he could not be bothered to clean. The usual story says he signed the Fuji series “Hokusai aratame Iitsu”, “Hokusai, changed to Iitsu”. Treat the exact counts as tradition, not record.</p></aside>
     </div>
 

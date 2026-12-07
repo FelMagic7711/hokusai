@@ -141,7 +141,7 @@ function renderSide(){
     side.innerHTML=`<div class="jpbig">${p.jp}</div><h2>${lab(p.n)}. ${p.t}</h2>${p.alt?`<div class="note" style="margin-top:-6px">also known as “${p.alt}”</div>`:''}
     <div class="ro">${p.ro}</div>
     <button class="btn sm dark" id="vfav">${favs.has(p.n)?'★ Favourited':'☆ Add to favourites'}</button>
-    <dl><dt>Series</dt><dd>${p.v?'A colour variant of no. 2':p.x?'The extra ten (nos. 37–46)':'Original thirty-six'}</dd><dt>Place</dt><dd>${p.pl}</dd><dt>Province</dt><dd>${p.prov}</dd><dt>Date</dt><dd>${p.x||p.v?'c. 1832–33':'c. 1830–32'}</dd></dl>
+    <dl><dt>Series</dt><dd>${p.v?'A colour variant of no. 2':p.x?'The extra ten (nos. 37–46)':'Original thirty-six'}</dd><dt>Place</dt><dd>${p.pl}</dd><dt>Province</dt><dd>${p.prov}</dd><dt>Date</dt><dd>1830–33</dd></dl>
     <button class="btn sm" id="vspeak" style="border:1.5px solid var(--ink);margin-bottom:10px">▶ Listen</button>
     <p id="vdesc">${p.c}</p><span class="chip ${p.s}">${SRC[p.s]}</span>
     ${(HOT[p.n]||[]).length?`<h3 style="font-size:16px;margin:18px 0 6px">Look closer</h3><div class="lc">${HOT[p.n].map((h,i)=>`<button data-hs="${i}">◎ ${h.t}</button>`).join('')}</div>`:''}
@@ -639,7 +639,7 @@ function mkUI(soft){
   $$('.wcar').forEach(el=>{
     const ns=el.dataset.set.split(',').map(Number);
     const rm=el.closest('.wroom'),rn=rm&&rm.querySelector('.wn')?rm.querySelector('.wn').textContent:'';
-    el.innerHTML=`<div class="wallhd"><span class="wpl">IN THE EXHIBITION</span><span>${rn?'Room '+rn+' · ':''}${ns.length} works hung at Dulwich. Slide along the wall, tap one to look closer.</span></div><button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${lab(n)}. ${p.t}</b><span class="py">${p.v?'Rare variant of no. 2':p.x?'Extra ten':'Original 36'} · c. ${p.x||p.v?'1832–33':'1830–32'}</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
+    el.innerHTML=`<div class="wallhd"><span class="wpl">IN THE EXHIBITION</span><span>${rn?'Room '+rn+' · ':''}${ns.length} works hung at Dulwich. Slide along the wall, tap one to look closer.</span></div><button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${lab(n)}. ${p.t}</b><span class="py">${p.v?'Rare variant of no. 2':p.x?'Extra ten':'Original 36'} · ${'1830–33'}</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
     const tr=el.querySelector('.track');
     el.querySelector('.l').onclick=()=>tr.scrollBy({left:-tr.clientWidth*.8,behavior:'smooth'});
     el.querySelector('.r').onclick=()=>tr.scrollBy({left:tr.clientWidth*.8,behavior:'smooth'});
@@ -884,7 +884,7 @@ if(/[?&]hot=edit/.test(location.search)){
    {y:1804,l:'Giant Daruma',lv:3,w:1,t:'The giant Daruma',d:'At an Edo festival he is said to have painted a huge portrait of the monk Daruma, around 200 square metres, using a broom and buckets of ink. It was brilliant publicity.'},
    {y:1814,l:'Hokusai Manga',lv:0,w:1,t:'Hokusai Manga',d:'“Manga” here means “random” or “whimsical sketches”, not modern comics. These books gathered drawings of people, animals, gods, landscapes and daily life, and worked as a drawing manual. The first volume came out in 1814; more followed, some after his death. This page shows bathers.',img:'img/car/manga.jpg',cap:'A Hokusai Manga page of bathers'},
    {y:1820,l:'Fame grows',lv:1,t:'Fame across Japan',d:'He changes his name to Iitsu, and a period begins in which he becomes famous throughout Japan.'},
-   {y:1831,l:'36 Views of Fuji',lv:0,gold:1,w:1,t:'Thirty-six Views of Mount Fuji',yl:'c. 1830–32',d:'The Fuji prints at the heart of this site, begun when he was about seventy. The Great Wave made his name abroad.',img:'img/w/met.jpg',cap:'The Great Wave off Kanagawa',print:1},
+   {y:1831,l:'36 Views of Fuji',lv:0,gold:1,w:1,t:'Thirty-six Views of Mount Fuji',yl:'1830–33',d:'The Fuji prints at the heart of this site, begun when he was about seventy. The Great Wave made his name abroad.',img:'img/w/met.jpg',cap:'The Great Wave off Kanagawa',print:1},
    {y:1832.6,l:'Waterfalls',lv:3,w:1,t:'A Tour of Waterfalls',yl:'c. 1832',d:'Eight prints of waterfalls in different provinces, made in the same years. Here Kirifuri Falls in Shimotsuke.',img:'img/car/falls.jpg',cap:'Kirifuri Waterfall'},
    {y:1834.5,l:'100 Views',lv:1,w:1,t:'One Hundred Views of Mount Fuji',yl:'1834–35',d:'A different project from the colour prints: a three-volume illustrated book (the third came out later, around 1849) printed in black and grey. It shows Fuji in over a hundred small designs, from a dragon among the clouds to a view through a window. He signed it “Gakyō Rōjin Manji”.',img:'img/car/dragon.jpg',cap:'A dragon rising to Mount Fuji'},
    {y:1839,l:'Studio fire',lv:0,t:'A fire destroys his studio',d:'A fire in 1839 destroys his studio and much of his work. By then younger artists such as Hiroshige were growing more popular.'},
