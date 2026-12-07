@@ -239,7 +239,7 @@ function mapBase(){
   ${lake(36.05,138.08,.05,.04)}${lake(35.20,139.03,.03,.04)}${lake(35.52,138.76,.05,.015)}
   <polyline points="${pts(TOKAIDO)}" fill="none" stroke="#b3392b" stroke-width="2.2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
   <polyline points="${pts(KOSHU)}" fill="none" stroke="#8a6a2b" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-  <use href="#s-fuji" x="${fx-45}" y="${fy-46}" width="90" height="57.7"/>
+  <use href="#s-fuji" x="${fx-100}" y="${fy-128}" width="200" height="128"/>
   ${ship(139.55,34.95,1)}${ship(140.4,34.95,.9)}${ship(138.55,34.72,1)}${ship(137.3,34.82,.9)}${ship(139.35,35.18,.8)}${ship(140.5,35.9,.85)}
   <g fill="#23303a" stroke="#e3ecee" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-style="italic" font-size="11" text-anchor="middle">
    <text x="${PX(139.6)}" y="${PY(34.78)}">Pacific Ocean</text>
@@ -248,7 +248,7 @@ function mapBase(){
    <text x="${PX(139.96)}" y="${PY(35.50)}" font-size="7" transform="rotate(-70 ${PX(139.96)} ${PY(35.5)})">Edo Bay</text>
   </g>
   <g fill="#2f2a22" stroke="#f4ead0" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-size="9" text-anchor="middle">
-   <text x="${fx}" y="${fy+25}" font-weight="700">Mt Fuji 富士山</text>
+   <text x="${fx}" y="${fy+27}" font-weight="700">Mt Fuji 富士山</text>
    <text x="${PX(139.77)}" y="${PY(35.78)}" font-weight="700">Edo 江戸</text>
    <text x="${PX(136.95)}" y="${PY(35.3)}">Owari 尾張</text>
    <text x="${PX(139.3)}" y="${PY(36.2)}" opacity=".6" font-size="12">KANTŌ PLAIN</text>
