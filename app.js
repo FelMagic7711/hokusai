@@ -638,7 +638,8 @@ function mkUI(soft){
 (function(){
   $$('.wcar').forEach(el=>{
     const ns=el.dataset.set.split(',').map(Number);
-    el.innerHTML=`<button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${lab(n)}. ${p.t}</b><span class="py">${p.v?'Rare variant of no. 2':p.x?'Extra ten':'Original 36'} · c. 1830–33</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
+    const rm=el.closest('.wroom'),rn=rm&&rm.querySelector('.wn')?rm.querySelector('.wn').textContent:'';
+    el.innerHTML=`<div class="wallhd"><span class="wpl">IN THE EXHIBITION</span><span>${rn?'Room '+rn+' · ':''}${ns.length} works hung at Dulwich. Slide along the wall, tap one to look closer.</span></div><button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${lab(n)}. ${p.t}</b><span class="py">${p.v?'Rare variant of no. 2':p.x?'Extra ten':'Original 36'} · c. ${p.x||p.v?'1832–33':'1830–32'}</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
     const tr=el.querySelector('.track');
     el.querySelector('.l').onclick=()=>tr.scrollBy({left:-tr.clientWidth*.8,behavior:'smooth'});
     el.querySelector('.r').onclick=()=>tr.scrollBy({left:tr.clientWidth*.8,behavior:'smooth'});
