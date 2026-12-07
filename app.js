@@ -584,10 +584,9 @@ function mkUI(soft){
 (function(){
   $('#dots46').innerHTML=PRINTS.map(p=>`<i class="${p.x?'x':''}"></i>`).join('');
   $('#dots3').innerHTML=PRINTS.map((p,i)=>`<i class="${i<3?'no':''}"></i>`).join('');
-  const REP=new Set([1,2,3,20,17,15,16,19,36,37,38,39,40,41,42,43,44,45,46]);
   $$('.wcar').forEach(el=>{
     const ns=el.dataset.set.split(',').map(Number);
-    el.innerHTML=`<button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${n}. ${p.t}</b><span class="py">${p.x?'Extra ten':'Original 36'} · c. 1830–33 ${REP.has(n)?'<span class="rep" title="Reported by reviews in this room">★</span>':''}</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
+    el.innerHTML=`<button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${n}. ${p.t}</b><span class="py">${p.x?'Extra ten':'Original 36'} · c. 1830–33</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
     const tr=el.querySelector('.track');
     el.querySelector('.l').onclick=()=>tr.scrollBy({left:-tr.clientWidth*.8,behavior:'smooth'});
     el.querySelector('.r').onclick=()=>tr.scrollBy({left:tr.clientWidth*.8,behavior:'smooth'});
