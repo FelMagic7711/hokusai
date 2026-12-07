@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hokusai · Thirty-six Views of Mount Fuji — a visit, relived</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2ebd8; --paper2:#e9e0c8; --ink:#1c2a44; --ink2:#3a4a68; --prussian:#1d3b6e; --beni:#b3392b; --line:#cfc4a6; --soft:#6b6a62;
+  --serif:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',Georgia,serif; --sans:'Karla',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;
+  background-image:radial-gradient(rgba(120,100,60,.05) 1px,transparent 1px);background-size:5px 5px}
+a{color:var(--prussian)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0 0 .4em}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(242,235,216,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:56px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.brand{font-family:var(--serif);font-weight:800;font-size:18px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.brand i{display:inline-block;width:14px;height:14px;background:var(--beni);border-radius:50%}
+nav{display:flex;gap:4px;margin-left:auto}
+nav button{background:none;border:0;padding:8px 14px;border-radius:99px;font-weight:500;color:var(--ink2)}
+nav button:hover{background:rgba(28,42,68,.07)}
+nav button.on{background:var(--ink);color:var(--paper)}
+section.tab{display:none}
+section.tab.on{display:block}
+
+/* hero */
+.hero{position:relative;color:#fff;background:#10192b;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center 40%;opacity:.55;filter:saturate(1.1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,25,43,.2),rgba(16,25,43,.88))}
+.hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:70px}
+.hero .kicker{letter-spacing:.2em;text-transform:uppercase;font-size:13px;opacity:.85}
+.hero h1{font-size:clamp(36px,6.4vw,76px);margin:.25em 0 .1em;font-weight:800}
+.hero .jp{font-family:var(--serif);font-size:clamp(20px,3vw,32px);opacity:.9;letter-spacing:.3em}
+.hero p.lead{max-width:640px;font-size:19px;opacity:.95;margin-top:20px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{background:var(--paper);color:var(--ink);border:0;padding:11px 20px;border-radius:99px;font-weight:700;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.sm{padding:7px 14px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+
+.sec{padding:52px 0}
+.sec h2{font-size:clamp(26px,3.4vw,38px)}
+.sec .sub{color:var(--soft);max-width:700px;margin-bottom:28px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:-34px;position:relative;z-index:3}
+.fact{background:#fffaf0;border:1px solid var(--line);padding:16px 18px;border-radius:6px;box-shadow:0 8px 22px rgba(30,30,10,.08)}
+.fact b{display:block;font-family:var(--serif);font-size:30px;color:var(--beni);line-height:1.1}
+.fact span{font-size:14px;color:var(--soft)}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.room{background:#fffaf0;border:1px solid var(--line);border-radius:6px;padding:20px;position:relative;overflow:hidden}
+.room .num{font-family:var(--serif);font-size:64px;font-weight:800;color:var(--line);position:absolute;right:12px;top:-8px}
+.room h3{font-size:21px;margin-right:34px}
+.room p{font-size:15.5px;margin:.4em 0}
+.room .tag{display:inline-block;font-size:12px;background:var(--paper2);padding:2px 9px;border-radius:99px;margin:2px 4px 0 0;cursor:pointer;border:0}
+.room .tag:hover{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.panel{background:#fffaf0;border:1px solid var(--line);border-radius:6px;padding:22px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:8px 0 8px 46px;position:relative;border-bottom:1px dashed var(--line)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-weight:700}
+.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.look{background:#fffaf0;border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:15.5px}
+.look b{font-family:var(--serif);font-size:18px;display:block}
+.look button{border:0;background:none;color:var(--prussian);text-decoration:underline;padding:0;font-size:14px}
+.names{font-size:15px;columns:2;column-gap:28px}
+.names div{break-inside:avoid;margin-bottom:6px}
+.names b{font-family:var(--serif)}
+.note{font-size:14px;color:var(--soft)}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.chip.wall{background:#e6efe1;color:#35572c}.chip.rev{background:#dfe6f2;color:#233c6a}.chip.note{background:#eee7d2;color:#6c5f2d}
+
+/* prints grid */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+.toolbar .pill{border:1.5px solid var(--ink);background:transparent;padding:6px 14px;border-radius:99px;font-weight:500;font-size:15px}
+.toolbar .pill.on{background:var(--ink);color:var(--paper)}
+.toolbar input{padding:8px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fffaf0;font:inherit;min-width:200px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fffaf0;border:1px solid var(--line);border-radius:4px;padding:10px 10px 12px;cursor:pointer;text-align:left;position:relative;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(30,30,10,.14)}
+.card .ph{aspect-ratio:3/2;background:var(--paper2);overflow:hidden;border-radius:2px;display:grid;place-items:center}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .no{position:absolute;left:0;top:14px;background:var(--beni);color:#fff;font-size:12px;font-weight:700;padding:1px 9px 1px 8px}
+.card.x .no{background:var(--prussian)}
+.card h4{font-family:var(--serif);font-weight:600;font-size:16px;margin:9px 2px 1px;line-height:1.25}
+.card .jpt{font-family:var(--serif);font-size:13px;color:var(--soft);margin:0 2px}
+.card .star{position:absolute;right:14px;top:14px;color:#fff;text-shadow:0 0 3px #000;font-size:20px;line-height:1}
+.card .star.on{color:#ffcf4d}
+
+/* viewer */
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(11,16,28,.97);display:none;color:#eee}
+#viewer.on{display:flex}
+#vstage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;min-width:0}
+#vstage.drag{cursor:grabbing}
+#vimg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;max-width:none}
+#vside{width:380px;max-width:42vw;background:#f6efdc;color:var(--ink);overflow:auto;padding:24px 22px;border-left:1px solid #000}
+#vside h2{font-size:24px}
+#vside .jpbig{font-family:var(--serif);font-size:22px;letter-spacing:.2em;color:var(--beni)}
+#vside .ro{font-style:italic;color:var(--soft);margin-bottom:12px}
+#vside dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;margin:14px 0}
+#vside dt{color:var(--soft)}#vside dd{margin:0}
+#vside .minimap{width:100%;border:1px solid var(--line);border-radius:4px;background:#dfe8e9;margin-top:6px;display:block}
+.vbar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(16,22,38,.85);padding:6px;border-radius:99px;z-index:5}
+.vbar button{background:none;border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px}
+.vbar button:hover{background:rgba(255,255,255,.15)}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:70px;background:rgba(16,22,38,.7);border:0;color:#fff;font-size:28px;z-index:5;border-radius:6px}
+.vnav.l{left:10px}.vnav.r{right:10px}
+.vclose{position:absolute;right:10px;top:10px;z-index:6;background:rgba(16,22,38,.8);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:22px}
+.vhint{position:absolute;left:14px;top:14px;font-size:13px;opacity:.65;z-index:4;pointer-events:none}
+@media(max-width:820px){#viewer.on{flex-direction:column}#vside{width:100%;max-width:none;height:42vh;border-left:0;border-top:1px solid #000}}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+@media(max-width:980px){.mapwrap{grid-template-columns:1fr}}
+.mapbox{background:#cfdcdb;border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative;touch-action:none}
+#map{width:100%;display:block;cursor:grab}
+#map text{font-family:var(--serif);pointer-events:none}
+.mk{cursor:pointer}
+.mk circle{stroke:#fff;stroke-width:calc(1.4px*var(--u,1));transition:r .1s}
+.mk:hover circle{stroke:#000}
+.mk.sel circle{stroke:#000;stroke-width:calc(2.2px*var(--u,1))}
+.mapctl{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.mapctl button{background:#fffaf0;border:1px solid var(--line);width:38px;height:38px;border-radius:6px;font-size:20px;font-weight:700}
+.mapctl button.w{width:auto;font-size:13px;padding:0 10px;font-weight:500}
+.mcard{background:#fffaf0;border:1px solid var(--line);border-radius:6px;padding:14px;position:sticky;top:72px}
+.mcard img{width:100%;border-radius:3px;display:block;cursor:pointer}
+.mcard h3{font-size:19px;margin-top:10px}
+.mlist{max-height:240px;overflow:auto;margin-top:12px;font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.mlist button{display:block;width:100%;text-align:left;background:none;border:0;padding:3px 4px;border-radius:4px}
+.mlist button:hover,.mlist button.on{background:var(--paper2)}
+.legend{display:flex;gap:16px;font-size:14px;margin:10px 0;color:var(--soft)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* game */
+.gamewrap{display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+@media(max-width:940px){.gamewrap{grid-template-columns:1fr}}
+.canvasbox{background:#fffaf0;border:1px solid var(--line);padding:16px;border-radius:6px;box-shadow:0 10px 26px rgba(30,30,10,.1)}
+#gcanvas{width:100%;height:auto;display:block;background:#e9dfc3;box-shadow:0 0 0 8px #f7f0dc,0 0 0 9px var(--line)}
+.picks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.picks button{border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:6px 14px;font-weight:500}
+.picks button.on{background:var(--ink);color:var(--paper)}
+.block{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:#fffaf0;margin-bottom:6px;cursor:pointer;width:100%;text-align:left}
+.block.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.block .sw{width:30px;height:30px;border-radius:4px;border:1px solid rgba(0,0,0,.25);flex:none}
+.block small{color:var(--soft);display:block;line-height:1.2}
+.block .ok{margin-left:auto;font-weight:700}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 14px}
+.palette button{border:2px solid transparent;border-radius:6px;height:46px;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.palette button.on{border-color:var(--ink);transform:scale(1.07)}
+.pname{font-size:14px;margin-bottom:4px;color:var(--soft);min-height:20px}
+.score{background:var(--ink);color:var(--paper);padding:14px 16px;border-radius:6px;margin-top:12px}
+.score b{font-family:var(--serif);font-size:30px}
+input[type=range]{width:100%}
+
+
+#maptip{position:absolute;display:none;z-index:6;pointer-events:none;width:210px;background:#fffaf0;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.3);overflow:hidden}
+#maptip img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
+#maptip div{padding:6px 9px 8px;font-size:13px;line-height:1.3}
+#maptip b{display:block;font-family:var(--serif)}#maptip span{color:var(--soft);font-family:var(--serif);font-size:12px}
+
+/* show page */
+.fact .dots{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 6px}
+.fact .dots i{width:9px;height:9px;border-radius:50%;background:var(--beni)}
+.fact .dots i.x{background:var(--prussian)}
+.fact .dots.people i{width:11px;height:11px;background:#c9bfa4}
+.fact .dots.people i.no{background:transparent;border:2px solid var(--beni)}
+.fact .uk{display:flex;gap:4px;margin:8px 0 6px}.fact .uk i{width:20px;height:6px;border-radius:3px;background:var(--prussian)}
+.fact .uk i:first-child{background:var(--beni)}
+.life{position:relative;height:16px;margin:10px 0 0}.life u{position:absolute;top:7px;height:2px;background:var(--line)}
+.life i{position:absolute;top:3px;width:2px;height:10px;background:var(--ink2)}.life em{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--beni)}
+.lifelab{display:flex;justify-content:space-between;font-size:11px!important;margin-bottom:6px}
+.walk{display:grid;gap:18px}
+.wroom{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.wh{display:flex;gap:16px;align-items:flex-start}
+.wn{font-family:var(--serif);font-size:44px;font-weight:800;color:var(--line);line-height:1;min-width:30px}
+.wh h3{margin:0 0 4px;font-size:22px}.wh p{margin:0;font-size:15.5px;max-width:760px}
+.wstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 10px}
+.wstrip button{border:0;padding:0;background:var(--paper2);border-radius:3px;overflow:hidden;text-align:left;position:relative;cursor:pointer;display:block}
+.wstrip img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;transition:transform .2s}
+.wstrip button:hover img{transform:scale(1.06)}
+.wstrip span{position:absolute;left:0;bottom:0;right:0;background:linear-gradient(transparent,rgba(10,14,26,.8));color:#fff;font-size:12px;padding:14px 6px 4px;line-height:1.2}
+.inst{font-size:14.5px;background:var(--paper2);border-radius:6px;padding:9px 12px;margin-top:6px}
+.inst.garden{display:flex;gap:12px;align-items:center}.inst.garden img{width:96px;height:72px;object-fit:cover;border-radius:4px;flex:none}
+.bluestrip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 4px}
+.bluestrip button{border:0;padding:0;border-radius:3px;overflow:hidden;cursor:pointer;background:var(--paper2)}
+.bluestrip img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.namerow{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.nm{flex:none;width:200px;background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:12px 14px;scroll-snap-align:start;font-size:14px}
+.nm.on{border-color:var(--beni);box-shadow:0 0 0 2px var(--beni) inset}
+.nm .ny{font-size:12px;color:var(--soft);letter-spacing:.04em}.nm b{font-family:var(--serif);font-size:19px;display:block}
+.nm span{display:block;color:var(--soft);line-height:1.3;margin-bottom:6px}.nm img{width:100%;max-height:230px;object-fit:contain;display:block;border-radius:3px;background:var(--paper2)}.nm small{color:var(--soft);font-size:11.5px}
+.looks2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.lk{background:#fffaf0;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14.5px}
+.lk button{border:0;padding:0;display:block;width:100%;cursor:pointer;background:var(--paper2)}
+.lk img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.lk b{font-family:var(--serif);font-size:18px;display:block;padding:10px 14px 0}.lk span{display:block;padding:2px 14px 14px;color:var(--ink2)}
+details.about summary{cursor:pointer;font-weight:700}details.about p:first-of-type{margin-top:10px}
+.emb input{margin-top:6px}
+/* make */
+.makewrap{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+@media(max-width:940px){.makewrap{grid-template-columns:1fr}}
+.stagebox{position:relative;background:#2a1f18;padding:14px;border-radius:8px;box-shadow:0 14px 34px rgba(30,20,10,.3);overflow:hidden}
+#mc{width:100%;height:auto;display:block;touch-action:none;border-radius:3px;user-select:none}
+.realwrap{position:absolute;left:14px;right:14px;top:14px;bottom:14px;overflow:hidden;opacity:0;transition:opacity .8s;pointer-events:none;border-radius:3px}
+.realwrap.on{opacity:1}
+.realwrap img{width:100%;height:100%;object-fit:cover;transform:scale(1.064);display:block}
+#tool{position:absolute;left:14px;top:14px;display:none;pointer-events:none;z-index:4;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.stagecap{position:absolute;left:24px;bottom:22px;background:rgba(20,14,10,.72);color:#fff;font-size:13px;padding:3px 10px;border-radius:99px;pointer-events:none}
+.mpanel{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.msteps{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px}
+.msteps li{font-size:12.5px;padding:3px 10px 3px 4px;border-radius:99px;background:var(--paper2);color:var(--soft);display:flex;align-items:center;gap:5px}
+.msteps li i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.msteps li.on{background:var(--ink);color:var(--paper)}.msteps li.on i{background:var(--beni)}
+.msteps li.skip{opacity:.45;text-decoration:line-through}
+.mblock{font-size:13px;color:var(--soft);letter-spacing:.03em;text-transform:uppercase}
+.mpanel h3{font-size:22px;margin:2px 0 6px}
+.mprog{height:10px;background:var(--paper2);border-radius:99px;overflow:hidden;margin-top:12px}
+.mprog i{display:block;height:100%;width:0;background:var(--prussian);border-radius:99px;transition:width .12s}
+.mprog[data-v=ready] i{background:#3b7d3e}
+.mnote{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.mblocks{margin-top:14px;display:grid;gap:4px}
+.mb{display:flex;align-items:center;gap:9px;font-size:14px;padding:4px 8px;border-radius:5px;opacity:.6}
+.mb.cur{opacity:1;background:var(--paper2)}.mb.ok{opacity:1}
+.mb .sw{width:20px;height:20px;border-radius:4px;border:1px solid rgba(0,0,0,.3);flex:none}
+.mb small{color:var(--soft);margin-left:auto}
+.mb b{color:#2e7d32;width:14px}
+
+/* visit */
+.photos{columns:3 280px;column-gap:16px}
+.photo{break-inside:avoid;margin:0 0 16px;background:#fffaf0;border:1px solid var(--line);padding:10px;border-radius:4px;cursor:pointer}
+.photo img{width:100%;display:block;border-radius:2px}
+.photo figcaption{font-size:14.5px;padding:8px 2px 2px}
+.photo figcaption b{font-family:var(--serif);font-size:16px;display:block}
+blockquote.wt{margin:10px 0 0;padding:10px 14px;background:var(--paper2);border-left:3px solid var(--beni);font-size:14.5px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer a{color:var(--ink2)}
+.sources li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#exhibition"><i></i>富嶽三十六景</a>
+  <nav id="nav">
+    <button data-t="exhibition">The show</button>
+    <button data-t="prints">All 46 prints</button>
+    <button data-t="map">Map</button>
+    <button data-t="make">How it was made</button>
+  </nav>
+</div></header>
+
+<!-- ===================== THE SHOW ===================== -->
+<section class="tab" id="t-exhibition">
+  <div class="hero">
+    <div class="bg" id="herobg"></div>
+    <div class="wrap">
+      <div class="kicker">Dulwich Picture Gallery · London · 20 Oct 2026 – 17 Jan 2027</div>
+      <h1>Thirty-six Views<br>of Mount Fuji</h1>
+      <div class="jp">冨嶽三十六景 · 葛飾北斎</div>
+      <p class="lead">A personal re-visit to Hokusai's complete series: all 46 prints, a map of where he stood, the blocks that made them, and a few of the things I stopped to look at.</p>
+      <div class="cta">
+        <button class="btn" onclick="go('prints')">Browse all 46 prints</button>
+        <button class="btn ghost" onclick="go('map')">Open the map</button>
+        <button class="btn ghost" onclick="go('make')">See how it was made</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>46</b><div class="dots" id="dots46" aria-hidden="true"></div><span>prints on show: the original 36 (red) plus the ten added after the series sold so well (blue)</span></div>
+      <div class="fact"><b>1st</b><div class="uk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>time the complete set has been shown in the UK, lent from the Iuchi Collection</span></div>
+      <div class="fact"><b>70</b><div class="life" aria-hidden="true"><i style="left:0"></i><u style="left:0;width:100%"></u><em style="left:calc(100%*70/89)"></em></div><span class="lifelab"><span>1760</span><span>c.1830 · aged about 70</span><span>1849</span></span><span>Hokusai was around seventy when the Fuji prints appeared</span></div>
+      <div class="fact"><b>3 of 46</b><div class="dots people" id="dots3" aria-hidden="true"></div><span>prints contain no people at all. One of them is all cranes.</span></div>
+    </div>
+
+    <div class="sec">
+      <h2>Walk through the show</h2>
+      <p class="sub">Four rooms, pieced together from published reviews and my own visit. These cards replace the old text-only summary: click any print to open it full size. Which print hangs in which room is only partly reported, so treat the groupings as a guide, not a floor plan.</p>
+
+      <div class="walk">
+        <div class="wroom"><div class="wh"><span class="wn">1</span><div><h3>The mountain's size</h3><p>Fuji as the overarching motif. Three Fujis hang together: <em>Red Fuji</em>, a light-blue “Blue Fuji” variant, and the stormy <em>Thunderstorm Beneath the Summit</em>. Opposite hangs the Great Wave, in <strong>three impressions</strong> with notes on how the blocks wore.</p></div></div>
+          <div class="wstrip" data-set="2,3,1"></div>
+          <div class="inst"><b>Installation:</b> three Great Wave impressions side by side. Only one scan is shown here, so <a href="#" data-p="1">open the Great Wave</a> and compare the foam with the closer crop below.</div></div>
+
+        <div class="wroom"><div class="wh"><span class="wn">2</span><div><h3>Prussian blue, and how a print is made</h3><p>Prints washed in <em>aizuri-e</em> blue, with gradation from shore to sea. A wall-sized blow-up of Kunisada's 1857 print of the printing workshop (British Museum) walks you through the process.</p></div></div>
+          <div class="wstrip" data-set="20,17,15,8"></div>
+          <div class="inst"><b>Try it:</b> <a href="#make" onclick="go('make');return false">be the printer</a>, step by step.</div></div>
+
+        <div class="wroom"><div class="wh"><span class="wn">3</span><div><h3>People beneath the mountain</h3><p>Another wall-sized print. Workers, travellers and pilgrims, a visual joke or two, and a lot of green. Midway, in the mausoleum room, sits a small Japanese dry garden.</p></div></div>
+          <div class="wstrip" data-set="16,19,36,18,32,24"></div>
+          <div class="inst"><div><b>Installation:</b> the dry garden. A mountain-shaped rock, a bed of gravel and a stone lantern, framed like a stage set.</div></div></div>
+
+        <div class="wroom"><div class="wh"><span class="wn">4</span><div><h3>The extra ten</h3><p>The later additions are busier, packed with people and activity. The finale takes you up the mountain with pilgrims.</p></div></div>
+          <div class="wstrip" data-set="37,38,39,40,41,42,43,44,45,46" data-all="1"></div>
+          <div class="inst"><b>At the exit:</b> a stamp relay lets you build your own Great Wave in four layers, a pocket version of the <a href="#make" onclick="go('make');return false">printing process</a>.</div></div>
+      </div>
+    </div>
+
+    <div class="sec" style="padding-top:8px">
+      <div class="two">
+        <div>
+          <h2>From drawing to print</h2>
+          <p class="note">The gallery's summary of the Edo-period process, as reported in a review.</p>
+          <div class="panel"><ol class="steps">
+            <li><b>Commission.</b> The publisher (here Nishimuraya Yohachi) commissions the series, often releasing popular ones in stages.</li>
+            <li><b>Design.</b> The artist makes a “block-ready” drawing: charcoal, corrections in red, then a final black outline.</li>
+            <li><b>Carving.</b> The drawing is pasted face-down on a cherry-wood block and carved away to leave the <em>key block</em>. The original drawing is destroyed.</li>
+            <li><b>Printing.</b> One block per colour, each lined up precisely, then rubbed onto damp paper with a <em>baren</em>.</li>
+            <li><b>Selling.</b> Around two hundred prints a day could be pulled, sold through print and book shops, often for less than a cheap meal.</li>
+          </ol></div>
+          <p style="margin-top:14px"><button class="btn dark" onclick="go('make')">Be the printer →</button></p>
+        </div>
+        <div>
+          <h2>Blue, and then more blue</h2>
+          <p>Prussian blue (<em>bero</em>) reached Japan through international trade and only became affordable for single-sheet prints in the late 1820s. A craze for <em>aizuri-e</em>, “blue prints”, followed, and Hokusai's series rode it. He layered Prussian blue with traditional indigo at different strengths for dusky skies and deep folds in the sea.</p>
+          <div class="bluestrip" id="bluestrip"></div>
+          <p class="note" style="margin-top:6px">These four lean almost entirely on blue: <a href="#" data-p="20">Ushibori</a>, <a href="#" data-p="17">Lake Suwa</a>, <a href="#" data-p="15">Kajikazawa</a>, <a href="#" data-p="8">Tama River</a>, and in the Great Wave blue does most of the work too.</p>
+          <p>As the series went on, he added other colours first subtly and then boldly, moving away from an all-blue plan. Compare the four above with the colour-rich <a href="#" data-p="36">Hodogaya</a>, <a href="#" data-p="39">Gotenyama</a> or <a href="#" data-p="19">Tōtōmi</a>.</p>
+          <p>Wear matters too: the sharp ridges on a fresh block blunt with every sheet pressed down. Early impressions are closest to Hokusai's intent, and the show deliberately leans on rare, early ones.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec" style="padding-top:8px">
+      <h2>An artist of many names</h2>
+      <p class="sub">Hokusai changed his name over thirty times, usually when his style or his life changed. Here are the main ones; the pictures are what I could find, and all date from late in his life or just after. I know of no portrait of him as a young man.</p>
+      <div class="namerow">
+        <div class="nm"><div class="ny">b. 1760</div><b>Tokitarō</b><span>birth name</span></div>
+        <div class="nm"><div class="ny">1779</div><b>Shunrō</b><span>first master, the actor-print painter Katsukawa Shunshō</span></div>
+        <div class="nm"><div class="ny">c.1795</div><b>Sōri</b><span>after leaving the Katsukawa school</span></div>
+        <div class="nm"><div class="ny">1798</div><b>Hokusai</b><span>“Northern Star Studio”</span></div>
+        <div class="nm"><div class="ny">1811–20</div><b>Taitō</b><span>the Manga sketchbooks began in 1814</span><img src="img/names/manga.jpg" alt="A page from the Hokusai Manga" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='none'"><small>Hokusai Manga page</small></div>
+        <div class="nm on"><div class="ny">1820–34</div><b>Iitsu</b><span>the Fuji series is signed this way</span><img src="img/names/sig.jpg" alt="Signature on the Great Wave" loading="lazy"><small>Signature on the Great Wave</small></div>
+        <div class="nm"><div class="ny">1834 on</div><b>Gakyō Rōjin Manji</b><span>“Old Man Mad About Painting”</span><img src="img/names/self.jpg" alt="Self-portrait as an old man" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='none'"><small>Self-portrait as an old man</small></div>
+        <div class="nm"><div class="ny">before 1848</div><b>As others saw him</b><span>a portrait by his pupil Keisai Eisen</span><img src="img/names/eisen.jpg" alt="Portrait of Hokusai by Keisai Eisen" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='none'"></div>
+      </div>
+    </div>
+
+    <div class="sec" style="padding-top:8px">
+      <h2>Things to look for</h2>
+      <p class="sub">Little games the reviews and labels suggest, once you start hunting for Fuji. Click a picture to open the whole print.</p>
+      <div class="looks2">
+        <div class="lk"><button data-p="19"><img src="img/d/toto.jpg" alt="" loading="lazy"></button><b>Triangles</b><span>Fuji's cone echoed in a timber, a roof, a rock, a net. Also <a href="#" data-p="21">Mitsui shop</a> and <a href="#" data-p="15">Kajikazawa</a>.</span></div>
+        <div class="lk"><button data-p="18"><img src="img/d/ejiri.jpg" alt="" loading="lazy"></button><b>Wind</b><span>Hats and paper fly, trees bend, and the line of flying sheets follows Fuji's slope at Ejiri.</span></div>
+        <div class="lk"><button data-p="32"><img src="img/d/sekiya.jpg" alt="" loading="lazy"></button><b>Hats hiding faces</b><span>Circles of straw instead of faces at Sekiya.</span></div>
+        <div class="lk"><button data-p="45"><img src="img/d/kanaya.jpg" alt="" loading="lazy"></button><b>Nobody looks</b><span>At Kanaya, Fuji is a backdrop to the hard work of crossing a river.</span></div>
+        <div class="lk"><button data-p="14"><img src="img/d/umezawa.jpg" alt="" loading="lazy"></button><b>The empty ones</b><span>Only three prints have no people; Umezawa is all cranes.</span></div>
+        <div class="lk"><button data-p="39"><img src="img/d/goten.jpg" alt="" loading="lazy"></button><b>The publisher's mark</b><span>At Gotenyama the press name, Nishimuraya Yohachi, appears inside the picture, on a boy's bundle.</span></div>
+        <div class="lk"><button data-p="36"><img src="img/d/hodo.jpg" alt="" loading="lazy"></button><b>Green, not blue</b><span>Where green carries the mood: Hodogaya's pines.</span></div>
+        <div class="lk"><button data-p="1"><img src="img/d/wave.jpg" alt="" loading="lazy"></button><b>Same wave, three times</b><span>Compare impressions in room 1: look at how the foam fingers wear.</span></div>
+        <div class="lk"><button data-p="21"><img src="img/d/mitsui.jpg" alt="" loading="lazy"></button><b>Roof and kite</b><span>At the Mitsui shop in Suruga-chō, workmen on the roof and a kite in the sky.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRINTS ===================== -->
+<section class="tab" id="t-prints"><div class="wrap sec">
+  <h2>All 46 prints</h2>
+  <p class="sub">Click a print to zoom and pan (scroll, pinch, double-click). Arrow keys move between prints. These are public-domain images of Hokusai's prints from museum collections, so the exact impressions, colours and condition differ from the Iuchi Collection copies at Dulwich.</p>
+  <div class="toolbar" id="filters">
+    <button class="pill on" data-f="all">All 46</button>
+    <button class="pill" data-f="orig">Original 36</button>
+    <button class="pill" data-f="extra">The extra 10</button>
+    <button class="pill" data-f="fav">★ My favourites</button>
+    <input id="q" type="search" placeholder="Search title, place, Japanese…">
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<!-- ===================== MAP ===================== -->
+<section class="tab" id="t-map"><div class="wrap sec">
+  <h2>Where Hokusai stood</h2>
+  <p class="sub">An approximate, hand-drawn map of the Kantō–Tōkai region: each dot is the place a view is named for. Click a dot to see that view and the line of sight to Fuji. The coastline is schematic and positions are approximate.</p>
+  <div class="legend"><span><i style="background:#b3392b"></i>Original 36</span><span><i style="background:#1d3b6e"></i>The extra 10</span><span><i style="background:#f4c542;border:1px solid #333"></i>Mount Fuji</span></div>
+  <div class="mapwrap">
+    <div class="mapbox">
+      <div class="mapctl"><button id="mz+">+</button><button id="mz-">−</button><button class="w" id="mzedo">Edo</button><button class="w" id="mzall">All</button></div>
+      <svg id="map" viewBox="0 0 720 430" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="maptip"></div>
+    </div>
+    <div class="mcard" id="mcard"></div>
+  </div>
+</div></section>
+
+<!-- ===================== COLOUR ===================== -->
+<section class="tab" id="t-make"><div class="wrap sec">
+  <h2>How it was made: be the printer</h2>
+  <p class="sub">Do each step with your own hands, in the order the Edo workshop did it: paste the artist's draft on a cherry-wood block, carve it, brush on the ink, lay the damp paper, rub it with the baren and peel the sheet. Then repeat for every colour. The blocks here are derived from real prints.</p>
+  <div class="picks" id="mpicks"></div>
+  <div class="makewrap">
+    <div>
+      <div class="stagebox">
+        <canvas id="mc"></canvas>
+        <div class="realwrap" id="mreal"><img alt="The real print"></div>
+        <div id="tool"></div>
+        <div class="stagecap" id="mcap"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn sm" style="border:1.5px solid var(--ink);display:none" id="mcompare">Compare with the real print</button>
+        <button class="btn sm" style="border:1.5px solid var(--ink)" id="mrestart">Start this print again</button>
+      </div>
+    </div>
+    <div class="mpanel">
+      <ol class="msteps" id="msteps"></ol>
+      <div class="mblock" id="mblock"></div>
+      <h3 id="mstep"></h3>
+      <p id="mtext"></p>
+      <div class="mprog" id="mprog"><i></i></div>
+      <button class="btn dark" id="mbtn" style="margin-top:10px">Next</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn sm" style="border:1.5px solid var(--ink)" id="mskip" title="Complete just this step for me">⏩ Fast-forward this step</button>
+        <button class="btn sm" style="border:1.5px solid var(--ink)" id="mall" title="Skip the whole process and show the finished print">⏭ Skip to the finished print</button>
+      </div>
+      <p class="note mnote" id="mnote"></p>
+      <div class="mblocks" id="mblocks"></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <details class="about"><summary>About this page &amp; sources</summary><p>A personal, non-commercial companion made after a visit to <em>Hokusai: Thirty-six Views of Mount Fuji from the Iuchi Collection</em> at Dulwich Picture Gallery. It is not affiliated with the gallery. The prints are 19th-century public-domain works, sourced from Wikimedia Commons (scans of impressions held by the Metropolitan Museum of Art, the Rijksmuseum and others); the exhibition's own photography belongs to the gallery and is not used. Commentary marked “Reviews” is paraphrased from published reviews; “Gallery label” is quoted from labels at the exhibition; “Background” is a general note, not gallery text. The complete set of wall texts isn't here.</p>
+  <p class="note">Sources consulted:</p>
+  <ul class="sources note">
+    <li><a href="https://www.ianvisits.co.uk/articles/a-rare-chance-to-see-hokusais-complete-mount-fuji-series-in-london-93452/">ianVisits</a> (three Great Waves, dry garden, make-your-own print)</li>
+    <li><a href="https://astrofella.wordpress.com/2026/10/31/hokusai-thirty-six-views-of-mount-fuji-dulwich-picture-gallery/">Books &amp; Boots</a> (four rooms, labels on printing and Prussian blue, the final ten)</li>
+    <li><a href="https://theconversation.com/hokusais-great-wave-is-one-of-46-prints-of-mount-fuji-seeing-them-together-changes-everything-294801">The Conversation</a> (room 1, Mishima Pass, Pilgrims)</li>
+    <li><a href="https://www.theupcoming.co.uk/2026/11/16/hokusai-thirty-six-views-of-mount-fuji-at-dulwich-picture-gallery-exhibition-review/">The Upcoming</a> (rooms 1 and 2, Prussian blue prints)</li>
+    <li><a href="https://britbrief.co.uk/entertainment/arts/hokusais-mount-fuji-a-sublime-meditation-on-endurance.html">Brit Brief</a> (Kanaya, Koishikawa, Ejiri, Great Wave reading)</li>
+    <li><a href="https://andasian.com/hokusai-thirty-six-views-of-mount-fuji-review-a-vital-unmissable-exhibition/">ASIAN</a> (map of vantage points, stamp relay)</li>
+    <li><a href="https://www.timeout.com/london/art/hokusai-thirty-six-views-of-mount-fuji">Time Out</a> · <a href="https://theweek.com/uk/culture-life/art/hokusai-thirty-six-views-of-mount-fuji-review">The Week</a> · <a href="https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji">Wikipedia</a> (print list)</li>
+  </ul></details>
+</div></footer>
+
+<!-- ===================== VIEWER ===================== -->
+<div id="viewer">
+  <div id="vstage">
+    <div class="vhint">scroll / pinch to zoom · drag to pan · double-click to toggle</div>
+    <img id="vimg" alt="">
+    <button class="vclose" id="vclose" aria-label="Close">✕</button>
+    <button class="vnav l" id="vprev" aria-label="Previous">‹</button>
+    <button class="vnav r" id="vnext" aria-label="Next">›</button>
+    <div class="vbar"><button id="vzo" aria-label="Zoom out">−</button><button id="vfit" aria-label="Fit" style="font-size:14px;width:auto;padding:0 12px;border-radius:99px">Fit</button><button id="vzi" aria-label="Zoom in">+</button></div>
+  </div>
+  <aside id="vside"></aside>
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+/* Hokusai companion — app.js */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const imgOf=n=>`img/${String(n).padStart(2,'0')}.jpg`;
+const SRC={wall:'Gallery label',rev:'Reviews',note:'Background'};
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('hk-favs')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('hk-favs',JSON.stringify([...favs]))}catch(e){}};
+const byN=n=>PRINTS.find(p=>p.n===n);
+
+/* ---------------- tabs ---------------- */
+const TABS=['exhibition','prints','map','make'];
+function go(t,noHash){
+  if(t==='colour')t='make';
+  if(!TABS.includes(t))t='exhibition';
+  MK.active=false;
+  $$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(!noHash){try{history.replaceState(null,'','#'+t)}catch(e){location.hash=t}}
+  window.scrollTo(0,0);
+  if(t==='map')mapInit();
+  if(t==='make')mkInit();
+}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),true));
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]'); if(p){e.preventDefault();openPrint(+p.dataset.p)}
+});
+
+/* ---------------- grid ---------------- */
+let filter='all';
+function renderGrid(){
+  const q=$('#q').value.trim().toLowerCase();
+  const list=PRINTS.filter(p=>{
+    if(filter==='orig'&&p.x)return false;
+    if(filter==='extra'&&!p.x)return false;
+    if(filter==='fav'&&!favs.has(p.n))return false;
+    if(q&&!(p.t+' '+(p.alt||'')+' '+p.jp+' '+p.ro+' '+p.pl+' '+p.c).toLowerCase().includes(q))return false;
+    return true;
+  });
+  $('#grid').innerHTML=list.map(p=>`<div class="card ${p.x?'x':''}" data-p="${p.n}" tabindex="0" role="button">
+    <span class="no">${p.n}</span><span class="star ${favs.has(p.n)?'on':''}" data-fav="${p.n}" title="Favourite">★</span>
+    <div class="ph"><img loading="lazy" src="${imgOf(p.n)}" alt="${p.t}" onerror="this.style.display='none'"></div>
+    <h4>${p.t}</h4><div class="jpt">${p.jp}</div></div>`).join('')||'<p class="note">Nothing here yet.</p>';
+}
+$('#grid').addEventListener('click',e=>{
+  const s=e.target.closest('[data-fav]'); if(s){e.stopPropagation();toggleFav(+s.dataset.fav);}
+},true);
+$('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('[data-p]');if(c)openPrint(+c.dataset.p)}});
+function toggleFav(n){favs.has(n)?favs.delete(n):favs.add(n);saveFavs();renderGrid();if(V.on&&V.kind==='print')renderSide()}
+$$('#filters .pill').forEach(b=>b.onclick=()=>{$$('#filters .pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');filter=b.dataset.f;renderGrid()});
+$('#q').oninput=renderGrid;
+
+/* ---------------- viewer (zoom / pan) ---------------- */
+const V={on:false,items:[],i:0,kind:'print',s:1,tx:0,ty:0,fit:1,iw:0,ih:0};
+const stage=$('#vstage'),vimg=$('#vimg');
+function applyT(){vimg.style.transform=`translate(${V.tx}px,${V.ty}px) scale(${V.s})`}
+function fitView(){
+  const W=stage.clientWidth,H=stage.clientHeight; if(!V.iw)return;
+  V.fit=Math.min(W/V.iw,H/V.ih)*.94; V.s=V.fit; V.tx=(W-V.iw*V.s)/2; V.ty=(H-V.ih*V.s)/2; applyT();
+}
+function zoomAt(f,cx,cy){
+  const ns=Math.max(V.fit*.6,Math.min(V.fit*7,V.s*f)),r=ns/V.s;
+  V.tx=cx-(cx-V.tx)*r; V.ty=cy-(cy-V.ty)*r; V.s=ns; applyT();
+}
+function showItem(i){
+  speakStop();
+  V.i=(i+V.items.length)%V.items.length; const it=V.items[V.i];
+  vimg.style.visibility='hidden'; vimg.onload=()=>{V.iw=vimg.naturalWidth;V.ih=vimg.naturalHeight;vimg.style.width=V.iw+'px';vimg.style.height=V.ih+'px';fitView();vimg.style.visibility='visible'};
+  vimg.src=it.src; vimg.alt=it.title; renderSide();
+  $('#vprev').style.display=$('#vnext').style.display=V.items.length>1?'':'none';
+}
+function openViewer(items,i,kind){V.items=items;V.kind=kind;V.on=true;$('#viewer').classList.add('on');document.body.style.overflow='hidden';showItem(i)}
+function closeViewer(){speakStop();V.on=false;$('#viewer').classList.remove('on');document.body.style.overflow=''}
+function openPrint(n){
+  const items=PRINTS.map(p=>({src:imgOf(p.n),title:p.t,p}));
+  openViewer(items,PRINTS.findIndex(p=>p.n===n),'print');
+}
+/* ---------------- listen (read the description aloud) ---------------- */
+const TTS={on:false};
+function speakStop(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}TTS.on=false;const b=$('#vspeak');if(b)b.textContent='▶ Listen'}
+function speakInit(p){
+  const b=$('#vspeak'); if(!b)return;
+  if(!('speechSynthesis' in window)){b.style.display='none';return}
+  b.onclick=()=>{
+    if(TTS.on){speakStop();return}
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(p.t+'. '+p.c.replace(/[“”]/g,''));
+    const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)); const gb=vs.find(v=>/GB/i.test(v.lang)); if(gb||vs[0])u.voice=gb||vs[0]; u.lang=(u.voice&&u.voice.lang)||'en-GB'; u.rate=.95;
+    u.onend=u.onerror=()=>{TTS.on=false;const x=$('#vspeak');if(x)x.textContent='▶ Listen'};
+    TTS.on=true;b.textContent='■ Stop';speechSynthesis.speak(u);
+  };
+}
+const EMBOSS_HTML=`<div class="emb"><h3 style="font-size:16px;margin:18px 0 4px">Karazuri: printing with no ink</h3>
+<p class="note" style="margin:0 0 8px">For embossing the printer pressed a carved block into the damp paper without ink, raising the pattern. Move the light across this demonstration: the same raised pattern looks flat head-on and appears when light grazes it. It is an illustration with a made-up wave pattern, not a scan of this print's embossing.</p>
+<canvas id="embc" width="340" height="200" style="width:100%;border-radius:4px;border:1px solid var(--line);touch-action:none;cursor:ew-resize"></canvas>
+<input type="range" id="embl" min="0" max="100" value="50" aria-label="Light direction"><div class="note" style="display:flex;justify-content:space-between"><span>light from the left</span><span>from the right</span></div></div>`;
+function embossInit(){
+  const c=$('#embc'); if(!c)return; const x=c.getContext('2d'),W=c.width,H=c.height;
+  const h=new Float32Array(W*H);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){ // raised ripples, as for a river
+    const v=Math.sin((i*.09)+Math.sin(j*.05)*2.2)*.5+.5; const k=Math.sin(j*.11+i*.02)*.5+.5;
+    h[j*W+i]=Math.max(0,v*k-.15)*5; }
+  function draw(){
+    const t=($('#embl').value/100)*2-1, lx=t, im=x.createImageData(W,H),d=im.data;
+    for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){
+      const dx=(h[j*W+i+1]-h[j*W+i-1])/2, dy=(h[(j+1)*W+i]-h[(j-1)*W+i])/2;
+      const sh=Math.max(-1,Math.min(1,(-dx*lx*3.2)+(-dy*.2)));
+      const o=(j*W+i)*4, b=232+sh*48; d[o]=b;d[o+1]=b-7;d[o+2]=b-24;d[o+3]=255;
+    }
+    x.putImageData(im,0,0);
+  }
+  $('#embl').oninput=draw; draw();
+}
+function renderSide(){
+  const it=V.items[V.i], side=$('#vside');
+  if(V.kind==='print'){
+    const p=it.p;
+    side.innerHTML=`<div class="jpbig">${p.jp}</div><h2>${p.n}. ${p.t}</h2>${p.alt?`<div class="note" style="margin-top:-6px">also known as “${p.alt}”</div>`:''}
+    <div class="ro">${p.ro}</div>
+    <button class="btn sm dark" id="vfav">${favs.has(p.n)?'★ Favourited':'☆ Add to favourites'}</button>
+    <dl><dt>Series</dt><dd>${p.x?'The extra ten (nos. 37–46)':'Original thirty-six'}</dd><dt>Place</dt><dd>${p.pl}</dd><dt>Province</dt><dd>${p.prov}</dd><dt>Date</dt><dd>c. 1830–33</dd></dl>
+    <button class="btn sm" id="vspeak" style="border:1.5px solid var(--ink);margin-bottom:10px">▶ Listen</button>
+    <p id="vdesc">${p.c}</p><span class="chip ${p.s}">${SRC[p.s]}</span>
+    ${p.n===8?EMBOSS_HTML:''}
+    <h3 style="font-size:16px;margin-top:20px">Where this is</h3>
+    <svg class="minimap" id="vmini" viewBox="0 0 690 405"></svg>
+    <p class="note" style="margin-top:14px">Image: public-domain scan from Wikimedia Commons; a different impression from the one at Dulwich.</p>`;
+    $('#vfav').onclick=()=>toggleFav(p.n);
+    speakInit(p);
+    if(p.n===8)embossInit();
+    drawMini($('#vmini'),p);
+  }else{
+    side.innerHTML=`<h2>${it.title}</h2>${it.html||''}`;
+  }
+}
+$('#vclose').onclick=closeViewer; $('#vprev').onclick=()=>showItem(V.i-1); $('#vnext').onclick=()=>showItem(V.i+1);
+$('#vzi').onclick=()=>zoomAt(1.5,stage.clientWidth/2,stage.clientHeight/2);
+$('#vzo').onclick=()=>zoomAt(1/1.5,stage.clientWidth/2,stage.clientHeight/2);
+$('#vfit').onclick=fitView;
+window.addEventListener('keydown',e=>{
+  if(!V.on)return;
+  if(e.key==='Escape')closeViewer(); else if(e.key==='ArrowLeft')showItem(V.i-1); else if(e.key==='ArrowRight')showItem(V.i+1);
+  else if(e.key==='+'||e.key==='=')$('#vzi').click(); else if(e.key==='-')$('#vzo').click(); else if(e.key==='0')fitView();
+});
+window.addEventListener('resize',()=>{if(V.on)fitView()});
+stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const ptrs=new Map(); let pinch=null;
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button'))return;
+  stage.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); stage.classList.add('drag');
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}
+});
+stage.addEventListener('pointermove',e=>{
+  const p=ptrs.get(e.pointerId); if(!p)return;
+  if(ptrs.size===1){V.tx+=e.clientX-p.x;V.ty+=e.clientY-p.y;applyT()}
+  p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=stage.getBoundingClientRect();
+    zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d}
+});
+const endP=e=>{ptrs.delete(e.pointerId);pinch=null;if(!ptrs.size)stage.classList.remove('drag')};
+stage.addEventListener('pointerup',endP);stage.addEventListener('pointercancel',endP);
+stage.addEventListener('dblclick',e=>{
+  if(e.target.closest('button'))return; const r=stage.getBoundingClientRect();
+  if(V.s>V.fit*1.5)fitView(); else zoomAt(3,e.clientX-r.left,e.clientY-r.top);
+});
+
+/* ---------------- map ---------------- */
+const K=190, PX=lon=>(lon-136.7)*.815*K, PY=lat=>(36.55-lat)*K;
+const COAST=[[140.60,36.40],[140.60,36.30],[140.68,36.10],[140.78,35.90],[140.86,35.72],[140.75,35.66],[140.55,35.55],[140.42,35.40],[140.35,35.20],[140.12,35.02],[139.90,34.90],[139.82,34.95],[139.82,35.10],[139.85,35.25],[139.80,35.31],[139.88,35.38],[139.95,35.42],[140.05,35.50],[140.10,35.60],[139.98,35.68],[139.85,35.67],[139.78,35.64],[139.74,35.60],[139.72,35.55],[139.66,35.46],[139.63,35.38],[139.68,35.30],[139.72,35.24],[139.68,35.15],[139.62,35.14],[139.58,35.22],[139.52,35.28],[139.45,35.30],[139.35,35.31],[139.20,35.30],[139.15,35.25],[139.12,35.15],[139.08,35.10],[139.13,34.98],[139.05,34.85],[138.95,34.65],[138.85,34.60],[138.77,34.68],[138.78,34.85],[138.85,34.98],[138.88,35.10],[138.78,35.10],[138.65,35.10],[138.52,35.03],[138.40,34.97],[138.33,34.87],[138.27,34.75],[138.22,34.60],[138.10,34.68],[137.92,34.65],[137.75,34.65],[137.55,34.66],[137.40,34.64],[137.25,34.62],[137.05,34.58],[136.98,34.62],[137.10,34.68],[137.30,34.75],[137.15,34.82],[136.95,34.82],[136.75,34.70]];
+const LAND=[[136.5,36.9],[140.6,36.9],...COAST,[136.5,34.7]];
+const TOKAIDO=[[35.684,139.774],[35.53,139.70],[35.45,139.60],[35.34,139.49],[35.25,139.15],[35.20,139.02],[35.12,138.92],[35.12,138.82],[35.14,138.69],[35.02,138.50],[34.97,138.38],[34.85,138.12],[34.70,137.73],[34.77,137.39]];
+const KOSHU=[[35.684,139.74],[35.66,139.34],[35.67,139.07],[35.66,138.57]];
+const FUJI=[35.361,138.727];
+const pts=a=>a.map(c=>`${PX(c[1]).toFixed(1)},${PY(c[0]).toFixed(1)}`).join(' ');
+const polyLL=a=>a.map(c=>`${PX(c[0]).toFixed(1)},${PY(c[1]).toFixed(1)}`).join(' ');
+function mapBase(){
+  const lake=(lat,lon,rx,ry)=>`<ellipse cx="${PX(lon)}" cy="${PY(lat)}" rx="${rx*.815*K}" ry="${ry*K}" fill="#cfdcdb" stroke="#97a8a6" stroke-width=".8" vector-effect="non-scaling-stroke"/>`;
+  const fx=PX(FUJI[1]),fy=PY(FUJI[0]);
+  return `<rect x="-200" y="-200" width="1200" height="900" fill="#c9d9dc"/>
+  <polygon points="${polyLL(LAND)}" fill="#ece3c8" stroke="#a79b72" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  ${lake(36.05,138.08,.05,.04)}${lake(35.20,139.03,.03,.04)}${lake(35.52,138.76,.05,.015)}
+  <polyline points="${pts(TOKAIDO)}" fill="none" stroke="#a78b52" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  <polyline points="${pts(KOSHU)}" fill="none" stroke="#a78b52" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="${fx-17},${fy+9} ${fx},${fy-15} ${fx+17},${fy+9}" fill="#f4c542" stroke="#333" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <polygon points="${fx-5.5},${fy-5} ${fx},${fy-15} ${fx+5.5},${fy-5} ${fx+2.5},${fy-6.5} ${fx},${fy-4.5} ${fx-2.5},${fy-6.5}" fill="#fff"/>
+  <g fill="#5a7a85" font-style="italic" font-size="11" text-anchor="middle" opacity=".85">
+   <text x="${PX(139.6)}" y="${PY(34.78)}">Pacific Ocean</text>
+   <text x="${PX(139.42)}" y="${PY(35.08)}" font-size="8">Sagami Bay</text>
+   <text x="${PX(138.58)}" y="${PY(34.85)}" font-size="8">Suruga Bay</text>
+   <text x="${PX(139.96)}" y="${PY(35.50)}" font-size="7" transform="rotate(-70 ${PX(139.96)} ${PY(35.5)})">Edo Bay</text>
+  </g>
+  <g fill="#6a5c33" font-size="9" text-anchor="middle">
+   <text x="${fx}" y="${fy+24}" font-weight="700">Mt Fuji</text>
+   <text x="${PX(139.77)}" y="${PY(35.78)}" font-weight="700">Edo (Tokyo)</text>
+   <text x="${PX(136.95)}" y="${PY(35.3)}">Owari (Nagoya)</text>
+   <text x="${PX(139.3)}" y="${PY(36.2)}" opacity=".5" font-size="12">KANTŌ PLAIN</text>
+   <text x="${PX(138.2)}" y="${PY(36.35)}" opacity=".5" font-size="12">SHINANO</text>
+   <text x="${PX(138.2)}" y="${PY(35.2)}" opacity=".5" font-size="9" transform="rotate(0)">Tōkaidō ···</text>
+  </g>`;
+}
+function drawMini(svg,p){
+  const x=PX(p.ll[1]),y=PY(p.ll[0]),fx=PX(FUJI[1]),fy=PY(FUJI[0]);
+  svg.innerHTML=mapBase()+`<line x1="${x}" y1="${y}" x2="${fx}" y2="${fy}" stroke="#b3392b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="9" fill="${p.x?'#1d3b6e':'#b3392b'}" stroke="#fff" stroke-width="2"/>`;
+}
+const M={vb:{x:0,y:0,w:690,h:405},sel:null,inited:false};
+const mapEl=$('#map');
+function setVB(vb,animate){
+  M.vb=vb; mapEl.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const u=vb.w/690;
+  $$('#map .mk').forEach(g=>{
+    g.querySelector('circle').setAttribute('r',(g.classList.contains('sel')?9:7)*u*1.15);
+    const t=g.querySelector('text'),fs=7.5*u*1.15; t.setAttribute('font-size',fs); t.setAttribute('y',+g.dataset.cy+fs*.36); t.style.opacity=(vb.w<300||g.classList.contains('sel'))?1:0;
+  });
+  $$('#map text').forEach(t=>{if(t.closest('.mk'))return;if(!t.dataset.s)t.dataset.s=parseFloat(t.getAttribute('font-size')||t.parentNode.getAttribute('font-size')||10);t.setAttribute('font-size',t.dataset.s*Math.max(u,.28)*1.1)});
+}
+function clampVB(vb){vb.w=Math.max(30,Math.min(690,vb.w));vb.h=vb.w*405/690;vb.x=Math.max(-40,Math.min(690-vb.w+40,vb.x));vb.y=Math.max(-40,Math.min(405-vb.h+40,vb.y));return vb}
+function mapInit(){
+  if(M.inited)return; M.inited=true;
+  let h=mapBase();
+  h+='<g id="mklayer"><line id="sight" x1="0" y1="0" x2="0" y2="0" stroke="#b3392b" stroke-width="1.8" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" opacity="0"/>';
+  PRINTS.forEach(p=>{h+=`<g class="mk" data-n="${p.n}" data-cy="${PY(p.ll[0])}"><circle cx="${PX(p.ll[1])}" cy="${PY(p.ll[0])}" r="6" fill="${p.x?'#1d3b6e':'#b3392b'}" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><text x="${PX(p.ll[1])}" y="${PY(p.ll[0])+2.6}" text-anchor="middle" fill="#fff" font-weight="700" style="pointer-events:none;opacity:0">${p.n}</text></g>`});
+  h+='</g>';
+  mapEl.innerHTML=h;
+  mapEl.addEventListener('click',e=>{const g=e.target.closest('.mk');if(g&&!M.moved)selectMap(+g.dataset.n)});
+  const tip=$('#maptip');
+  mapEl.addEventListener('pointermove',e=>{
+    const g=e.target.closest('.mk');
+    if(!g||M.moved||e.pointerType==='touch'){tip.style.display='none';return}
+    const p=byN(+g.dataset.n),r=mapEl.parentNode.getBoundingClientRect();
+    if(tip.dataset.n!==String(p.n)){tip.dataset.n=p.n;tip.innerHTML=`<img src="${imgOf(p.n)}" alt=""><div><b>${p.n}. ${p.t}</b><span>${p.jp}</span></div>`}
+    tip.style.display='block';
+    let x=e.clientX-r.left+16,y=e.clientY-r.top+16;const tw=tip.offsetWidth,th=tip.offsetHeight;
+    if(x+tw>r.width-6)x=e.clientX-r.left-tw-16; if(y+th>r.height-6)y=e.clientY-r.top-th-16;
+    tip.style.left=Math.max(6,x)+'px';tip.style.top=Math.max(6,y)+'px';
+  });
+  mapEl.addEventListener('pointerleave',()=>{tip.style.display='none'});
+  setVB(M.vb);
+  // list
+  mapCard();
+  // pan/zoom
+  const mp=new Map();let mpinch=null;M.moved=false;
+  const toVB=(cx,cy)=>{const r=mapEl.getBoundingClientRect();const sc=Math.min(r.width/M.vb.w,r.height/M.vb.h);const offx=(r.width-M.vb.w*sc)/2,offy=(r.height-M.vb.h*sc)/2;return{x:M.vb.x+(cx-r.left-offx)/sc,y:M.vb.y+(cy-r.top-offy)/sc,sc}};
+  const zoomMap=(f,cx,cy)=>{const a=toVB(cx,cy);const w=Math.max(30,Math.min(690,M.vb.w/f));const r=w/M.vb.w;setVB(clampVB({x:a.x-(a.x-M.vb.x)*r,y:a.y-(a.y-M.vb.y)*r,w,h:0}))};
+  mapEl.addEventListener('wheel',e=>{e.preventDefault();zoomMap(Math.exp(-e.deltaY*.0018),e.clientX,e.clientY)},{passive:false});
+  mapEl.addEventListener('pointerdown',e=>{mp.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});M.moved=false;if(mp.size===2){const [a,b]=[...mp.values()];mpinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+  mapEl.addEventListener('pointermove',e=>{
+    const p=mp.get(e.pointerId);if(!p)return;
+    if(Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>5&&!M.moved){M.moved=true;mapEl.setPointerCapture(e.pointerId)}
+    if(!M.moved)return;
+    if(mp.size===1){const r=mapEl.getBoundingClientRect();const sc=Math.min(r.width/M.vb.w,r.height/M.vb.h);setVB(clampVB({x:M.vb.x-(e.clientX-p.x)/sc,y:M.vb.y-(e.clientY-p.y)/sc,w:M.vb.w,h:0}))}
+    p.x=e.clientX;p.y=e.clientY;
+    if(mp.size===2&&mpinch){const [a,b]=[...mp.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoomMap(d/mpinch,(a.x+b.x)/2,(a.y+b.y)/2);mpinch=d}
+  });
+  const up=e=>{mp.delete(e.pointerId);mpinch=null;setTimeout(()=>{if(!mp.size)M.moved=false},0)};
+  mapEl.addEventListener('pointerup',up);mapEl.addEventListener('pointercancel',up);
+  const ctr=()=>{const r=mapEl.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+  $('#mz\\+').onclick=()=>zoomMap(1.6,...ctr()); $('#mz\\-').onclick=()=>zoomMap(1/1.6,...ctr());
+  $('#mzall').onclick=()=>setVB({x:0,y:0,w:690,h:405});
+  $('#mzedo').onclick=()=>{const w=62;setVB({x:PX(139.775)-w/2,y:PY(35.69)-w*405/690/2,w,h:w*405/690})};
+}
+function selectMap(n){
+  M.sel=n; const p=byN(n);
+  $$('#map .mk').forEach(g=>g.classList.toggle('sel',+g.dataset.n===n));
+  const l=$('#sight'); l.setAttribute('x1',PX(p.ll[1]));l.setAttribute('y1',PY(p.ll[0]));l.setAttribute('x2',PX(FUJI[1]));l.setAttribute('y2',PY(FUJI[0]));l.style.opacity=1;
+  // move selected marker to top
+  const g=$(`#map .mk[data-n="${n}"]`);g.parentNode.appendChild(g);
+  setVB(M.vb); mapCard();
+}
+function mapCard(){
+  const p=M.sel?byN(M.sel):null;
+  let h='';
+  if(p){
+    h+=`<img src="${imgOf(p.n)}" alt="${p.t}" data-p="${p.n}"><h3>${p.n}. ${p.t}</h3><div class="note">${p.jp} · ${p.pl}</div>
+    <p style="font-size:15px">${p.c.length>230?p.c.slice(0,230).replace(/\s\S*$/,'')+'…':p.c}</p>
+    <button class="btn sm dark" data-p="${p.n}">Zoom into the print</button>`;
+  }else h+=`<h3>Pick a view</h3><p class="note">Click any dot on the map or choose from the list. The dashed red line shows the direction of Fuji from that spot. Use <b>Edo</b> to zoom into the crowded city.</p>`;
+  h+=`<div class="mlist">${PRINTS.map(q=>`<button data-m="${q.n}" class="${q.n===M.sel?'on':''}">${q.n}. ${q.t}</button>`).join('')}</div>`;
+  $('#mcard').innerHTML=h;
+  $$('#mcard [data-m]').forEach(b=>b.onclick=()=>{const q=byN(+b.dataset.m);selectMap(q.n);
+    const cx=PX(q.ll[1]),cy=PY(q.ll[0]);
+    if(M.vb.x>cx||M.vb.x+M.vb.w<cx||M.vb.y>cy||M.vb.y+M.vb.h<cy)setVB(clampVB({x:cx-M.vb.w/2,y:cy-M.vb.h/2,w:M.vb.w,h:0}));});
+}
+
+/* ---------------- how it was made: a hands-on printing workshop ---------------- */
+const INKS=[
+ ['sumi black','#22252b'],['indigo (ai)','#22304d'],['Prussian blue (bero)','#2f5d93'],['pale blue (asagi)','#86abc6'],
+ ['blue-grey','#a8b8bf'],['blue-green (mizu-asagi)','#6f9b95'],['moss green (moegi)','#7d9b5c'],['deep green','#3b5a45'],
+ ['ochre','#a38f5a'],['straw yellow (kigi)','#d7c98e'],['vermilion (shu)','#c4452b'],['red (beni)','#a13624'],
+ ['rust brown (kaki)','#85553a'],['dark brown','#3e2f29'],['grey-brown','#837763'],['pale cream','#e2dbc0']];
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const dist3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const nearestInk=c=>INKS.reduce((b,k)=>dist3(hex2rgb(k[1]),c)<dist3(hex2rgb(b[1]),c)?k:b);
+const MKP=[['red','Red Fuji',2],['wave','The Great Wave',1],['storm','Thunderstorm',3],['kaji','Kajikazawa',15]];
+const CELL=4;
+class Grid{
+  constructor(w,h,flags){this.gw=Math.ceil(w/CELL);this.gh=Math.ceil(h/CELL);this.a=new Uint8Array(this.gw*this.gh);this.f=flags;this.total=0;this.hit=0;for(let i=0;i<flags.length;i++)this.total+=flags[i]}
+  stamp(x,y,rx,ry){
+    const x0=Math.max(0,Math.floor((x-rx)/CELL)),x1=Math.min(this.gw-1,Math.floor((x+rx)/CELL)),y0=Math.max(0,Math.floor((y-ry)/CELL)),y1=Math.min(this.gh-1,Math.floor((y+ry)/CELL));
+    for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){
+      const dx=(gx*CELL+CELL/2-x)/rx,dy=(gy*CELL+CELL/2-y)/ry; if(dx*dx+dy*dy>1)continue;
+      const i=gy*this.gw+gx; if(!this.a[i]){this.a[i]=1;if(this.f[i])this.hit++}
+    }
+  }
+  ratio(){return this.total?this.hit/this.total:1}
+}
+const MK={inited:false,active:false,pi:-1,step:'paste',bi:0,order:[],done:[],dirty:true,down:false,sx:0,sy:0,gx:0,gy:0,last:null,anim:null,peel:0,compare:false,L:null,LM:null,g:null,w:0,h:0};
+const mc=()=>document.createElement('canvas');
+function mkCanvas(w,h){const c=mc();c.width=w;c.height=h;return c}
+function mkInit(){
+  if(MK.inited){MK.active=true;MK.dirty=true;requestAnimationFrame(mkLoop);return}
+  MK.inited=true;MK.active=true;
+  $('#mpicks').innerHTML=MKP.map((p,i)=>`<button data-i="${i}">${p[1]}</button>`).join('');
+  $$('#mpicks button').forEach(b=>b.onclick=()=>mkLoad(+b.dataset.i));
+  const cv=$('#mc');
+  const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height,px:e.clientX-r.left,py:e.clientY-r.top}};
+  cv.addEventListener('pointerdown',e=>{if(!MK.ready)return;cv.setPointerCapture(e.pointerId);MK.down=true;const p=pos(e);MK.last=p;mkDown(p);});
+  cv.addEventListener('pointermove',e=>{const p=pos(e);mkTool(p,true);if(MK.down&&MK.ready)mkMove(p);MK.last=p});
+  const up=e=>{if(!MK.down)return;MK.down=false;mkUp(pos(e))};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('pointerleave',()=>{$('#tool').style.display='none'});
+  $('#mbtn').onclick=mkButton;$('#mskip').onclick=mkSkipStep;$('#mall').onclick=mkSkipAll;
+  $('#mcompare').onclick=()=>{MK.compare=!MK.compare;$('#mreal').classList.toggle('on',MK.compare);$('#mcompare').textContent=MK.compare?'Back to my print':'Compare with the real print'};
+  $('#mrestart').onclick=()=>mkLoad(MK.pi);
+  mkLoad(0);requestAnimationFrame(mkLoop);
+}
+function mkLoop(t){
+  if(!MK.active)return;
+  if(MK.anim){const a=MK.anim,p=Math.min(1,(t-a.t0)/a.dur);a.p=p;MK.dirty=true;if(p>=1){const d=a.done;MK.anim=null;d&&d()}}
+  if(MK.dirty){MK.dirty=false;try{mkRender()}catch(e){console.error(e)}}
+  requestAnimationFrame(mkLoop);
+}
+function mkAnim(dur,done){MK.anim={t0:performance.now(),dur,p:0,done}}
+function mkLoad(i){
+  MK.pi=i;MK.ready=false;$$('#mpicks button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  const g=GAME.find(x=>x.key===MKP[i][0]);MK.g=g;MK.w=g.w;MK.h=g.h;
+  g.rgb=g.orig.map(hex2rgb);
+  const cv=$('#mc');cv.width=g.w;cv.height=g.h;MK.ctx=cv.getContext('2d');
+  $('#mreal img').src=imgOf(MKP[i][2]);
+  MK.compare=false;$('#mreal').classList.remove('on');$('#mcompare').textContent='Compare with the real print';
+  const im=new Image();im.onload=()=>{
+    const {w,h}=MK,c=mkCanvas(w,h),x=c.getContext('2d');x.drawImage(im,0,0);
+    const d=x.getImageData(0,0,w,h).data;const L=new Uint8Array(w*h);for(let k=0;k<L.length;k++)L[k]=d[k*4];
+    MK.L=L;MK.LM=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)MK.LM[y*w+xx]=L[y*w+(w-1-xx)];
+    mkBuild();mkStart();
+  };im.src=g.png;
+}
+function mkBuild(){
+  const {w,h,g,L}=MK,K=g.orig.length;
+  MK.paperIdx=K-1;MK.order=[0];for(let b=K-2;b>=1;b--)MK.order.push(b);
+  // wood
+  MK.wood=mkCanvas(w,h);{const x=MK.wood.getContext('2d'),id=x.createImageData(w,h),o=id.data;
+    for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const i=(y*w+xx)*4,gr=Math.sin(y*.32+Math.sin(xx*.018+y*.01)*5)*7+Math.sin(y*1.7+xx*.004)*3+(Math.random()-.5)*5;
+      o[i]=198+gr;o[i+1]=148+gr*.9;o[i+2]=98+gr*.8;o[i+3]=255}
+    x.putImageData(id,0,0)}
+  // paper
+  const pc=g.rgb[MK.paperIdx];MK.paper=mkCanvas(w,h);{const x=MK.paper.getContext('2d'),id=x.createImageData(w,h),o=id.data;
+    for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const i=(y*w+xx)*4,n=.955+Math.random()*.04+.012*Math.sin(xx*.8+Math.sin(y*.04)*3);
+      o[i]=pc[0]*n;o[i+1]=pc[1]*n;o[i+2]=pc[2]*n;o[i+3]=255}
+    x.putImageData(id,0,0)}
+  // draft: line drawing from all colour boundaries + a few red corrections
+  MK.draft=mkCanvas(w,h);{const x=MK.draft.getContext('2d');x.fillStyle='#f1e9cf';x.fillRect(0,0,w,h);
+    const id=x.getImageData(0,0,w,h),o=id.data;
+    for(let y=0;y<h-1;y++)for(let xx=0;xx<w-1;xx++){const i=y*w+xx;if(L[i]!==L[i+1]||L[i]!==L[i+w]){for(const j of [i,i+1]){o[j*4]=28;o[j*4+1]=24;o[j*4+2]=24}}}
+    x.putImageData(id,0,0);
+    let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+    x.strokeStyle='#c0392b';x.lineWidth=2;x.lineCap='round';
+    for(let k=0;k<9;k++){const cx=40+r()*(w-80),cy=40+r()*(h-80);x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+r()*30-15,cy+r()*24-12,cx+r()*50-25,cy+r()*30-15);x.stroke()}
+    x.fillStyle='rgba(120,95,50,.07)';for(let k=0;k<400;k++)x.fillRect(r()*w,r()*h,2,1)}
+  MK.cache={mask:{},relief:{}};
+  MK.print=mkCanvas(w,h);MK.printCtx=MK.print.getContext('2d');
+  MK.inkRaw=mkCanvas(w,h);MK.press=mkCanvas(w,h);MK.carve=mkCanvas(w,h);MK.tA=mkCanvas(w,h);MK.tB=mkCanvas(w,h);
+}
+function mkMask(b){ // raised area of block b, in the mirrored (block) view
+  if(MK.cache.mask[b])return MK.cache.mask[b];
+  const {w,h,LM}=MK,c=mkCanvas(w,h),x=c.getContext('2d'),id=x.createImageData(w,h),o=id.data;
+  for(let i=0;i<LM.length;i++)if(LM[i]===b){o[i*4+3]=255}
+  x.putImageData(id,0,0);return MK.cache.mask[b]=c;
+}
+function mkRelief(b){ // carved block, lit from top-left
+  if(MK.cache.relief[b])return MK.cache.relief[b];
+  const {w,h,LM}=MK,c=mkCanvas(w,h),x=c.getContext('2d'),wd=MK.wood.getContext('2d').getImageData(0,0,w,h).data,id=x.createImageData(w,h),o=id.data;
+  for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){
+    const i=y*w+xx,up=y>0?LM[i-w]===b:false,lf=xx>0?LM[i-1]===b:false,dn=y<h-1?LM[i+w]===b:false,rt=xx<w-1?LM[i+1]===b:false,me=LM[i]===b;
+    let f=me?1.07:.6; if(!me&&(up||lf))f=.42; if(me&&(!dn||!rt))f=1.2;
+    o[i*4]=Math.min(255,wd[i*4]*f);o[i*4+1]=Math.min(255,wd[i*4+1]*f);o[i*4+2]=Math.min(255,wd[i*4+2]*f);o[i*4+3]=255}
+  x.putImageData(id,0,0);
+  // kentō: registration notch at the corner and a straight edge mark, cut into the block
+  x.strokeStyle='#4b2e17';x.lineWidth=3;x.lineCap='square';
+  x.beginPath();x.moveTo(14,h-46);x.lineTo(14,h-14);x.lineTo(46,h-14);x.stroke();
+  x.beginPath();x.moveTo(w/2-24,h-14);x.lineTo(w/2+24,h-14);x.stroke();
+  return MK.cache.relief[b]=c;
+}
+function mkFlags(b,raised){const {w,h,LM}=MK,gw=Math.ceil(w/CELL),gh=Math.ceil(h/CELL),f=new Uint8Array(gw*gh);
+  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){const x=Math.min(w-1,gx*CELL+2),y=Math.min(h-1,gy*CELL+2),on=LM[y*w+x]===b;f[gy*gw+gx]=(on===raised)?1:0}
+  return f}
+function mkStart(){
+  const {w,h}=MK;MK.bi=0;MK.done=[];MK.step='paste';MK.peel=0;
+  MK.print.getContext('2d').clearRect(0,0,w,h);
+  for(const k of ['inkRaw','press','carve'])MK[k].getContext('2d').clearRect(0,0,w,h);
+  MK.sx=w*.52;MK.sy=h*.44;MK.ready=true;MK.dirty=true;mkUI();
+}
+function mkBlock(){return MK.order[MK.bi]}
+function mkNextBlock(){
+  const {w,h}=MK;
+  MK.bi++;for(const k of ['inkRaw','press'])MK[k].getContext('2d').clearRect(0,0,w,h);
+  if(MK.bi>=MK.order.length){MK.step='done';mkUI();MK.dirty=true;return}
+  mkEnterBrush();
+}
+function mkEnterBrush(){const b=mkBlock();MK.step='brush';MK.gBrush=new Grid(MK.w,MK.h,mkFlags(b,true));mkUI();MK.dirty=true}
+function mkEnterRub(){const b=mkBlock();MK.step='rub';MK.gRub=new Grid(MK.w,MK.h,mkFlags(b,true));mkUI();MK.dirty=true}
+function mkEnterLay(){MK.step='lay';MK.sx=-MK.w*.5;MK.sy=MK.h*.42;mkUI();MK.dirty=true}
+
+/* ----- input ----- */
+function mkDown(p){
+  const s=MK.step;
+  if(s==='paste'||s==='lay'){MK.gx=p.x-MK.sx;MK.gy=p.y-MK.sy}
+  if(s==='peel'){MK.p0={x:p.x,y:p.y}}
+  if(s==='carve'||s==='brush'||s==='rub')mkMove(p,true);
+  MK.dirty=true;
+}
+function mkSeg(a,b,fn,step){const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/step));for(let i=1;i<=n;i++)fn(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n)}
+function mkMove(p,first){
+  const s=MK.step,a=first||!MK.last?p:MK.last,{g}=MK;
+  if(s==='paste'||s==='lay'){MK.sx=p.x-MK.gx;MK.sy=p.y-MK.gy;MK.dirty=true;return}
+  if(s==='peel'){const d=Math.hypot(p.x-MK.p0.x,p.y-MK.p0.y);MK.peel=Math.min(1,d/(MK.h*.45));MK.dirty=true;if(MK.peel>=1)mkPeeled();return}
+  if(s==='carve'){const x=MK.carve.getContext('2d');x.fillStyle='#000';
+    mkSeg(a,p,(px,py)=>{x.beginPath();x.arc(px,py,15,0,6.3);x.fill();MK.gCarve.stamp(px,py,15,15)},5);mkUI(true);MK.dirty=true}
+  if(s==='brush'){const x=MK.inkRaw.getContext('2d'),c=g.rgb[mkBlock()];
+    mkSeg(a,p,(px,py)=>{for(let j=-9;j<=9;j++){x.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${.8+.2*Math.random()})`;x.fillRect(px+j*4-2,py-7+(Math.random()*4-2),4,14)}MK.gBrush.stamp(px,py,38,8)},5);mkUI(true);MK.dirty=true}
+  if(s==='rub'){const x=MK.press.getContext('2d');x.fillStyle='#fff';
+    mkSeg(a,p,(px,py)=>{x.beginPath();x.arc(px,py,30,0,6.3);x.fill();MK.gRub.stamp(px,py,30,30)},6);mkUI(true);MK.dirty=true}
+}
+function mkUp(){
+  if(MK.step==='paste'){if(Math.hypot(MK.sx,MK.sy)<50){MK.sx=MK.sy=0;mkAnim(700,()=>{MK.step='carve';MK.gCarve=new Grid(MK.w,MK.h,mkFlags(0,false));mkUI();MK.dirty=true});MK.step='pasting';mkUI()}}
+  else if(MK.step==='lay'){if(Math.hypot(MK.sx,MK.sy)<50){MK.sx=MK.sy=0;MK.step='laying';mkAnim(250,()=>mkEnterRub());}}
+  else if(MK.step==='peel'&&MK.peel<1){MK.peel=0;MK.dirty=true}
+  MK.dirty=true;
+}
+function mkPeeled(){
+  const {w,h,g,L}=MK,b=mkBlock();MK.step='flipping';MK.peel=1;
+  const x=MK.printCtx,id=x.getImageData(0,0,w,h),o=id.data,c=g.rgb[b];
+  for(let i=0;i<L.length;i++)if(L[i]===b){const n=.94+Math.random()*.06;o[i*4]=c[0]*n;o[i*4+1]=c[1]*n;o[i*4+2]=c[2]*n;o[i*4+3]=255}
+  x.putImageData(id,0,0);MK.done.push(b);
+  mkAnim(900,()=>{MK.step='peeled';MK.peel=0;mkUI();MK.dirty=true});mkUI();
+}
+function mkButton(){
+  const s=MK.step;
+  if(s==='carve'){const x=MK.carve.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,MK.w,MK.h);MK.gCarve.hit=MK.gCarve.total;MK.step='carved';MK.dirty=true;mkUI();
+    mkAnim(500,()=>{mkEnterBrush()})}
+  else if(s==='brush'){mkEnterLay()}
+  else if(s==='rub'){MK.step='peel';MK.peel=0;mkUI();MK.dirty=true}
+  else if(s==='peeled'){mkNextBlock()}
+  else if(s==='done'){mkLoad(MK.pi)}
+}
+
+
+/* ----- fast track ----- */
+function mkSkipStep(){
+  if(MK.anim)return;
+  const s=MK.step,{w,h,g}=MK,b=mkBlock();
+  if(s==='paste'){MK.sx=MK.sy=0;MK.step='pasting';mkUI();mkAnim(500,()=>{MK.step='carve';MK.gCarve=new Grid(w,h,mkFlags(0,false));mkUI();MK.dirty=true})}
+  else if(s==='carve'){mkButton()}
+  else if(s==='brush'){const x=MK.inkRaw.getContext('2d'),c=g.rgb[b];x.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;x.fillRect(0,0,w,h);mkEnterLay()}
+  else if(s==='lay'){MK.sx=MK.sy=0;MK.step='laying';mkAnim(250,()=>mkEnterRub())}
+  else if(s==='rub'){const x=MK.press.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);MK.step='peel';MK.peel=0;mkUI();MK.dirty=true}
+  else if(s==='peel'){mkPeeled()}
+  else if(s==='peeled'){mkNextBlock()}
+  MK.dirty=true;
+}
+function mkSkipAll(){
+  MK.anim=null;MK.down=false;
+  const {w,h,g,L}=MK,x=MK.printCtx,id=x.getImageData(0,0,w,h),o=id.data;
+  for(const b of MK.order){if(MK.done.includes(b))continue;const c=g.rgb[b];
+    for(let i=0;i<L.length;i++)if(L[i]===b){const n=.94+Math.random()*.06;o[i*4]=c[0]*n;o[i*4+1]=c[1]*n;o[i*4+2]=c[2]*n;o[i*4+3]=255}
+    MK.done.push(b)}
+  x.putImageData(id,0,0);MK.bi=MK.order.length;MK.step='done';mkUI();MK.dirty=true;
+}
+
+/* ----- drawing ----- */
+function mkRender(){
+  if(!MK.ready||!MK.wood)return;
+  const {w,h,ctx:c,step:s}=MK,b=mkBlock();
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.globalAlpha=1;
+  const shadow=(x,y)=>{c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=22;c.shadowOffsetY=8;c.fillStyle='#fff';c.fillRect(x,y,w,h);c.restore()};
+  const inkOn=(src,maskB,alpha)=>{const t=MK.tA.getContext('2d');t.globalCompositeOperation='source-over';t.clearRect(0,0,w,h);t.drawImage(src,0,0);t.globalCompositeOperation='destination-in';t.drawImage(mkMask(maskB),0,0);t.globalCompositeOperation='source-over';c.globalAlpha=alpha;c.drawImage(MK.tA,0,0);c.globalAlpha=1};
+  const ghost=()=>{c.save();c.setLineDash([10,8]);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=3;c.strokeRect(3,3,w-6,h-6);c.restore()};
+  const printView=()=>{c.drawImage(MK.paper,0,0);c.drawImage(MK.print,0,0)};
+  const blockView=(ink)=>{c.drawImage(mkRelief(b),0,0);if(ink)inkOn(MK.inkRaw,b,1)};
+  const paperOnBlock=(alpha,pressed)=>{blockView(true);c.fillStyle=`rgba(236,228,204,${alpha})`;c.fillRect(0,0,w,h);
+    if(pressed){const t=MK.tB.getContext('2d');t.globalCompositeOperation='source-over';t.clearRect(0,0,w,h);t.drawImage(MK.inkRaw,0,0);t.globalCompositeOperation='destination-in';t.drawImage(MK.press,0,0);
+      const t2=MK.tA.getContext('2d');t2.globalCompositeOperation='source-over';t2.clearRect(0,0,w,h);t2.drawImage(MK.tB,0,0);t2.globalCompositeOperation='destination-in';t2.drawImage(mkMask(b),0,0);c.globalAlpha=.95;c.drawImage(MK.tA,0,0);c.globalAlpha=1}};
+  const draftAt=(x,y,mir,sx)=>{c.save();c.translate(x+w/2,y+h/2);c.scale((mir?-1:1)*sx,1);c.translate(-w/2,-h/2);c.drawImage(MK.draft,0,0);c.restore()};
+  let cap='';
+  if(s==='paste'||s==='pasting'){
+    c.drawImage(MK.wood,0,0);ghost();
+    if(s==='paste'){shadow(MK.sx,MK.sy);c.drawImage(MK.draft,MK.sx,MK.sy)}
+    else{const p=MK.anim?MK.anim.p:1,sx=Math.cos(Math.PI*p);const mir=p>.5;c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=18;draftAt(0,0,mir,Math.abs(sx)||.001);c.restore()}
+    cap=s==='paste'?'The artist’s finished draft, face up':'Turned face down on the cherry block';
+  }else if(s==='carve'||s==='carved'){
+    c.drawImage(MK.wood,0,0);
+    const t=MK.tB.getContext('2d');t.globalCompositeOperation='source-over';t.clearRect(0,0,w,h);t.drawImage(MK.carve,0,0);t.globalCompositeOperation='destination-out';t.drawImage(mkMask(0),0,0);t.globalCompositeOperation='source-over'; // carved area minus the raised drawing
+    const a=MK.tA.getContext('2d');a.globalCompositeOperation='source-over';a.clearRect(0,0,w,h);a.drawImage(mkRelief(0),0,0);a.globalCompositeOperation='destination-in';a.drawImage(MK.tB,0,0);a.globalCompositeOperation='source-over';c.drawImage(MK.tA,0,0);
+    const d=MK.tA.getContext('2d');d.globalCompositeOperation='source-over';d.clearRect(0,0,w,h);d.save();d.translate(w,0);d.scale(-1,1);d.drawImage(MK.draft,0,0);d.restore();d.globalCompositeOperation='destination-out';d.drawImage(MK.tB,0,0);d.globalCompositeOperation='source-over';
+    c.save();c.globalAlpha=s==='carved'&&MK.anim?1-MK.anim.p:.9;c.drawImage(MK.tA,0,0);c.restore();
+    cap=s==='carve'?'Block with the draft pasted face down: carve away the wood':'Carved key block';
+  }else if(s==='brush'){blockView(true);cap='Block '+(MK.bi+1)+' of '+MK.order.length+' (a mirror image of the print)'}
+  else if(s==='lay'||s==='laying'){blockView(true);ghost();
+    const ox=MK.sx,oy=MK.sy;c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=18;c.shadowOffsetY=6;c.fillStyle='rgba(236,228,204,.92)';c.fillRect(ox,oy,w,h);c.restore();
+    c.save();c.beginPath();c.rect(ox,oy,w,h);c.clip();c.globalAlpha=.9;c.drawImage(MK.paper,ox,oy);c.restore();
+    cap='Damp paper, ready to be laid against the registration marks'}
+  else if(s==='rub'){paperOnBlock(.55,true);cap='Rubbing the back of the sheet (still a mirror view)'}
+  else if(s==='peel'){
+    c.drawImage(mkRelief(b),0,0);const p=MK.peel;
+    c.save();c.translate(w,h);c.rotate(-p*.7);c.translate(-w,-h);c.translate(p*w*.15,-p*h*.25);
+    c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=20;c.fillStyle='rgba(236,228,204,1)';c.fillRect(0,0,w,h);c.shadowColor='transparent';
+    c.drawImage(MK.paper,0,0);c.globalAlpha=.55;c.fillStyle='rgb(236,228,204)';c.fillRect(0,0,w,h);c.globalAlpha=1;c.restore();
+    cap='Pull the sheet away from the block'}
+  else if(s==='flipping'){
+    const p=MK.anim?MK.anim.p:1,sx=Math.max(.001,Math.abs(Math.cos(Math.PI*p)));
+    c.save();c.translate(w/2,0);c.scale(sx,1);c.translate(-w/2,0);
+    if(p<.5)paperOnBlock(.8,false);else printView();c.restore();cap='Turning the sheet over…'}
+  else{printView();cap=s==='done'?'Your finished impression':'Printed: '+MK.done.length+' of '+MK.order.length+' blocks'}
+  const capEl=$('#mcap');if(capEl.textContent!==cap)capEl.textContent=cap;
+}
+
+/* ----- tool cursor ----- */
+const TOOLS={
+ brush:`<svg width="120" height="110" viewBox="0 0 120 110"><g transform="rotate(-18 60 80)"><rect x="52" y="0" width="16" height="56" rx="7" fill="#7b4a26"/><rect x="14" y="52" width="92" height="14" rx="3" fill="#d9c89a"/><rect x="14" y="62" width="92" height="40" rx="3" fill="#3a2a22"/><g stroke="#251a15" stroke-width="1.4">${Array.from({length:23},(_,i)=>`<line x1="${17+i*4}" y1="66" x2="${17+i*4}" y2="102"/>`).join('')}</g></g></svg>`,
+ knife:`<svg width="110" height="110" viewBox="0 0 110 110"><g transform="rotate(35 20 100)"><rect x="14" y="0" width="14" height="64" rx="6" fill="#7b4a26"/><path d="M14 64h14l-1 38-6 6-6-6z" fill="#c9ced6" stroke="#6e7480"/></g></svg>`,
+ baren:`<svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="34" fill="#cdbf9c" stroke="#7a6a45" stroke-width="3"/><path d="M55 55 m0 0 a5 5 0 1 1 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 1 30 0 a20 20 0 1 1 -40 0 a26 26 0 1 1 52 0" fill="none" stroke="#7a6a45" stroke-width="2.4"/><circle cx="55" cy="55" r="6" fill="#7a6a45"/></svg>`};
+const TOOLFOR={brush:'brush',carve:'knife',rub:'baren'};
+function mkTool(p){
+  const t=$('#tool'),k=TOOLFOR[MK.step],cv=$('#mc');
+  cv.style.cursor=(MK.step==='paste'||MK.step==='lay'||MK.step==='peel')?(MK.down?'grabbing':'grab'):(k?'none':'default');
+  if(!k||!MK.ready){t.style.display='none';return}
+  if(t.dataset.k!==k){t.innerHTML=TOOLS[k];t.dataset.k=k}
+  const off={brush:[60,92],knife:[10,100],baren:[55,55]}[k];
+  t.style.display='block';t.style.transform=`translate(${p.px-off[0]}px,${p.py-off[1]}px)`;
+}
+
+/* ----- side panel ----- */
+const STEPTXT={
+ paste:['1 · Paste the draft','The artist’s draft is done: ink over a charcoal sketch, with red marks where lines were corrected. <b>Drag the sheet onto the cherry-wood block</b> and let go. It gets pasted <em>face down</em>.','The carver never sees the original painting again. The drawing is destroyed as the block is cut, which is why only the prints survive.'],
+ pasting:['1 · Paste the draft','Turning the draft face down…',''],
+ carve:['2 · Carve the key block','<b>Drag the knife over the wood</b> to cut away everything that isn’t a line. Only the raised drawing will take ink, and the paper is carved through as you go.','The key block carries the outline. Later blocks are cut from proofs of it, one for each colour.'],
+ carved:['2 · Carve the key block','Washing off the paper…',''],
+ brush:['3 · Brush on the ink','<b>Sweep the broad brush</b> back and forth over the block. Only the raised wood takes the pigment (mixed with rice paste); the carved-away wood stays clean.','Pigment is mixed with rice paste and brushed onto the block, then the paper is pressed down on it.'],
+ lay:['4 · Lay the damp paper','<b>Drag the damp paper</b> over the block and let go when it lines up with the registration marks (<em>kentō</em>) cut into the corner and edge.','The kentō marks are why every colour lands in exactly the right place, block after block.'],
+ laying:['4 · Lay the damp paper','Paper laid.',''],
+ rub:['5 · Rub with the baren','<b>Rub the back of the sheet</b> with the baren, a disc-shaped tool. The ink transfers wherever you press. Work over the whole inked area.','Around two hundred prints could be made in a day, and the printer’s pressure and wear on the blocks are why no two impressions are quite alike.'],
+ peel:['6 · Peel the sheet','<b>Grab the sheet and pull it away</b> from the block: drag until it comes free.',''],
+ flipping:['6 · Peel the sheet','Turning the sheet over…',''],
+ peeled:['Printed','The sheet comes away with this colour on it, the right way round. The block was carved as a mirror image so that the print reads correctly.','']
+};
+function mkUI(soft){
+  const s=MK.step,t=STEPTXT[s]||['',''],b=MK.order[MK.bi],g=MK.g;
+  const prog=s==='carve'?MK.gCarve.ratio():s==='brush'?MK.gBrush.ratio():s==='rub'?MK.gRub.ratio():null;
+  const need={carve:.55,brush:.8,rub:.8}[s];
+  if(!soft){
+    const label=b===undefined?'':b===0?'Key block, the darkest tones':'Block '+(MK.bi+1)+', closest pigment: '+nearestInk(g.rgb[b])[0];
+    let title=t[0],text=t[1],note=t[2];
+    if(s==='peeled'){title='Printed: '+(MK.bi+1)+' of '+MK.order.length;
+      const nxt=MK.order[MK.bi+1];text=(MK.bi+1<MK.order.length)?'The sheet comes away with this colour on it, the right way round (the block was carved as a mirror image). Next: <b>block '+(MK.bi+2)+'</b>, '+nearestInk(g.rgb[nxt])[0]+'.':'The last block is done.'}
+    if(s==='done'){title='Your impression';text='Every colour block has been inked, laid, rubbed and peeled. The cream areas are simply paper that was left unprinted. Flip to the real print to compare.';note='This demo splits a scan of the real print into 5–7 colour regions by software, so it shows the method rather than the exact number of blocks Hokusai’s team cut.'}
+    $('#mstep').textContent=title;$('#mtext').innerHTML=text;$('#mnote').innerHTML=note?'<b>Good to know.</b> '+note:'';
+    $('#mblock').textContent=(['paste','pasting','carve','carved'].includes(s))?'Key block, step by step':(s==='done'?'':label);
+    // stepper
+    const ST=['paste','carve','brush','lay','rub','peel'],cur={pasting:'paste',carved:'carve',laying:'lay',flipping:'peel',peeled:'peel',done:'peel'}[s]||s;
+    $('#msteps').innerHTML=ST.map((k,i)=>{const first=MK.bi===0;const skip=!first&&(k==='paste'||k==='carve');return `<li class="${k===cur?'on':''} ${skip?'skip':''}"><i>${i+1}</i>${['Paste the draft','Carve','Ink','Lay paper','Rub','Peel'][i]}</li>`}).join('');
+    // block list
+    $('#mblocks').innerHTML=MK.order.map((bb,i)=>`<div class="mb ${MK.done.includes(bb)?'ok':''} ${i===MK.bi&&s!=='done'?'cur':''}"><span class="sw" style="background:rgb(${g.rgb[bb].map(Math.round)})"></span>${i===0?'Key block':'Block '+(i+1)}<small>${nearestInk(g.rgb[bb])[0]}</small><b>${MK.done.includes(bb)?'✓':''}</b></div>`).join('')+`<div class="mb paper"><span class="sw" style="background:rgb(${g.rgb[MK.paperIdx].map(Math.round)})"></span>Paper<small>left unprinted</small></div>`;
+    const btn=$('#mbtn'),show=['carve','brush','rub','peeled','done'].includes(s);
+    btn.style.display=show?'':'none';
+    btn.textContent={carve:'Clear the rest of the wood',brush:'Lay the paper →',rub:'Peel the sheet →',peeled:MK.bi+1<MK.order.length?'Next block →':'Finish the print',done:'Start again'}[s]||'';
+    $('#mcompare').style.display=s==='done'?'':'none';
+    $('#mskip').style.display=['paste','carve','brush','lay','rub','peel'].includes(s)?'':'none';$('#mall').style.display=s==='done'?'none':'';
+  }
+  const bar=$('#mprog');bar.style.display=prog===null?'none':'';
+  if(prog!==null){bar.firstElementChild.style.width=Math.min(100,Math.round(prog/need*100))+'%';bar.dataset.v=prog>=need?'ready':'';$('#mbtn').disabled=prog<need}
+  else $('#mbtn').disabled=false;
+}
+
+/* ---------------- the show: infographic bits ---------------- */
+(function(){
+  $('#dots46').innerHTML=PRINTS.map(p=>`<i class="${p.x?'x':''}"></i>`).join('');
+  $('#dots3').innerHTML=PRINTS.map((p,i)=>`<i class="${i<3?'no':''}"></i>`).join('');
+  $$('.wstrip').forEach(el=>{
+    el.innerHTML=el.dataset.set.split(',').map(Number).map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button data-p="${n}" title="${p.t}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><span>${n}. ${p.t.replace(/ in .* Province$/,'').replace(/^Fuji from /,'')}</span></button>`}).join('');
+  });
+  $('#bluestrip').innerHTML=[1,20,17,15,8].map(n=>`<button data-p="${n}" title="${PRINTS.find(x=>x.n===n).t}"><img loading="lazy" src="${imgOf(n)}" alt=""></button>`).join('');
+})();
+
+/* ---------------- boot ---------------- */
+$('#herobg').style.backgroundImage="url('img/02.jpg')";
+renderGrid();
+go(location.hash.slice(1)||'exhibition',true);
