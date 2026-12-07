@@ -1,6 +1,7 @@
 /* Hokusai companion — app.js */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const imgOf=n=>n===2.5?'img/2B.jpg':`img/${String(n).padStart(2,'0')}.jpg`;
+const imgOf=n=>n===2.5?'img/2B.webp':`img/${String(n).padStart(2,'0')}.webp`;
+const thumbOf=n=>n===2.5?'img/t/2B.webp':`img/t/${String(n).padStart(2,'0')}.webp`;
 const lab=n=>n===2.5?'2B':n;
 const SRC={wall:'Gallery label',rev:'Reviews',note:'Background',obs:'From my visit, shared with you'};
 let favs=new Set();
@@ -40,7 +41,7 @@ function renderGrid(){
   });
   $('#grid').innerHTML=list.map(p=>`<div class="card ${p.x?'x':''}" data-p="${p.n}" tabindex="0" role="button">
     <span class="no">${lab(p.n)}</span><span class="star ${favs.has(p.n)?'on':''}" data-fav="${p.n}" title="Favourite">★</span>
-    <div class="ph"><img loading="lazy" src="${imgOf(p.n)}" alt="${p.t}" onerror="this.style.display='none'"></div>
+    <div class="ph"><img loading="lazy" decoding="async" width="640" height="440" src="${thumbOf(p.n)}" alt="${p.t}" onerror="this.style.display='none'"></div>
     <div class="pt"><h4>${p.t}</h4><div class="jpt">${p.jp}</div></div></div>`).join('')||'<p class="note">Nothing here yet.</p>';
 }
 $('#grid').addEventListener('click',e=>{
@@ -266,7 +267,7 @@ function setVB(vb,animate){
   M.vb=vb; mapEl.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   const u=vb.w/690;
   $$('#map .mk').forEach(g=>{
-    g.querySelector('circle').setAttribute('r',(g.classList.contains('sel')?9:7)*u*1.15);
+    g.querySelector('circle').setAttribute('r',(g.classList.contains('sel')?9:7)*u*1.15);const ht=g.querySelector('.hit');if(ht)ht.setAttribute('r',17*u*1.15);
     const t=g.querySelector('text'),fs=7.5*u*1.15; t.setAttribute('font-size',fs); t.setAttribute('y',+g.dataset.cy+fs*.36); t.style.opacity=(vb.w<300||g.classList.contains('sel'))?1:0;
   });
   $$('#map text').forEach(t=>{if(t.closest('.mk'))return;if(!t.dataset.s)t.dataset.s=parseFloat(t.getAttribute('font-size')||t.parentNode.getAttribute('font-size')||10);t.setAttribute('font-size',t.dataset.s*Math.max(u,.28)*1.1)});
@@ -276,16 +277,17 @@ function mapInit(){
   if(M.inited)return; M.inited=true;
   let h=mapBase();
   h+='<g id="mklayer"><line id="sight" x1="0" y1="0" x2="0" y2="0" stroke="#b3392b" stroke-width="1.8" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" opacity="0"/>';
-  PRINTS.filter(p=>!p.v).forEach(p=>{h+=`<g class="mk" data-n="${p.n}" data-cy="${PY(p.ll[0])}"><circle cx="${PX(p.ll[1])}" cy="${PY(p.ll[0])}" r="6" fill="${p.x?'#1d3b6e':'#b3392b'}" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><text x="${PX(p.ll[1])}" y="${PY(p.ll[0])+2.6}" text-anchor="middle" fill="#fff" font-weight="700" style="pointer-events:none;opacity:0">${p.n}</text></g>`});
+  PRINTS.filter(p=>!p.v).forEach(p=>{h+=`<g class="mk" data-n="${p.n}" data-cy="${PY(p.ll[0])}" tabindex="0" role="button" aria-label="${p.n}. ${p.t}"><circle cx="${PX(p.ll[1])}" cy="${PY(p.ll[0])}" r="6" fill="${p.x?'#1d3b6e':'#b3392b'}" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle class="hit" cx="${PX(p.ll[1])}" cy="${PY(p.ll[0])}" r="18"/><text x="${PX(p.ll[1])}" y="${PY(p.ll[0])+2.6}" text-anchor="middle" fill="#fff" font-weight="700" style="pointer-events:none;opacity:0">${p.n}</text></g>`});
   h+='</g>';
   mapEl.innerHTML=h;
+  mapEl.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest&&e.target.closest('.mk');if(g){e.preventDefault();selectMap(+g.dataset.n)}});
   mapEl.addEventListener('click',e=>{const g=e.target.closest('.mk');if(g&&!M.moved)selectMap(+g.dataset.n)});
   const tip=$('#maptip');
   mapEl.addEventListener('pointermove',e=>{
     const g=e.target.closest('.mk');
     if(!g||M.moved||e.pointerType==='touch'){tip.style.display='none';return}
     const p=byN(+g.dataset.n),r=mapEl.parentNode.getBoundingClientRect();
-    if(tip.dataset.n!==String(p.n)){tip.dataset.n=p.n;tip.innerHTML=`<img src="${imgOf(p.n)}" alt=""><div><b>${p.n}. ${p.t}</b><span>${p.jp}</span></div>`}
+    if(tip.dataset.n!==String(p.n)){tip.dataset.n=p.n;tip.innerHTML=`<img src="${thumbOf(p.n)}" alt=""><div><b>${p.n}. ${p.t}</b><span>${p.jp}</span></div>`}
     tip.style.display='block';
     let x=e.clientX-r.left+16,y=e.clientY-r.top+16;const tw=tip.offsetWidth,th=tip.offsetHeight;
     if(x+tw>r.width-6)x=e.clientX-r.left-tw-16; if(y+th>r.height-6)y=e.clientY-r.top-th-16;
@@ -328,7 +330,7 @@ function mapCard(){
   const p=M.sel?byN(M.sel):null;
   let h='';
   if(p){
-    h+=`<img src="${imgOf(p.n)}" alt="${p.t}" data-p="${p.n}"><h3>${p.n}. ${p.t}</h3><div class="note">${p.jp} · ${p.pl}</div>
+    h+=`<img src="${thumbOf(p.n)}" alt="${p.t}" data-p="${p.n}"><h3>${p.n}. ${p.t}</h3><div class="note">${p.jp} · ${p.pl}</div>
     <p style="font-size:15px">${p.c.length>230?p.c.slice(0,230).replace(/\s\S*$/,'')+'…':p.c}</p>
     <button class="btn sm dark" data-p="${p.n}">Zoom into the print</button>`;
   }else h+=`<h3>Click a dot</h3><p class="note">Click any dot on the map. The dashed red line shows the direction of Fuji from that spot. Use <b>Edo</b> to zoom into the crowded city.</p>`;
@@ -389,7 +391,7 @@ function mkLoad(i){
   const g=GAME.find(x=>x.key===MKP[i][0]);MK.g=g;MK.w=g.w;MK.h=g.h;
   g.rgb=g.orig.map(hex2rgb);
   const cv=$('#mc');cv.width=g.w;cv.height=g.h;MK.ctx=cv.getContext('2d');
-  $('#mreal img').src=imgOf(MKP[i][2]);
+  $('#mreal img').src=thumbOf(MKP[i][2]);
   MK.compare=false;$('#mreal').classList.remove('on');$('#mcompare').textContent='Compare with the real print';
   const im=new Image();im.onload=()=>{
     const {w,h}=MK,c=mkCanvas(w,h),x=c.getContext('2d');x.drawImage(im,0,0);
@@ -670,7 +672,7 @@ function mkUI(soft){
   $$('.wcar').forEach(el=>{
     const ns=el.dataset.set.split(',').map(Number);
     const rm=el.closest('.wroom'),rn=rm&&rm.querySelector('.wn')?rm.querySelector('.wn').textContent:'';
-    el.innerHTML=`<div class="wallhd"><span class="wpl">IN THE EXHIBITION</span><span>${rn?'Room '+rn+' · ':''}${ns.length} works hung at Dulwich. Slide along the wall, tap one to look closer.</span></div><button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${lab(n)}. ${p.t}</b><span class="py">${p.v?'Rare variant of no. 2':p.x?'Extra ten':'Original 36'} · ${'1830–33'}</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
+    el.innerHTML=`<div class="wallhd"><span class="wpl">IN THE EXHIBITION</span><span>${rn?'Room '+rn+' · ':''}${ns.length} works hung at Dulwich, shown here as impressions from public collections, not the Dulwich copies. Slide along the wall, tap one to look closer.</span></div><button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" decoding="async" src="${thumbOf(n)}" alt="${p.t}"><div class="pt"><b>${lab(n)}. ${p.t}</b><span class="py">${p.v?'Rare variant of no. 2':p.x?'Extra ten':'Original 36'} · ${'1830–33'}</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
     const tr=el.querySelector('.track');
     el.querySelector('.l').onclick=()=>tr.scrollBy({left:-tr.clientWidth*.8,behavior:'smooth'});
     el.querySelector('.r').onclick=()=>tr.scrollBy({left:tr.clientWidth*.8,behavior:'smooth'});
@@ -680,14 +682,14 @@ function mkUI(soft){
 
 /* ---------------- three Great Waves ---------------- */
 const WAVES=[
- {src:'img/w/a_met.jpg',t:'The Metropolitan Museum of Art',c:'Crisp key-block outlines, a cream sky with soft cloud and a dark horizon band.'},
- {src:'img/w/a_loc.jpg',t:'Library of Congress',c:'A greyer sky and more yellow in the boats. Compare the foam against the first impression.'},
- {src:'img/w/a_aic.jpg',t:'Art Institute of Chicago',c:'A pink sky, with lighter, more broken outlines in places, which can point to a later or more worn impression.'}
+ {src:'img/w/a_met.webp',t:'The Metropolitan Museum of Art',c:'Crisp key-block outlines, a cream sky with soft cloud and a dark horizon band.'},
+ {src:'img/w/a_loc.webp',t:'Library of Congress',c:'A greyer sky and more yellow in the boats. Compare the foam against the first impression.'},
+ {src:'img/w/a_aic.webp',t:'Art Institute of Chicago',c:'A pink sky, with lighter, more broken outlines in places, which can point to a later or more worn impression.'}
 ];
 function openWaves(i){openViewer(WAVES.map(w=>({src:w.src,title:'The Great Wave: '+w.t,html:`<p>${w.c}</p><p class="note">Three different impressions from public collections, standing in for the three shown together at Dulwich. Use the arrows to flip between them and compare.</p>`})),i||0,'photo')}
 function cmpWidget(el,items,label){
   if(!el)return;
-  el.innerHTML=`<div class="wstage">${items.map((w,i)=>`<img src="${w.src}" alt="${label}, ${w.t}" ${i?'':'class="b"'}>`).join('')}</div>
+  el.innerHTML=`<div class="wstage">${items.map((w,i)=>`<img loading="lazy" decoding="async" src="${w.src}" alt="${label}, ${w.t}" ${i?'':'class="b"'}>`).join('')}</div>
   <div class="wctl"><div class="wtabs">${items.map((w,i)=>`<button data-wi="${i}">${w.t}</button>`).join('')}</div>
   ${items.length>2?`<input type="range" class="wsl" min="0" max="${(items.length-1)*100}" value="0" aria-label="Blend between impressions">`:`<input type="range" class="wsl" min="0" max="100" value="0" aria-label="Blend between impressions">`}
   <div class="wbtns"><button class="btn sm wplay">▶ Cycle</button><button class="btn sm wbig">Enlarge</button></div></div>
@@ -703,8 +705,8 @@ function cmpWidget(el,items,label){
 }
 cmpWidget($('#wcomp'),WAVES,'The Great Wave');
 const CMP=[
- [{src:'img/cmp/tsu_0.jpg',t:'Met: all blue',c:'Almost all blue: pale blue sky and water, blue-green island, buff boats.'},{src:'img/cmp/tsu_1.jpg',t:'Met: red boats',c:'The same blue plan with colour added: orange-red boats, a yellow band in the sky and green hills.'},{src:'img/cmp/tsu_2.jpg',t:'Library of Congress',c:'A third impression with a strong ochre sky, a dark green island and orange boats.'}],
- [{src:'img/cmp/hon_0.jpg',t:'Met: pink ground',c:'Blue washes with a pink-flesh ground and touches of green on the roofs.'},{src:'img/cmp/hon_1.jpg',t:'Library of Congress',c:'A darker, browner impression: the pink ground has gone to tan.'}]
+ [{src:'img/cmp/tsu_0.webp',t:'Met: all blue',c:'Almost all blue: pale blue sky and water, blue-green island, buff boats.'},{src:'img/cmp/tsu_1.webp',t:'Met: red boats',c:'The same blue plan with colour added: orange-red boats, a yellow band in the sky and green hills.'},{src:'img/cmp/tsu_2.webp',t:'Library of Congress',c:'A third impression with a strong ochre sky, a dark green island and orange boats.'}],
+ [{src:'img/cmp/hon_0.webp',t:'Met: pink ground',c:'Blue washes with a pink-flesh ground and touches of green on the roofs.'},{src:'img/cmp/hon_1.webp',t:'Library of Congress',c:'A darker, browner impression: the pink ground has gone to tan.'}]
 ].map(set=>set.map(x=>({...x,n:'Different impressions of the same design from the Met and the Library of Congress, lined up on top of each other. They stand in for what Dulwich showed; I do not know which printing came first.'})));
 const cc=$('#ccomp');
 if(cc){cc.innerHTML=CMP.map((_,i)=>`<div class="cw" data-cw="${i}" ${i?'style="display:none"':''}></div>`).join('');
@@ -713,7 +715,7 @@ if(cc){cc.innerHTML=CMP.map((_,i)=>`<div class="cw" data-cw="${i}" ${i?'style="d
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cmp]');if(c){e.preventDefault();openWaves(+c.dataset.cmp)}});
 
 /* ---------------- boot ---------------- */
-$('#herobg').style.backgroundImage="url('img/02.jpg')";
+$('#herobg').style.backgroundImage="url('img/02.webp')";
 renderGrid();
 go(location.hash.slice(1)||'exhibition',true);
 
@@ -773,7 +775,7 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
   function mk(el,front,back,seal,hint,cls,pic){const w=document.createElement('div');w.className='flip '+(cls||'');w.tabIndex=0;w.setAttribute('role','button');w.setAttribute('aria-pressed','false');w.setAttribute('aria-label','Turn the card over');
     w.style.setProperty('--rot',ROT[fi%ROT.length]+'deg');w.style.setProperty('--ty',TY[(fi*3)%TY.length]+'px');fi++;
     w.innerHTML=`<div class="fin"><div class="ff"><span class="seal">${seal}</span><div class="ft">${front}</div>${TURN}</div><div class="fb">${back}${TURN}</div></div>`;
-    if(pic){w.classList.add('pic');w.querySelector('.ff').style.backgroundImage=`linear-gradient(180deg,rgba(10,16,30,0) 38%,rgba(10,16,30,.88) 100%),url(img/${pic}.jpg)`}
+    if(pic){w.classList.add('pic');w.querySelector('.ff').style.backgroundImage=`linear-gradient(180deg,rgba(10,16,30,0) 38%,rgba(10,16,30,.88) 100%),url(img/t/${pic}.webp)`}
     el.replaceWith(w);const tog=()=>{w.classList.toggle('on');w.setAttribute('aria-pressed',w.classList.contains('on'))};
     w.addEventListener('click',e=>{if(e.target.closest('a'))return;tog()});w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});return w}
   root.querySelectorAll('dl.about-fuji > div').forEach((d,i)=>{mk(d,d.querySelector('dt').innerHTML,d.querySelector('dd').innerHTML,KJ.about[i]||'山','Tap to turn','',PIC.about[i])});
@@ -896,33 +898,33 @@ if(/[?&]hot=edit/.test(location.search)){
    {s:1834,e:1849.4,t:'The old man mad about painting',k:'late masterpieces',c:'#dcd9ea',b:'#5a4f93',d:'<em>One Hundred Views of Mount Fuji</em>, big paintings, a studio fire in 1839 and a stay in the mountains at Obuse.'}
   ];
   const NAMES=[
-   {s:1760,e:1779,t:'Tokitarō',j:'時太郎',d:'His birth name. He is said to have grown up in Honjo, the Edo district shown in <a href="#" data-p="37">no. 37, the timberyard</a>.',img:'img/37.jpg',cap:'Honjo timberyard, no. 37'},
-   {s:1779,e:1795,t:'Shunrō',j:'春朗',d:'The name his master Katsukawa Shunshō gave him. He signed his first published prints, of kabuki actors, with it.',img:'img/names/shunro.jpg',cap:'Kabuki actor print of 1791, signed Shunrō (春朗) at the bottom'},
+   {s:1760,e:1779,t:'Tokitarō',j:'時太郎',d:'His birth name. He is said to have grown up in Honjo, the Edo district shown in <a href="#" data-p="37">no. 37, the timberyard</a>.',img:'img/t/37.webp',cap:'Honjo timberyard, no. 37'},
+   {s:1779,e:1795,t:'Shunrō',j:'春朗',d:'The name his master Katsukawa Shunshō gave him. He signed his first published prints, of kabuki actors, with it.',img:'img/names/shunro.webp',cap:'Kabuki actor print of 1791, signed Shunrō (春朗) at the bottom'},
    {s:1795,e:1798,t:'Sōri',j:'宗理',d:'After leaving the Katsukawa school he worked for a time as Tawaraya Sōri, making surimono and illustrations for comic poem books. I could not find an image I can safely attribute to this name.'},
    {s:1798,e:1810,t:'Hokusai',j:'北斎',d:'“Northern Star Studio”. He passed his old name on to a pupil in 1798 and went independent; he later added Katsushika, the district he came from, and became Katsushika Hokusai. I could not find an image I can safely attribute to the early years of this name.'},
-   {s:1810,e:1820,t:'Taitō',j:'戴斗',d:'The name he used while the <em>Hokusai Manga</em> sketchbooks began in 1814.',img:'img/names/manga.jpg',cap:'A Hokusai Manga page'},
-   {s:1820,e:1834,t:'Iitsu',j:'為一',d:'“One again”. The Fuji series is signed “Hokusai aratame Iitsu”, Hokusai changed to Iitsu.',img:'img/names/sig.jpg',cap:'Signature on the Great Wave'},
-   {s:1834,e:1849.4,t:'Gakyō Rōjin Manji',j:'画狂老人卍',d:'“Old Man Mad About Painting”, the name he took for his last years. He is said to have used around thirty names in all; treat the exact count as tradition.',img:'img/names/eisen.jpg',cap:'A portrait of Hokusai by his pupil Keisai Eisen, before 1848'}
+   {s:1810,e:1820,t:'Taitō',j:'戴斗',d:'The name he used while the <em>Hokusai Manga</em> sketchbooks began in 1814.',img:'img/names/manga.webp',cap:'A Hokusai Manga page'},
+   {s:1820,e:1834,t:'Iitsu',j:'為一',d:'“One again”. The Fuji series is signed “Hokusai aratame Iitsu”, Hokusai changed to Iitsu.',img:'img/names/sig.webp',cap:'Signature on the Great Wave'},
+   {s:1834,e:1849.4,t:'Gakyō Rōjin Manji',j:'画狂老人卍',d:'“Old Man Mad About Painting”, the name he took for his last years. He is said to have used around thirty names in all; treat the exact count as tradition.',img:'img/names/eisen.webp',cap:'A portrait of Hokusai by his pupil Keisai Eisen, before 1848'}
   ];
   const EV=[
-   {y:1760,ap:1,l:'Born in Edo',lv:0,t:'Born in Edo',d:'Traditionally in 1760, in the city that would become Tokyo. Named Tokitarō. He is said to have grown up in Honjo, the district shown in <a href="#" data-p="37">no. 37</a>.',img:'img/37.jpg',cap:'Honjo timberyard, from the Fuji series (no. 37)'},
-   {y:1779,l:'First prints',lv:1,w:1,t:'First prints, as Shunrō',d:'He joins the studio of Katsukawa Shunshō, a leading actor-print designer, and takes the name Shunrō. His first published prints, of kabuki actors, appear in 1779.',img:'img/names/shunro.jpg',cap:'An actor print of 1791 signed Shunrō'},
+   {y:1760,ap:1,l:'Born in Edo',lv:0,t:'Born in Edo',d:'Traditionally in 1760, in the city that would become Tokyo. Named Tokitarō. He is said to have grown up in Honjo, the district shown in <a href="#" data-p="37">no. 37</a>.',img:'img/t/37.webp',cap:'Honjo timberyard, from the Fuji series (no. 37)'},
+   {y:1779,l:'First prints',lv:1,w:1,t:'First prints, as Shunrō',d:'He joins the studio of Katsukawa Shunshō, a leading actor-print designer, and takes the name Shunrō. His first published prints, of kabuki actors, appear in 1779.',img:'img/names/shunro.webp',cap:'An actor print of 1791 signed Shunrō'},
    {y:1786,ap:1,l:'Marries',lv:2,t:'First marriage',d:'During his years with Shunshō he marries. Very little is known about his first wife.',yl:'1780s'},
    {y:1792,ap:1,l:'First wife dies',lv:3,t:'His first wife dies',d:'She dies in the early 1790s.',yl:'early 1790s'},
    {y:1793,l:'Shunshō dies',lv:0,t:'His master dies',d:'After Shunshō dies, Hokusai starts exploring other styles, including European ones seen in imported Dutch and French copper engravings. He is soon expelled from the Katsukawa school by Shunshō’s chief disciple, Shunkō. He later said the embarrassment drove his art.'},
    {y:1797,l:'Marries again',lv:1,t:'A second marriage',d:'He marries again, but this wife also dies after a short time. Between the two wives he had two sons and three daughters; the youngest daughter, Ei, known as Ōi, became his assistant and a painter in her own right.',more:'oi'},
    {y:1798,l:'Goes independent',lv:2,t:'On his own',d:'He passes his old name on to a pupil and sets out as an independent artist, free of any school for the first time, as Hokusai.'},
    {y:1804,l:'Giant Daruma',lv:3,w:1,t:'The giant Daruma',d:'At an Edo festival he is said to have painted a huge portrait of the monk Daruma, around 200 square metres, using a broom and buckets of ink. It was brilliant publicity.'},
-   {y:1814,l:'Hokusai Manga',lv:0,w:1,t:'Hokusai Manga',d:'“Manga” here means “random” or “whimsical sketches”, not modern comics. These books gathered drawings of people, animals, gods, landscapes and daily life, and worked as a drawing manual. The first volume came out in 1814; more followed, some after his death. This page shows bathers.',img:'img/car/manga.jpg',cap:'A Hokusai Manga page of bathers'},
+   {y:1814,l:'Hokusai Manga',lv:0,w:1,t:'Hokusai Manga',d:'“Manga” here means “random” or “whimsical sketches”, not modern comics. These books gathered drawings of people, animals, gods, landscapes and daily life, and worked as a drawing manual. The first volume came out in 1814; more followed, some after his death. This page shows bathers.',img:'img/car/manga.webp',cap:'A Hokusai Manga page of bathers'},
    {y:1820,l:'Fame grows',lv:1,t:'Fame across Japan',d:'He changes his name to Iitsu, and a period begins in which he becomes famous throughout Japan.'},
-   {y:1831,l:'36 Views of Fuji',lv:0,gold:1,w:1,t:'Thirty-six Views of Mount Fuji',yl:'1830–33',d:'The Fuji prints at the heart of this site, begun when he was about seventy. The Great Wave made his name abroad.',img:'img/w/met.jpg',cap:'The Great Wave off Kanagawa',print:1},
-   {y:1832.6,l:'Waterfalls',lv:3,w:1,t:'A Tour of Waterfalls',yl:'c. 1832',d:'Eight prints of waterfalls in different provinces, made in the same years. Here Kirifuri Falls in Shimotsuke.',img:'img/car/falls.jpg',cap:'Kirifuri Waterfall'},
-   {y:1834.5,l:'100 Views',lv:1,w:1,t:'One Hundred Views of Mount Fuji',yl:'1834–35',d:'A different project from the colour prints: a three-volume illustrated book (the third came out later, around 1849) printed in black and grey. It shows Fuji in over a hundred small designs, from a dragon among the clouds to a view through a window. He signed it “Gakyō Rōjin Manji”.',img:'img/car/dragon.jpg',cap:'A dragon rising to Mount Fuji'},
+   {y:1831,l:'36 Views of Fuji',lv:0,gold:1,w:1,t:'Thirty-six Views of Mount Fuji',yl:'1830–33',d:'The Fuji prints at the heart of this site, begun when he was about seventy. The Great Wave made his name abroad.',img:'img/w/met.webp',cap:'The Great Wave off Kanagawa',print:1},
+   {y:1832.6,l:'Waterfalls',lv:3,w:1,t:'A Tour of Waterfalls',yl:'c. 1832',d:'Eight prints of waterfalls in different provinces, made in the same years. Here Kirifuri Falls in Shimotsuke.',img:'img/car/falls.webp',cap:'Kirifuri Waterfall'},
+   {y:1834.5,l:'100 Views',lv:1,w:1,t:'One Hundred Views of Mount Fuji',yl:'1834–35',d:'A different project from the colour prints: a three-volume illustrated book (the third came out later, around 1849) printed in black and grey. It shows Fuji in over a hundred small designs, from a dragon among the clouds to a view through a window. He signed it “Gakyō Rōjin Manji”.',img:'img/car/dragon.webp',cap:'A dragon rising to Mount Fuji'},
    {y:1839,l:'Studio fire',lv:0,t:'A fire destroys his studio',d:'A fire in 1839 destroys his studio and much of his work. By then younger artists such as Hiroshige were growing more popular.'},
    {y:1843,ap:1,l:'To Obuse',lv:2,t:'To the mountains at Obuse',yl:'c. 1843, aged 83',d:'At about 83 he travels to Obuse in Shinano at the invitation of a wealthy farmer, and stays for several years, painting masterpieces including the Masculine and Feminine Waves.'},
    {y:1849,l:'Dies, about 89',lv:3,rt:1,t:'His last years',yl:'10 May 1849',d:'He dies in Edo aged about 89. He is said to have wished for ten more years, or five, to become a true painter.'}
   ];
-  const OI={t:'Ōi, his daughter',yl:'later years',d:'Katsushika Ōi (葛飾応為) was a painter in her own right and worked in his studio in his last decades. Scholars are now reassessing how far she shaped his late work. Her best-known painting, <em>Night Scene in the Yoshiwara</em>, is shown here, with its lantern light and deep shadows.',img:'img/car/oi.jpg',cap:'Night Scene in the Yoshiwara, by Ōi'};
+  const OI={t:'Ōi, his daughter',yl:'later years',d:'Katsushika Ōi (葛飾応為) was a painter in her own right and worked in his studio in his last decades. Scholars are now reassessing how far she shaped his late work. Her best-known painting, <em>Night Scene in the Yoshiwara</em>, is shown here, with its lantern light and deep shadows.',img:'img/car/oi.webp',cap:'Night Scene in the Yoshiwara, by Ōi'};
   const eraAt=y=>ERAS.find(e=>y>=e.s&&y<e.e)||ERAS[ERAS.length-1],nameAt=y=>NAMES.find(e=>y>=e.s&&y<e.e)||NAMES[NAMES.length-1];
   let h='<div class="tlbar"><div class="tlread"><b id="tly">1760</b><span id="tla"></span><span class="tlg" id="tln"></span></div><div class="tlbtn"><button id="tlp">‹ Earlier</button><button id="tlx">Later ›</button><button id="tlf" class="gold">Fuji series</button></div></div>';
   h+='<div class="tlw"><div class="tls" id="tls" tabindex="0" aria-label="Hokusai timeline, scroll sideways"><div class="tlt" style="width:'+W+'px">';
@@ -995,7 +997,10 @@ if(/[?&]hot=edit/.test(location.search)){
   function upd(){tk=0;const tab=document.getElementById('t-exhibition'),secs=[...document.querySelectorAll('#t-exhibition .sec')];
     if(!tab||!tab.classList.contains('on')||!mq.matches||rm.matches){secs.forEach(e=>e.style.opacity='');return}
     const vh=innerHeight,vc=vh*.5;
-    secs.forEach(e=>{const r=e.getBoundingClientRect();let o=1;if(r.top>vc||r.bottom<vc){const d=r.top>vc?r.top-vc:vc-r.bottom;o=Math.max(.08,1-d/(vh*.42))}e.style.opacity=o.toFixed(2)})}
+    secs.forEach(e=>{const r=e.getBoundingClientRect();let o=1;if(!e.contains(document.activeElement)&&(r.top>vc||r.bottom<vc)){const d=r.top>vc?r.top-vc:vc-r.bottom;o=Math.max(.35,1-d/(vh*.5))}e.style.opacity=o.toFixed(2)})}
   const q=()=>{if(!tk)tk=requestAnimationFrame(upd)};
-  addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('hashchange',()=>setTimeout(q,60));setTimeout(q,300);
+  addEventListener('scroll',q,{passive:true});addEventListener('focusin',q);addEventListener('resize',q);addEventListener('hashchange',()=>setTimeout(q,60));setTimeout(q,300);
 })();
+
+/* skip link: jump to the open tab */
+document.getElementById('skip').addEventListener('click',e=>{e.preventDefault();const t=document.querySelector('section.tab.on');if(t){t.setAttribute('tabindex','-1');t.focus();t.scrollIntoView()}});

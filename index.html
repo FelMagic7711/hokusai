@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hokusai · Thirty-six Views of Mount Fuji — a visit, relived</title>
+<meta name="description" content="A personal companion to the Dulwich Picture Gallery show of Hokusai's Thirty-six Views of Mount Fuji: all 46 prints, a map of where he stood, and how the woodblocks were made.">
+<meta property="og:type" content="website"><meta property="og:title" content="Hokusai · Thirty-six Views of Mount Fuji, relived"><meta property="og:description" content="All 46 prints, a map of where Hokusai stood, and the printing process, after a visit to Dulwich Picture Gallery."><meta property="og:image" content="https://hokusai.renegade-renegade261.workers.dev/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://hokusai.renegade-renegade261.workers.dev/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Hokusai · Thirty-six Views of Mount Fuji, relived"><meta name="twitter:image" content="https://hokusai.renegade-renegade261.workers.dev/img/og.jpg">
+<meta name="theme-color" content="#1c2a44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2a44'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23b3392b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -467,6 +472,11 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .mapcart b{writing-mode:vertical-rl;font:700 15px/1.1 var(--serif);color:#1c2a44;letter-spacing:.14em}
 .mapcart i{font-style:normal;background:var(--beni);color:#fff;width:22px;height:22px;display:grid;place-items:center;font:700 14px/1 var(--serif);border-radius:2px;margin-top:2px}
 .tab>.wrap.sec>h2{position:relative}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:#1c2a44;color:#fff;padding:10px 16px;border-radius:6px;font-weight:700;text-decoration:none}.skip:focus{top:10px;outline:3px solid #f3d58a}
+section.tab:focus{outline:none}
+.mk:focus{outline:none}.mk:focus-visible circle{stroke:#000;stroke-width:3px}
+.mk .hit{display:none;fill:transparent;stroke:none;pointer-events:all}
+@media(pointer:coarse){.mk .hit{display:block}}
 /* margin layout: cards sit beside the content on wide screens */
 .split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px;align-items:start;margin:8px 0}
 
@@ -563,6 +573,7 @@ footer a{color:var(--ink2)}
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<a class="skip" id="skip" href="#">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#exhibition"><i></i>富嶽三十六景</a>
   <nav id="nav">
@@ -605,7 +616,7 @@ footer a{color:var(--ink2)}
     <div class="sec" style="padding-top:8px">
       <h2>A life in works</h2>
       <p class="sub">Born in Edo in 1760 and working until he died in 1849, Hokusai spent seventy years drawing, and changed his name along the way. Slide through his life: eras of work on top, life events in the middle, and the names he used below.</p>
-      <div class="lifehero"><img src="img/names/self.jpg" alt="Hokusai, self-portrait as an old man"><div><div class="hbj" aria-hidden="true">葛飾北斎</div><div class="hbn">Katsushika Hokusai</div><div class="hbd">born Edo 1760 · died Edo 1849</div><p>Painter, print designer and book illustrator, and a man who kept changing his name. This is the story of the seventy years it took to get to Fuji.</p></div></div>
+      <div class="lifehero"><img src="img/names/self.webp" alt="Hokusai, self-portrait as an old man"><div><div class="hbj" aria-hidden="true">葛飾北斎</div><div class="hbn">Katsushika Hokusai</div><div class="hbd">born Edo 1760 · died Edo 1849</div><p>Painter, print designer and book illustrator, and a man who kept changing his name. This is the story of the seventy years it took to get to Fuji.</p></div></div>
       <div class="tl" id="tl"></div>
       <aside class="fun" data-t="A late bloomer"><span class="fi">Did you know?</span><p>Hokusai was about seventy when the Fuji prints appeared (born 1760, series 1830–33), and about 89 when he died in 1849. He is said to have called everything before seventy “not worth bothering about”.</p></aside>
       <aside class="fun" data-t="Names, and ninety homes"><span class="fi">Did you know?</span><p>Hokusai is said to have used around thirty different names and to have moved house about ninety times, often because he could not be bothered to clean. The usual story says he signed the Fuji series “Hokusai aratame Iitsu”, “Hokusai, changed to Iitsu”. Treat the exact counts as tradition, not record.</p></aside>
@@ -668,15 +679,15 @@ footer a{color:var(--ink2)}
       <div class="two">
         <div>
           <h2>From drawing to print</h2>
-          <figure class="kuni"><img loading="lazy" src="img/kunisada.jpg" alt="Kunisada's triptych of women making woodblock prints"><figcaption>Utagawa Kunisada (Toyokuni III), <em>Artisans</em> (Shokunin), 1857 triptych, with women at each stage: drawing the design, carving with a mallet and chisel, brushing ink, rubbing a sheet with the baren, sharpening tools, and paper hung up to dry. A wall-sized blow-up hung in the gallery. British Museum 1907,0531,0.204; this scan is from Wikimedia Commons.</figcaption></figure>
+          <figure class="kuni"><img loading="lazy" src="img/kunisada.webp" alt="Kunisada's triptych of women making woodblock prints"><figcaption>Utagawa Kunisada (Toyokuni III), <em>Artisans</em> (Shokunin), 1857 triptych, with women at each stage: drawing the design, carving with a mallet and chisel, brushing ink, rubbing a sheet with the baren, sharpening tools, and paper hung up to dry. A wall-sized blow-up hung in the gallery. British Museum 1907,0531,0.204; the print is from 1857 and out of copyright, but I have not checked the reuse terms of this particular scan (via Wikimedia Commons), so treat it as credited, not cleared.</figcaption></figure>
           <p class="note">This is how the gallery explained it. A wall-sized blow-up of Kunisada's 1857 print of a printing workshop (British Museum) walked you through the steps.</p>
           <div class="panel"><ol class="steps">
             <li><b>Commission.</b> The publisher (here Nishimuraya Yohachi) commissions the series, often releasing popular ones in stages. <strong>Look out for his emblem:</strong> a white swirl that turns up on a porter's pack and a horse's saddle-cloth, as in the two details below.</li>
-            <li><figure class="stepimg"><img loading="lazy" src="img/step-design.jpg" alt="A woman drawing a design at a low desk"><figcaption>Drawing the design</figcaption></figure><b>Design.</b> The artist makes a “block-ready” drawing: charcoal, corrections in red, then a final black outline. The crop is from Kunisada's triptych above, as are the next two.</li>
-            <li><figure class="stepimg"><img loading="lazy" src="img/step-carve.jpg" alt="A woman carving a block with a mallet and chisel"><figcaption>Carving with mallet and chisel</figcaption></figure><b>Carving.</b> The drawing is pasted face-down on a cherry-wood block and carved away to leave the <em>key block</em>. The original drawing is destroyed.</li>
-            <li><figure class="stepimg"><img loading="lazy" src="img/step-print.jpg" alt="A woman rubbing a sheet with a baren on a block"><figcaption>Rubbing with the baren</figcaption></figure><b>Printing.</b> One block per colour, each lined up precisely, then rubbed onto damp paper with a <em>baren</em>.</li>
+            <li><figure class="stepimg"><img loading="lazy" src="img/step-design.webp" alt="A woman drawing a design at a low desk"><figcaption>Drawing the design</figcaption></figure><b>Design.</b> The artist makes a “block-ready” drawing: charcoal, corrections in red, then a final black outline. The crop is from Kunisada's triptych above, as are the next two.</li>
+            <li><figure class="stepimg"><img loading="lazy" src="img/step-carve.webp" alt="A woman carving a block with a mallet and chisel"><figcaption>Carving with mallet and chisel</figcaption></figure><b>Carving.</b> The drawing is pasted face-down on a cherry-wood block and carved away to leave the <em>key block</em>. The original drawing is destroyed.</li>
+            <li><figure class="stepimg"><img loading="lazy" src="img/step-print.webp" alt="A woman rubbing a sheet with a baren on a block"><figcaption>Rubbing with the baren</figcaption></figure><b>Printing.</b> One block per colour, each lined up precisely, then rubbed onto damp paper with a <em>baren</em>.</li>
             <li><b>Selling.</b> Around two hundred prints a day could be pulled, sold through print and book shops. Bristol Museums says scholars estimate each design was printed as many as 8,000 times, and a print cost about as much as a large meal.</li>
-          </ol><div class="emb2"><figure><img loading="lazy" src="img/emblem1.jpg" alt="Detail: a porter with a swirl emblem on his pack"><figcaption>On a porter's pack (no. 40)</figcaption></figure><figure><img loading="lazy" src="img/emblem2.jpg" alt="Detail: a swirl emblem on a horse's saddle-cloth"><figcaption>On a horse's saddle-cloth (no. 36)</figcaption></figure></div>
+          </ol><div class="emb2"><figure><img loading="lazy" src="img/emblem1.webp" alt="Detail: a porter with a swirl emblem on his pack"><figcaption>On a porter's pack (no. 40)</figcaption></figure><figure><img loading="lazy" src="img/emblem2.webp" alt="Detail: a swirl emblem on a horse's saddle-cloth"><figcaption>On a horse's saddle-cloth (no. 36)</figcaption></figure></div>
           <p class="note" style="margin-top:12px"><b>Why early impressions matter.</b> The sharp ridges on a fresh block blunt with every sheet pressed down, so early impressions are the closest to Hokusai's intent. The show deliberately leans on rare, early ones.</p></div>
         </div>
         <div>
@@ -704,15 +715,15 @@ footer a{color:var(--ink2)}
       <h2>Things to look for</h2>
       <p class="sub">A few little games to play once you start hunting for Fuji. Tap a picture to open the whole print.</p>
       <div class="looks2">
-        <div class="lhk"><button data-p="19"><img src="img/d/toto.jpg" alt="" loading="lazy"></button><b>Triangles</b><span>Fuji's cone echoed in a timber, a roof, a rock, a net. Also <a href="#" data-p="21">Mitsui shop</a> and <a href="#" data-p="15">Kajikazawa</a>.</span></div>
-        <div class="lhk"><button data-p="18"><img src="img/d/ejiri.jpg" alt="" loading="lazy"></button><b>Wind</b><span>Hats and paper fly, trees bend, and the line of flying sheets follows Fuji's slope at Ejiri.</span></div>
-        <div class="lhk"><button data-p="32"><img src="img/d/sekiya.jpg" alt="" loading="lazy"></button><b>Hats hiding faces</b><span>Circles of straw instead of faces at Sekiya.</span></div>
-        <div class="lhk"><button data-p="45"><img src="img/d/kanaya.jpg" alt="" loading="lazy"></button><b>Nobody looks</b><span>At Kanaya, Fuji is a backdrop to the hard work of crossing a river.</span></div>
-        <div class="lhk"><button data-p="14"><img src="img/d/umezawa.jpg" alt="" loading="lazy"></button><b>The empty ones</b><span>Only three prints have no people; Umezawa is all cranes.</span></div>
-        <div class="lhk"><button data-p="39"><img src="img/d/goten.jpg" alt="" loading="lazy"></button><b>The publisher's mark</b><span>At Gotenyama the press name, Nishimuraya Yohachi, appears inside the picture, on a boy's bundle.</span></div>
-        <div class="lhk"><button data-p="36"><img src="img/d/hodo.jpg" alt="" loading="lazy"></button><b>Green, not blue</b><span>Where green carries the mood: Hodogaya's pines.</span></div>
-        <div class="lhk"><button data-cmp="0"><img src="img/d/wave.jpg" alt="" loading="lazy"></button><b>Same wave, three times</b><span>Compare three impressions of the Great Wave, as in room 1. <a href="#" data-cmp="0">Open the comparison</a>.</span></div>
-        <div class="lhk"><button data-p="21"><img src="img/d/mitsui.jpg" alt="" loading="lazy"></button><b>Roof and kite</b><span>At the Mitsui shop in Suruga-chō, workmen on the roof and a kite in the sky.</span></div>
+        <div class="lhk"><button data-p="19"><img src="img/d/toto.webp" alt="" loading="lazy"></button><b>Triangles</b><span>Fuji's cone echoed in a timber, a roof, a rock, a net. Also <a href="#" data-p="21">Mitsui shop</a> and <a href="#" data-p="15">Kajikazawa</a>.</span></div>
+        <div class="lhk"><button data-p="18"><img src="img/d/ejiri.webp" alt="" loading="lazy"></button><b>Wind</b><span>Hats and paper fly, trees bend, and the line of flying sheets follows Fuji's slope at Ejiri.</span></div>
+        <div class="lhk"><button data-p="32"><img src="img/d/sekiya.webp" alt="" loading="lazy"></button><b>Hats hiding faces</b><span>Circles of straw instead of faces at Sekiya.</span></div>
+        <div class="lhk"><button data-p="45"><img src="img/d/kanaya.webp" alt="" loading="lazy"></button><b>Nobody looks</b><span>At Kanaya, Fuji is a backdrop to the hard work of crossing a river.</span></div>
+        <div class="lhk"><button data-p="14"><img src="img/d/umezawa.webp" alt="" loading="lazy"></button><b>The empty ones</b><span>Only three prints have no people; Umezawa is all cranes.</span></div>
+        <div class="lhk"><button data-p="39"><img src="img/d/goten.webp" alt="" loading="lazy"></button><b>The publisher's mark</b><span>At Gotenyama the press name, Nishimuraya Yohachi, appears inside the picture, on a boy's bundle.</span></div>
+        <div class="lhk"><button data-p="36"><img src="img/d/hodo.webp" alt="" loading="lazy"></button><b>Green, not blue</b><span>Where green carries the mood: Hodogaya's pines.</span></div>
+        <div class="lhk"><button data-cmp="0"><img src="img/d/wave.webp" alt="" loading="lazy"></button><b>Same wave, three times</b><span>Compare three impressions of the Great Wave, as in room 1. <a href="#" data-cmp="0">Open the comparison</a>.</span></div>
+        <div class="lhk"><button data-p="21"><img src="img/d/mitsui.webp" alt="" loading="lazy"></button><b>Roof and kite</b><span>At the Mitsui shop in Suruga-chō, workmen on the roof and a kite in the sky.</span></div>
       </div>
     </div>
   </div>
@@ -751,7 +762,7 @@ footer a{color:var(--ink2)}
 <!-- ===================== COLOUR ===================== -->
 <section class="tab" id="t-make"><div class="wrap sec">
   <span class="eyebrow">The craft</span><h2>How it was made: be the printer</h2>
-  <figure class="kuni wide"><a href="#process"><img loading="lazy" src="img/kunisada.jpg" alt="Kunisada's triptych of women making woodblock prints"></a><figcaption>The workshop as Kunisada drew it in 1857, with women at every stage. The gallery showed it wall-sized. <a href="#process">Read the steps</a>.</figcaption></figure>
+  <figure class="kuni wide"><a href="#process"><img loading="lazy" src="img/kunisada.webp" alt="Kunisada's triptych of women making woodblock prints"></a><figcaption>The workshop as Kunisada drew it in 1857, with women at every stage. The gallery showed it wall-sized. <a href="#process">Read the steps</a>.</figcaption></figure>
   <p class="sub">Do each step with your own hands, in the order the Edo workshop did it: paste the artist's draft on a cherry-wood block, carve it, brush on the ink, lay the damp paper, rub it with the baren and peel the sheet. Then repeat for every colour. The blocks here are derived from real prints.</p>
   <div class="picks" id="mpicks"></div>
   <div class="makewrap">
@@ -786,7 +797,7 @@ footer a{color:var(--ink2)}
 </div></section>
 
 <footer><div class="wrap">
-  <details class="about"><summary>About this page &amp; sources</summary><p>A personal, non-commercial companion made after a visit to <em>Hokusai: Thirty-six Views of Mount Fuji from the Iuchi Collection</em> at Dulwich Picture Gallery. It is not affiliated with the gallery. The prints are 19th-century public-domain works, sourced from Wikimedia Commons (scans of impressions held by the Metropolitan Museum of Art, the Rijksmuseum and others); the exhibition's own photography belongs to the gallery, apart from the one Blue Fuji press image, shown with credit. Commentary marked “Reviews” is paraphrased from published reviews; “Gallery label” is quoted from labels at the exhibition; “Background” is a general note, not gallery text. The complete set of wall texts isn't here.</p>
+  <details class="about"><summary>About this page &amp; sources</summary><p>A personal, non-commercial companion made after a visit to <em>Hokusai: Thirty-six Views of Mount Fuji from the Iuchi Collection</em> at Dulwich Picture Gallery. It is not affiliated with the gallery. The prints are 19th-century public-domain works, sourced from Wikimedia Commons (scans of impressions held by the Metropolitan Museum of Art, the Rijksmuseum and others; the Great Wave comparisons and the colour comparisons are from the Metropolitan Museum of Art, the Art Institute of Chicago and the Library of Congress, as labelled). The Kunisada triptych and the crops taken from it are credited to the British Museum, and I have not independently cleared the reuse terms of that scan; the exhibition's own photography belongs to the gallery, apart from the one Blue Fuji press image, shown with credit. Commentary marked “Reviews” is paraphrased from published reviews; “Gallery label” is quoted from labels at the exhibition; “Background” is a general note, not gallery text. The complete set of wall texts isn't here.</p>
   <p class="note">Sources consulted:</p>
   <ul class="sources note">
     <li><a href="https://www.ianvisits.co.uk/articles/a-rare-chance-to-see-hokusais-complete-mount-fuji-series-in-london-93452/">ianVisits</a> (three Great Waves, dry garden, make-your-own print)</li>
