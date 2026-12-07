@@ -828,3 +828,25 @@ if(/[?&]hot=edit/.test(location.search)){
     ed.innerHTML='<b>'+txt+'</b> (copied)';try{navigator.clipboard.writeText(txt)}catch(_){}
   });
 }
+
+/* ---------------- margin layout ---------------- */
+(function(){
+  function split(mains,side,cls){
+    const s=document.createElement('div');s.className='split '+(cls||'');mains[0].before(s);
+    const m=document.createElement('div');m.className='sp-main';mains.forEach(n=>m.appendChild(n));
+    const r=document.createElement('div');r.className='sp-side';r.appendChild(side);s.append(m,r);return s}
+  const decks=[...document.querySelectorAll('.deck')];
+  decks.forEach(d=>{
+    const n=d.querySelectorAll('.fun.flip').length,cls=n>1?'pair':'',pv=d.previousElementSibling,pr=d.parentElement;
+    if(pr.classList.contains('wrap-fun')){const intro=document.querySelector('.sec.intro');if(intro){split([intro],d,cls);pr.remove()}}
+    else if(pv&&pv.classList.contains('lifew')){split([pv],d,cls)}
+    else if(pv&&pv.id==='wcomp'){const note=pv.previousElementSibling,hd=note&&note.previousElementSibling;split([hd,note,pv].filter(Boolean),d,cls)}
+    else if(pv&&pv.classList.contains('numgrid')){const pb=pv.querySelector('.pixbox');if(pb){pb.classList.add('has-deck');pb.appendChild(d)}}
+    else if(pr.closest('.wh')||pr.classList.contains('wh')){
+      const room=d.closest('.wroom'),hd=[...room.children].find(e=>e.matches('h4.sh')&&/more blue/i.test(e.textContent));
+      if(hd){const nodes=[];for(let e=hd;e;e=e.nextElementSibling)nodes.push(e);split(nodes,d,cls)}}
+  });
+  // emblem crops belong with the Commission step
+  const li=document.querySelector('#process .steps li'),em=document.querySelector('#process .emb2');
+  if(li&&em)li.appendChild(em);
+})();

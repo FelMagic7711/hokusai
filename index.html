@@ -322,6 +322,23 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .wh .deck.in{margin-left:auto;align-self:flex-start}.wh>div:not(.deck){flex:1;min-width:0}
 @media(max-width:900px){.introrow{grid-template-columns:1fr}.wh{flex-wrap:wrap}.wh .deck.in{margin:10px 0 0}}
 .deck{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start;margin:22px 0;padding:8px 16px 10px;background:rgba(38,64,111,.06);border-radius:12px}
+
+/* margin layout: cards sit beside the content on wide screens */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px;align-items:start;margin:8px 0}
+.split.pair{grid-template-columns:minmax(0,1fr) 560px}
+.split>.sp-main{min-width:0}.split>.sp-main>.sec{padding-bottom:8px}
+.sp-side{min-width:0}.sp-side .deck{margin:0;padding:10px 8px 12px}.sp-side .dr{justify-content:center;gap:6px 12px}.sp-side .fun.flip{margin:10px 2px}
+@media(min-width:1100px){.sp-side{position:sticky;top:76px}}
+@media(max-width:1099px){.split,.split.pair{display:block}.split .sp-side{margin-top:14px}}
+.pixbox.has-deck{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto 1fr;gap:12px 28px;align-items:start}
+.pixbox.has-deck>.pix{grid-column:1;grid-row:1;max-width:none;flex:none}.pixbox.has-deck>span{grid-column:1;grid-row:2}
+.pixbox.has-deck>.deck{grid-column:2;grid-row:1/3;margin:0}
+@media(max-width:1099px){.pixbox.has-deck{display:flex}}
+#process .two{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+#process .two>div:last-child{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:6px 20px 18px;position:sticky;top:76px}
+#process .two>div:last-child h2{font-size:24px}
+@media(max-width:1099px){#process .two{grid-template-columns:1fr}#process .two>div:last-child{position:static}}
+.steps li .emb2{margin:10px 0 2px}.steps li .emb2 img{height:130px}
 .deck{display:block}.deck .dr{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start}
 @media(max-width:700px){.deck .dr{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px}.deck .fun.flip{flex:none;scroll-snap-align:center}}
 @media(max-width:700px){.looks2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px}.looks2>.lhk{flex:0 0 78%;scroll-snap-align:start}
@@ -476,7 +493,7 @@ footer a{color:var(--ink2)}
             <div><dt>3,776 m</dt><dd>Japan's highest peak, a volcano that last erupted in 1707. Hokusai makes it a tiny triangle under the Great Wave and fills the sky with it in <a href="#" data-p="2">Red Fuji</a>.</dd></div>
             <div><dt>Sacred</dt><dd>Fuji was worshipped as a holy mountain, and climbing it was a pilgrimage. Edo had devoted Fuji confraternities, and women were barred from the summit until 1872. The finale of the show, <a href="#" data-p="46">Pilgrims Climbing Mount Fuji</a>, shows the climb.</dd></div>
             <div><dt>“Fuji-san”</dt><dd>The <em>san</em> is not “Mr”: it is the Chinese-derived reading of the character for mountain (山). A popular pun hears the name 富士 as 不死, “immortal”.</dd></div>
-            <div><dt>Hokusai the Buddhist</dt><dd>He is said to have been a follower of Nichiren Buddhism. “Hokusai” comes from <em>Hokushin-sai</em>, “North Star Studio”, and recalls Myōken, the bodhisattva of the North Star; his later name <em>Gakyō Rōjin Manji</em> includes <em>manji</em>, the Buddhist swastika. In a postscript to his <em>One Hundred Views of Mount Fuji</em> he wrote that at 110 every dot and line would be alive.</dd></div>
+            <div><dt>Hokusai the Buddhist</dt><dd>Hokusai is said to have been a follower of Nichiren Buddhism. “Hokusai” comes from <em>Hokushin-sai</em>, “North Star Studio”, and recalls Myōken, the bodhisattva of the North Star; his later name <em>Gakyō Rōjin Manji</em> includes <em>manji</em>, the Buddhist swastika. In a postscript to his <em>One Hundred Views of Mount Fuji</em> he wrote that at 110 every dot and line would be alive.</dd></div>
           </dl></div>
 
         <div class="wroom"><div class="wh"><span class="wn">2</span><div><h3>Prussian blue</h3><p>Prints washed in <em>aizuri-e</em> blue, with gradation from shore to sea. A wall-sized blow-up of Kunisada's 1857 print of the printing workshop (British Museum) also hangs here; the full process is described <a href="#process">below</a>.</p>
