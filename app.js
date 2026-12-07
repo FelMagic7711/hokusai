@@ -454,9 +454,9 @@ function mkButton(){
 
 /* ----- fast track ----- */
 function mkAuto(done){
-  const s=MK.step,sp={carve:22,brush:46,rub:38}[s];
+  const s=MK.step,sp={carve:22,brush:11,rub:36}[s];
   if(!sp){done();return}
-  const {w,h}=MK,cv=$('#mc'),rows=Math.ceil(h/sp)+1,dur=s==='carve'?3400:2600,t0=performance.now();
+  const {w,h}=MK,cv=$('#mc'),rows=Math.ceil(h/sp)+1,dur=s==='carve'?3400:s==='brush'?3000:2600,t0=performance.now();
   MK.auto=true;MK.last=null;MK.down=false;let first=true;
   const at=u=>{const r=Math.min(rows-1,Math.floor(u*rows)),f=Math.min(1,u*rows-r);return{x:(r%2?1-f:f)*(w+20)-10,y:Math.min(h,r*sp+sp/2)}};
   (function step(now){
