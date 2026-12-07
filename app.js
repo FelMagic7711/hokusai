@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const imgOf=n=>n===2.5?'img/2B.jpg':`img/${String(n).padStart(2,'0')}.jpg`;
 const lab=n=>n===2.5?'2B':n;
-const SRC={wall:'Gallery label',rev:'Reviews',note:'Background'};
+const SRC={wall:'Gallery label',rev:'Reviews',note:'Background',obs:'From my visit'};
 let favs=new Set();
 try{favs=new Set(JSON.parse(localStorage.getItem('hk-favs')||'[]'))}catch(e){}
 const saveFavs=()=>{try{localStorage.setItem('hk-favs',JSON.stringify([...favs]))}catch(e){}};
@@ -584,8 +584,6 @@ function mkUI(soft){
 
 /* ---------------- the show: infographic bits ---------------- */
 (function(){
-  $('#dots46').innerHTML=PRINTS.filter(p=>!p.v).map(p=>`<i class="${p.x?'x':''}"></i>`).join('');
-  $('#dots3').innerHTML=PRINTS.filter(p=>!p.v).map(p=>`<i class="${[2,3,14].includes(p.n)?'no':''}"></i>`).join('');
   $$('.wcar').forEach(el=>{
     const ns=el.dataset.set.split(',').map(Number);
     el.innerHTML=`<button class="arrow l" aria-label="Scroll left">‹</button><div class="track">`+ns.map(n=>{const p=PRINTS.find(x=>x.n===n);return `<button class="pc" data-p="${n}"><img loading="lazy" src="${imgOf(n)}" alt="${p.t}"><div class="pt"><b>${lab(n)}. ${p.t}</b><span class="py">${p.v?'Rare variant of no. 2':p.x?'Extra ten':'Original 36'} · c. 1830–33</span></div></button>`}).join('')+`</div><button class="arrow r" aria-label="Scroll right">›</button>`;
@@ -627,44 +625,44 @@ go(location.hash.slice(1)||'exhibition',true);
 
 
 /* ---------------- atlas: the 46 grouped every way ---------------- */
-(function(){
-  const G=[
-   {k:'all',l:'All 46',ids:null,d:'The whole set, in the conventional order.'},
-   {k:'core',l:'The original 36',ids:[...Array(36)].map((_,i)=>i+1),d:'The first series, the thirty-six that gave it its name.'},
-   {k:'extra',l:'The extra ten',ids:[...Array(10)].map((_,i)=>i+37),d:'Added after the series sold so well. The title still says thirty-six.'},
-   {k:'nop',l:'No people',ids:[2,3,14],d:'Only three prints have nobody in them: Red Fuji, Thunderstorm Beneath the Summit and the cranes of Umezawa Manor.'},
-   {k:'water',l:'Sea, river & lake',ids:[1,4,8,12,13,15,17,20,22,27,28,30,31,32,33,34,35,37,42,45],d:'Water in the main scene: waves, rivers, lakes, bays and canals.'},
-   {k:'work',l:'People at work',ids:[1,4,10,12,15,19,20,21,26,28,33,37,43,44],d:'Fishers, boatmen, a barrel-maker, sawyers, roof workers, millers, timber workers and tea pickers.'},
-   {k:'trav',l:'Travellers & pilgrims',ids:[18,22,23,29,32,36,38,39,40,45,46],d:'People on the road, on ferries, at teahouses and, in the last print, climbing Fuji itself.'},
-   {k:'edo',l:'Edo & its edges',ids:[4,5,6,11,12,21,22,23,24,25,31,32,37,38,39],d:'Views in or beside the shogun’s capital: bridges, temples, canals, rooftops and the pleasure quarter.'},
-   {k:'ani',l:'Animals',ids:[7,14,24,32,36,43],d:'Horses, cranes and a few small birds. Look for the lone horse.'},
-   {k:'wx',l:'Weather & seasons',ids:[3,18,24,39],d:'A thunderstorm, a gale, snow and cherry blossom.'},
-   {k:'tok',l:'Tōkaidō road',ids:[28,29,36,39,45],d:'Prints titled as stops on the great highway between Edo and Kyoto.'}
-  ];
-  const el=$('#atlas'); if(!el)return;
-  const P=PRINTS.filter(p=>!p.v);
-  $('#achips').innerHTML=P.map(p=>`<button class="ch ${p.x?'x':''}" data-p="${p.n}" title="${p.n}. ${p.t}">${p.n}</button>`).join('');
-  $('#alegend').innerHTML=G.map(g=>`<button data-g="${g.k}">${g.l}<b>${g.ids?g.ids.length:46}</b></button>`).join('');
-  const chips=[...el.querySelectorAll('.ch')],btns=[...el.querySelectorAll('[data-g]')],cap=$('#acap');
-  let cur='all',pinned=null;
-  function show(k){cur=k;const g=G.find(x=>x.k===k);let n=0;
-    chips.forEach(c=>{const id=+c.dataset.p,on=!g.ids||g.ids.includes(id);c.classList.toggle('lit',!!g.ids&&on);c.classList.toggle('dim',!!g.ids&&!on);c.style.setProperty('--td',(g.ids&&on?n++*55:0)+'ms')});
-    btns.forEach(b=>b.classList.toggle('on',b.dataset.g===k&&k!=='all'||(!pinned&&false)));
-    cap.innerHTML=`<b>${g.l}${g.ids?': '+g.ids.length+' of 46':''}.</b> ${g.d}${g.ids&&g.ids.length<=14?' <span class="note">(nos. '+g.ids.join(', ')+')</span>':''}`}
+const ATLAS_G=[
+ {k:'all',l:'All 46',ids:null,d:'The whole set, in the conventional order.'},
+ {k:'core',l:'The original 36',ids:[...Array(36)].map((_,i)=>i+1),d:'The first series, the thirty-six that gave it its name.'},
+ {k:'extra',l:'The extra ten',ids:[...Array(10)].map((_,i)=>i+37),d:'Added after the series sold so well. The title still says thirty-six.'},
+ {k:'nop',l:'No people',ids:[2,3,14],d:'Only three prints have nobody in them: Red Fuji, Thunderstorm Beneath the Summit and the cranes of Umezawa Manor.'},
+ {k:'water',l:'Sea, river & lake',ids:[1,4,8,12,13,15,17,20,22,27,28,30,31,32,33,34,35,37,42,45],d:'Water in the main scene: waves, rivers, lakes, bays and canals.'},
+ {k:'work',l:'People at work',ids:[1,4,10,12,15,19,20,21,26,28,33,37,43,44],d:'Fishers, boatmen, a barrel-maker, sawyers, roof workers, millers, timber workers and tea pickers.'},
+ {k:'trav',l:'Travellers & pilgrims',ids:[18,22,23,29,32,36,38,39,40,45,46],d:'People on the road, on ferries, at teahouses and, in the last print, climbing Fuji itself.'},
+ {k:'edo',l:'Edo & its edges',ids:[4,5,6,11,12,21,22,23,24,25,31,32,37,38,39],d:'Views in or beside the shogun’s capital: bridges, temples, canals, rooftops and the pleasure quarter.'},
+ {k:'ani',l:'Animals',ids:[7,14,24,32,36,43],d:'Horses, cranes and a few small birds.'},
+ {k:'wx',l:'Weather & seasons',ids:[3,18,24,39],d:'A thunderstorm, a gale, snow and cherry blossom.'},
+ {k:'tok',l:'Tōkaidō road',ids:[28,29,36,39,45],d:'Prints titled as stops on the great highway between Edo and Kyoto.'}
+];
+function buildAtlas(el,mini){
+  if(!el)return; const G=ATLAS_G,P=PRINTS.filter(p=>!p.v);
+  el.querySelector('.achips').innerHTML=P.map(p=>mini?`<span class="ch ${p.x?'x':''}" data-n="${p.n}">${mini?'':p.n}</span>`:`<button class="ch ${p.x?'x':''}" data-p="${p.n}" title="${p.n}. ${p.t}">${p.n}</button>`).join('');
+  el.querySelector('.alegend').innerHTML=G.map(g=>`<button data-g="${g.k}">${g.l}<b>${g.ids?g.ids.length:46}</b></button>`).join('');
+  const chips=[...el.querySelectorAll('.ch')],btns=[...el.querySelectorAll('[data-g]')],cap=el.querySelector('.acap');
+  let pinned=null;
+  function show(k){const g=G.find(x=>x.k===k);let n=0;
+    chips.forEach(c=>{const id=+(c.dataset.p||c.dataset.n),on=!g.ids||g.ids.includes(id);c.classList.toggle('lit',!!g.ids&&on);c.classList.toggle('dim',!!g.ids&&!on);c.style.setProperty('--td',(g.ids&&on?n++*55:0)+'ms')});
+    btns.forEach(b=>b.classList.toggle('on',b.dataset.g===k&&k!=='all'));
+    cap.innerHTML=g.ids?`<b>${g.l}: ${g.ids.length} of 46.</b> ${g.d}${g.ids.length<=14?' <span class="note">(nos. '+g.ids.join(', ')+')</span>':''}`:'Hover a group to light up its prints.'}
   btns.forEach(b=>{
     b.addEventListener('mouseenter',()=>{if(!pinned)show(b.dataset.g)});
     b.addEventListener('focus',()=>{if(!pinned)show(b.dataset.g)});
     b.addEventListener('mouseleave',()=>{if(!pinned)show('all')});
-    b.addEventListener('click',()=>{pinned=pinned===b.dataset.g?null:b.dataset.g;show(pinned||b.dataset.g);if(!pinned&&!matchMedia('(hover:hover)').matches)show('all')});
+    b.addEventListener('click',()=>{pinned=pinned===b.dataset.g?null:b.dataset.g;show(pinned||'all')});
   });
   show('all');
-})();
+}
+buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
 
 /* ---------------- story: reveal on scroll, progress, chapter rail, counters ---------------- */
 (function(){
   const root=$('#t-exhibition'); if(!root)return;
   const secs=[...root.querySelectorAll('.wrap > .sec')];
-  const EY={'Welcome to the show':'The set','The 46, grouped every way':'At a glance','A life in works':'The artist','Walk through the show':'The visit','By the numbers':'The scale','An artist of many names':'The names','Things to look for':'Look closer'};
+  const EY={'Welcome to the show':'The set','A life in works':'The artist','Walk through the show':'The visit','By the numbers':'The scale','An artist of many names':'The names','Things to look for':'Look closer'};
   const rail=$('#rail'),prog=$('#prog');
   const chapters=[];
   secs.forEach(sec=>{const h=sec.querySelector('h2');if(!h)return;const t=h.textContent.trim();
@@ -673,8 +671,17 @@ go(location.hash.slice(1)||'exhibition',true);
   const process=$('#process');if(process){const h=process.querySelector('h2');chapters.splice(4,0,{sec:process,t:'How a print is made'})}
   rail.innerHTML=chapters.map((c,i)=>`<button data-i="${i}" aria-label="${c.t}"><span>${c.t}</span></button>`).join('');
   rail.querySelectorAll('button').forEach(b=>b.onclick=()=>chapters[b.dataset.i].sec.scrollIntoView({behavior:'smooth'}));
+  // flip cards
+  const KJ={about:['高','聖','富','仏'],hist:['平','鎖','道','都','士','舟','時']};
+  function mk(el,front,back,seal,hint,cls){const w=document.createElement('div');w.className='flip '+(cls||'');w.tabIndex=0;w.setAttribute('role','button');w.setAttribute('aria-pressed','false');
+    w.innerHTML=`<div class="fin"><div class="ff"><span class="seal">${seal}</span><div class="ft">${front}</div><div class="fh">${hint}</div></div><div class="fb">${back}</div></div>`;
+    el.replaceWith(w);const tog=()=>{w.classList.toggle('on');w.setAttribute('aria-pressed',w.classList.contains('on'))};
+    w.addEventListener('click',e=>{if(e.target.closest('a'))return;tog()});w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});return w}
+  root.querySelectorAll('dl.about-fuji > div').forEach((d,i)=>{mk(d,d.querySelector('dt').innerHTML,d.querySelector('dd').innerHTML,KJ.about[i]||'山','Tap to turn')});
+  root.querySelectorAll('.hist > div').forEach((d,i)=>{const b=d.querySelector('b');mk(d,b.innerHTML,d.querySelector('p').innerHTML,KJ.hist[i]||'江','Tap to turn')});
+  root.querySelectorAll('aside.fun').forEach(d=>{const t=d.dataset.t||'Did you know?';const bk=d.querySelector('p').innerHTML;mk(d,t,bk,'知','Did you know? Tap to find out','fun')});
   // reveal
-  const sel='.sec > h2, .sec > .sub, .sec > .lead2, .fact, .lf, .wroom, .hist > div, .about-fuji > div, .looks2 > *, .fun, .num, .atlas, .panel';
+  const sel='.sec > h2, .sec > .sub, .sec > .lead2, .fact, .lf, .wroom, .hist > .flip, .about-fuji > .flip, .looks2 > *, .fun, .num, .atlas, .panel';
   const els=[...root.querySelectorAll(sel)];
   els.forEach(e=>{e.classList.add('rv');const sibs=e.parentElement?[...e.parentElement.children].filter(x=>x.matches(sel)):[e];e.style.setProperty('--d',Math.min(sibs.indexOf(e),6)*70+'ms')});
   const pixbox=root.querySelector('.pixbox');if(pixbox){$('#pix').innerHTML=[...Array(100)].map((_,i)=>`<i style="--d:${i*14}ms"></i>`).join('');}
