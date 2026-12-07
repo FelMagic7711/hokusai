@@ -8,11 +8,12 @@
 - Emblem matches on #40 (porter's pack) and #36 (saddle-cloth), moderate confidence.
 - How many impressions survive, beyond the British Museum's "many hundreds" for the Great Wave.
 - Hodogaya province (kept as Musashi).
-- Hotspot positions for #1, #24, #29, #36, #40 were placed by eye; check them.
+- Hotspots: 24 prints now have them, positions checked against crops of the scans. Eyeball them in the viewer; open the site with ?hot=edit and click an image to read exact coordinates.
+- Hotspot captions to confirm: #19 sawyer/frame, #21 roofers and kite, #39 picnic, #45 palanquin (my reading of the images, not gallery text).
 
 ## Content
 - Capture the room and hang order without a floor plan or a walk-through mode. Easiest: a short ordered list per room from memory, plus a few "moment" cards (Kunisada wall, dry garden, stamp station).
-- Hotspots for more prints: #10, #16, #18, #19, #21, #32, #39.
+- Hotspots still missing: #2, #3, #5-9, #11-13, #15 (fisherman and Fuji), #17, #20, #22, #23, #25, #30, #31, #34, #37, #38, #41, #42, and the boy with the publisher's bundle in #39.
 - Name-card images for Sori (c.1795) and Hokusai (1798).
 - Guardian review: host was blocked from here, fetch it by hand.
 - Print credits: add the holding museum per image.

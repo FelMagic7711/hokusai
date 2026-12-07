@@ -813,3 +813,15 @@ document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.close
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
 document.addEventListener('scroll',gHide,true);
 glossify($('#t-exhibition'));glossify($('#t-make'));
+
+/* hotspot editor: open with ?hot=edit, then click the image to read coordinates */
+if(/[?&]hot=edit/.test(location.search)){
+  const ed=document.createElement('div');ed.id='hed';ed.innerHTML='<b>Hotspot editor</b> click on the print to read a position';document.body.appendChild(ed);
+  stage.addEventListener('click',e=>{
+    if(!V.on||e.target.closest('.hot,button'))return;
+    const r=stage.getBoundingClientRect(),x=((e.clientX-r.left-V.tx)/V.s)/V.iw,y=((e.clientY-r.top-V.ty)/V.s)/V.ih;
+    if(x<0||x>1||y<0||y>1)return;
+    const n=V.items[V.i].p?V.items[V.i].p.n:'?',txt=`print ${n}: x:${x.toFixed(3)}, y:${y.toFixed(3)}`;
+    ed.innerHTML='<b>'+txt+'</b> (copied)';try{navigator.clipboard.writeText(txt)}catch(_){}
+  });
+}
