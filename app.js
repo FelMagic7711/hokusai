@@ -734,14 +734,22 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
   const KJ={about:['高','聖','富','仏'],hist:['平','鎖','道','都','士','舟','時']};
   let fi=0;const ROT=[-1.8,1.3,-0.9,1.9,-1.4,0.8,-1.1,1.6],TY=[0,4,-3,2,-2,5,1,-4];
   const TURN='<svg class="turn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3.8v4.6h-4.6"/></svg>';
-  function mk(el,front,back,seal,hint,cls){const w=document.createElement('div');w.className='flip '+(cls||'');w.tabIndex=0;w.setAttribute('role','button');w.setAttribute('aria-pressed','false');w.setAttribute('aria-label','Turn the card over');
+  const PIC={about:['02','46','04','23'],hist:['39','12','29','11','19','30','01']};
+  function mk(el,front,back,seal,hint,cls,pic){const w=document.createElement('div');w.className='flip '+(cls||'');w.tabIndex=0;w.setAttribute('role','button');w.setAttribute('aria-pressed','false');w.setAttribute('aria-label','Turn the card over');
     w.style.setProperty('--rot',ROT[fi%ROT.length]+'deg');w.style.setProperty('--ty',TY[(fi*3)%TY.length]+'px');fi++;
     w.innerHTML=`<div class="fin"><div class="ff"><span class="seal">${seal}</span><div class="ft">${front}</div>${TURN}</div><div class="fb">${back}${TURN}</div></div>`;
+    if(pic){w.classList.add('pic');w.querySelector('.ff').style.backgroundImage=`linear-gradient(180deg,rgba(10,16,30,0) 38%,rgba(10,16,30,.88) 100%),url(img/${pic}.jpg)`}
     el.replaceWith(w);const tog=()=>{w.classList.toggle('on');w.setAttribute('aria-pressed',w.classList.contains('on'))};
     w.addEventListener('click',e=>{if(e.target.closest('a'))return;tog()});w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});return w}
-  root.querySelectorAll('dl.about-fuji > div').forEach((d,i)=>{mk(d,d.querySelector('dt').innerHTML,d.querySelector('dd').innerHTML,KJ.about[i]||'山','Tap to turn')});
-  root.querySelectorAll('.hist > div').forEach((d,i)=>{const b=d.querySelector('b');mk(d,b.innerHTML,d.querySelector('p').innerHTML,KJ.hist[i]||'江','Tap to turn')});
+  root.querySelectorAll('dl.about-fuji > div').forEach((d,i)=>{mk(d,d.querySelector('dt').innerHTML,d.querySelector('dd').innerHTML,KJ.about[i]||'山','Tap to turn','',PIC.about[i])});
+  root.querySelectorAll('.hist > div').forEach((d,i)=>{const b=d.querySelector('b');mk(d,b.innerHTML,d.querySelector('p').innerHTML,KJ.hist[i]||'江','Tap to turn','',PIC.hist[i])});
   root.querySelectorAll('aside.fun').forEach(d=>{const t=d.dataset.t||'Did you know?';const bk=d.querySelector('p').innerHTML;mk(d,t,bk,'知','Did you know? Tap to find out','fun')});
+  // group neighbouring did-you-know cards into a labelled deck
+  root.querySelectorAll('.fun.flip').forEach(c=>{
+    if(c.parentElement.classList.contains('deck'))return;
+    const d=document.createElement('div');d.className='deck';d.innerHTML='<span class="dl">Did you know? Flip a card</span>';c.before(d);
+    let n=c;while(n&&n.matches&&n.matches('.fun.flip')){const nx=n.nextElementSibling;d.appendChild(n);n=nx}
+  });
   // reveal
   const sel='.sec > h2, .sec > .sub, .sec > .lead2, .fact, .lf, .wroom, .hist > .flip, .about-fuji > .flip, .looks2 > *, .fun, .num, .atlas, .panel';
   const els=[...root.querySelectorAll(sel)];

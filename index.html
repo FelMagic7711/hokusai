@@ -249,7 +249,7 @@ dl.about-fuji{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1f
 
 .inst.bf{display:flex;gap:16px;align-items:flex-start}.bfimg{flex:none;width:200px;border:0;padding:0;background:none;cursor:pointer}.bfimg img{width:100%;display:block;border-radius:4px}.inst .cred{display:block;font-size:12px;color:var(--soft);margin-top:6px}
 @media(max-width:640px){.inst.bf{flex-direction:column}.bfimg{width:100%}}
-.lifew{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lifew{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}.lifew .lf{flex:0 0 250px;scroll-snap-align:start}
 .lf{background:var(--paper2);border-radius:6px;overflow:hidden;padding-bottom:10px}.lf img{width:100%;height:150px;object-fit:cover;object-position:top;display:block;margin-bottom:8px}
 .lf .ly{display:block;padding:0 12px;font-size:12px;color:var(--beni);font-weight:700}.lf b{display:block;padding:0 12px;font-family:var(--serif);font-size:16px}.lf p{padding:0 12px;margin:3px 0 0;font-size:14px}
 figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.kuni figcaption{font-size:12.5px;color:var(--soft);margin-top:5px}.kuni.wide{max-width:760px}
@@ -307,6 +307,12 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .flip .fb{background:#fffaf0;transform:rotateY(180deg);padding:14px 16px;border:1px solid var(--line);border-top:5px solid var(--beni);overflow:auto;font-size:14px;line-height:1.5;box-shadow:0 4px 12px rgba(20,20,40,.12)}
 .flip .fb b{display:block;font-family:var(--serif);font-size:16.5px;color:var(--beni);margin-bottom:3px}.flip .fb p,.flip .fb dd{margin:0;font-size:14px}.flip .fb dt{font-family:var(--serif);font-size:16.5px;color:var(--beni)}
 .flip:focus-visible .ff{outline:3px solid var(--beni)}
+.flip.pic .ff{background-size:cover;background-position:center 30%;background-repeat:no-repeat}
+.flip.pic .ff:before{border-color:rgba(255,255,255,.5)}
+@media(max-width:700px){dl.about-fuji,.hist{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:8px 4px 14px}dl.about-fuji>.flip,.hist>.flip{flex:none;scroll-snap-align:center}}
+.deck{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start;margin:22px 0;padding:6px 0 4px;border-top:1px dashed var(--line)}
+.deck .dl{flex:0 0 100%;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding-top:8px}
+.deck .fun.flip{margin:10px 6px}
 dl.about-fuji>.flip{padding:0;background:none;border-radius:8px}.hist>.flip{padding:0;background:none}
 .fun.flip{--fh:120px;max-width:820px;margin:18px 0}.fun.flip .ff{background-color:#26406f;padding:12px 16px;flex-direction:row;align-items:center;gap:14px}.fun.flip .ff .seal{position:static;flex:none;width:40px;height:40px;font-size:24px;line-height:40px}.fun.flip .ft{font-size:19px}.fun.flip .fb{border-top:0;border-left:5px solid var(--beni);padding:10px 16px;font-size:15px}
 @media(prefers-reduced-motion:reduce){.flip .fin{transition:none}}
