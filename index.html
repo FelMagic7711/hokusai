@@ -103,6 +103,19 @@ section.tab.on{display:block}
 #viewer.on{display:flex}
 #vstage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;min-width:0}
 #vstage.drag{cursor:grabbing}
+.gl{border-bottom:1.5px dotted var(--beni);cursor:help}.gl:focus{outline:2px solid var(--beni);outline-offset:1px}
+#gtip{position:fixed;z-index:200;max-width:260px;background:#1f1812;color:#fff;font-size:13px;line-height:1.4;padding:9px 12px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .15s}
+#gtip.on{opacity:1}#gtip b{display:block;margin-bottom:2px}
+#vhot{position:absolute;inset:0;pointer-events:none}
+.hot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto}
+.hot i{position:absolute;inset:8px;border-radius:50%;background:var(--beni);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.hot i:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--beni);opacity:.7;animation:hp 1.8s ease-out infinite}
+@keyframes hp{from{transform:scale(.5);opacity:.9}to{transform:scale(1.25);opacity:0}}
+#hcap{position:absolute;left:50%;bottom:64px;transform:translate(-50%,10px);width:min(420px,86%);background:rgba(20,14,8,.9);color:#fff;border-radius:10px;padding:12px 38px 12px 14px;font-size:14px;line-height:1.45;opacity:0;pointer-events:none;transition:.25s}
+#hcap.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#hcap b{display:block;margin-bottom:2px}
+#hcap button{position:absolute;right:6px;top:6px;border:0;background:none;color:#fff;font-size:16px;cursor:pointer}
+.lc{display:flex;flex-wrap:wrap;gap:6px}.lc button{border:1.5px solid var(--beni);background:#fff;color:var(--beni);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.lc button.on,.lc button:hover{background:var(--beni);color:#fff}
 #vimg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;max-width:none}
 #vside{width:380px;max-width:42vw;background:#f6efdc;color:var(--ink);overflow:auto;padding:24px 22px;border-left:1px solid #000}
 #vside h2{font-size:24px}
@@ -386,7 +399,7 @@ footer a{color:var(--ink2)}
       <div class="kicker">Dulwich Picture Gallery · London · 20 Oct 2026 – 17 Jan 2027</div>
       <h1>Thirty-six Views<br>of Mount Fuji</h1>
       <div class="jp">冨嶽三十六景 · 葛飾北斎</div>
-      <p class="lead">A personal re-visit to Hokusai's complete series: all 46 prints, a map of where he stood, the blocks that made them, and a few of the things I stopped to look at.</p>
+      <p class="lead">Come back through the show with me. All 46 prints, a map of where Hokusai was looking, the woodblocks behind them, and the little details I couldn't stop pointing out.</p>
       <div class="cta">
         <button class="btn" onclick="go('prints')">Browse all 46 prints</button>
         <button class="btn ghost" onclick="go('map')">Open the map</button>
@@ -413,26 +426,26 @@ footer a{color:var(--ink2)}
       <div class="lifew">
         <div class="lf"><span class="ly">c. 1778</span><b>Apprentice</b><p>Joins the studio of Katsukawa Shunshō, a leading actor-print designer, and learns the craft of the woodblock print. After Shunshō died in 1793 he left the school and went his own way.</p></div>
         <div class="lf"><img loading="lazy" src="img/car/manga.jpg" alt="A Hokusai Manga page of figures bathing"><span class="ly">from 1814</span><b>Hokusai Manga</b><p>“Manga” here means “random” or “whimsical sketches”, not modern comics. These books gathered drawings of people, animals, gods, landscapes and daily life, and worked as a drawing manual for pupils and artists. The first volume came out in 1814 and further volumes followed, some after his death. This page shows bathers.</p></div>
-        <div class="lf"><img loading="lazy" src="img/w/met.jpg" alt="The Great Wave off Kanagawa"><span class="ly">c. 1830–33</span><b>Thirty-six Views of Mount Fuji</b><p>The series in this show, begun when he was about seventy. The Great Wave made his name abroad.</p></div>
+        <div class="lf"><img loading="lazy" src="img/w/met.jpg" alt="The Great Wave off Kanagawa"><span class="ly">c. 1830–32</span><b>Thirty-six Views of Mount Fuji</b><p>The series in this show, begun when he was about seventy. The Great Wave made his name abroad.</p></div>
         <div class="lf"><img loading="lazy" src="img/car/falls.jpg" alt="Kirifuri Waterfall, from A Tour of Waterfalls in Various Provinces"><span class="ly">c. 1832</span><b>A Tour of Waterfalls</b><p>Eight prints of waterfalls in different provinces, made in the same years. Here Kirifuri Falls in Shimotsuke.</p></div>
         <div class="lf"><img loading="lazy" src="img/car/dragon.jpg" alt="A dragon rising to Mount Fuji, from One Hundred Views of Mount Fuji"><span class="ly">1834–35</span><b>One Hundred Views of Mount Fuji</b><p>A different project from the colour prints: a three-volume illustrated book (the third came out later, around 1849) printed in black and grey. It shows Fuji in over a hundred small designs, from a dragon among the clouds to a view through a window. He signed it “Gakyō Rōjin Manji”, “old man mad about painting”.</p></div>
         <div class="lf"><img loading="lazy" src="img/car/oi.jpg" alt="Night Scene in the Yoshiwara, by Katsushika Ōi"><span class="ly">his daughter</span><b>Ōi</b><p>Katsushika Ōi (葛飾応為) was a painter in her own right and worked in his studio in his last decades. Scholars are now reassessing how far she shaped his late work. Her best-known painting, <em>Night Scene in the Yoshiwara</em>, is shown here, with its lantern light and deep shadows.</p></div>
         <div class="lf"><span class="ly">1849</span><b>Last years</b><p>He is said to have wished for ten more years, or five, to become a true painter. He died in Edo aged about 89.</p></div>
       </div>
-      <aside class="fun" data-t="A late bloomer"><span class="fi">Did you know?</span><p>Hokusai was about seventy when the Fuji prints appeared (born 1760, series c. 1830–33), and about 89 when he died in 1849. He is said to have called everything before seventy “not worth bothering about”.</p></aside>
+      <aside class="fun" data-t="A late bloomer"><span class="fi">Did you know?</span><p>Hokusai was about seventy when the Fuji prints appeared (born 1760, series c. 1830–32), and about 89 when he died in 1849. He is said to have called everything before seventy “not worth bothering about”.</p></aside>
       <aside class="fun" data-t="Names, and ninety homes"><span class="fi">Did you know?</span><p>Hokusai is said to have used around thirty different names and to have moved house about ninety times, often because he could not be bothered to clean. The usual story says he signed the Fuji series “Hokusai aratame Iitsu”, “Hokusai, changed to Iitsu”. Treat the exact counts as tradition, not record.</p></aside>
     </div>
 
     <div class="sec" style="padding-top:8px">
       <h2>Walk through the show</h2>
-      <p class="sub">Four rooms, pieced together from published reviews and my own visit. Scroll each room's row to “walk” past its prints, and click one to open it in the viewer with the full story. The rooms follow my visit, checked against reviews; a few placements are from memory.</p>
+      <p class="sub">Here's the show, room by room. Slide along a row to wander past the prints and tap one to zoom right in. The order follows what I remember, checked against reviews, so a couple of placements may be a little off.</p>
 
       <div class="walk">
         <div class="wroom"><div class="wh"><span class="wn">1</span><div><h3>The mountain's size</h3><p>The room opens with Red Fuji and <a href="#" data-p="2.5">Blue Fuji (2B)</a> side by side, a light-blue, indigo-edged variant of the same design, then the stormy <em>Thunderstorm Beneath the Summit</em>. Fuji is the overarching motif, from its full might in Red Fuji to a distant triangle seen from Edo, as at Ryōgoku. Opposite hangs the Great Wave, in <strong>three impressions</strong> with notes on how the blocks wore.</p></div></div>
           <div class="wcar" data-set="2,2.5,3,1,4,5,6,7,22"></div>
           
           <h4 class="sh">Three Great Waves</h4>
-          <p class="note" style="margin:0 0 8px">Dulwich shows three impressions of the Great Wave side by side. These are three different impressions from public collections, standing in for what we saw. Look at the sky, how crisp the outlines are, and the foam. The three are lined up on top of each other: click a name or drag the slider to flip between them, or press Cycle.</p>
+          <p class="note" style="margin:0 0 8px">Dulwich hangs three Great Waves side by side. These are three impressions from public collections, standing in for them. Watch the sky, the crispness of the outlines and the foam as you flip: tap a name, drag the slider, or press Cycle.</p>
           <div class="wcmp" id="wcomp"></div>
           <aside class="fun" data-t="Not a tsunami"><span class="fi">Did you know?</span><p>The Great Wave is often called a tsunami, but the Japanese title only says “Under the Wave off Kanagawa”. Most readers see a huge rogue or storm wave about to swamp fishing boats, with tiny Fuji sitting in the trough. The boats are carrying fish to Edo.</p></aside>
           <aside class="fun" data-t="Who is the hero of the wave?"><span class="fi">Did you know?</span><p>Many people look at the monster wave first. Try starting with the fishermen instead: crouched in their boats, bracing, they are the people the picture is about. Some scholars read more into it. The Yale University Art Gallery suggests the boats and wave may reflect a fear of foreign powers arriving by sea; Perry's fleet came about twenty years later. That is an interpretation, not a proven intention.</p></aside>
@@ -461,7 +474,7 @@ footer a{color:var(--ink2)}
           <p class="note">Background notes on the world these prints came from, not gallery text.</p>
           <div class="hist">
             <div><b>Peace under the shoguns</b><p>The Tokugawa family ruled Japan from Edo from 1603 to 1868, a stretch of roughly 250 years without major war. The emperor stayed in Kyoto. Peace is why commoners had money, leisure and the wish to buy pictures.</p></div>
-            <div><b>A closed country</b><p>From the 1630s Japan limited foreign contact (<em>sakoku</em>, “closed country”): trade went through the Dutch and Chinese at Nagasaki. The imported Prussian blue in these prints came by that narrow door. The ports were forced open only in 1853–54, long after Hokusai's death.</p></div>
+            <div><b>A closed country</b><p>From the 1630s Japan limited foreign contact (<em>sakoku</em>, “closed country”): trade went mainly through the Dutch and Chinese at Nagasaki, with small windows via Tsushima (Korea), Satsuma (Ryukyu) and Matsumae (Ainu). The imported Prussian blue in these prints came by that narrow door. The ports were forced open only in 1853–54, long after Hokusai's death.</p></div>
             <div><b>Roads and checkpoints</b><p>Lords had to spend alternate years in Edo (<em>sankin-kōtai</em>), so the roads were kept busy. Look at the Tōkaidō scenes, <a href="#" data-p="29">Yoshida</a>, <a href="#" data-p="36">Hodogaya</a> and <a href="#" data-p="18">Ejiri</a>. At Hakone, <a href="#" data-p="34">on the lake</a>, a checkpoint inspected travellers' papers.</p></div>
             <div><b>The biggest city</b><p>Edo had about a million people in the 1700s, among the largest cities in the world. <a href="#" data-p="31">Nihonbashi</a> is the bridge from which distances on Japan's main roads were measured.</p></div>
             <div><b>Four classes, in theory</b><p>Society ranked warriors, farmers, artisans, merchants, in that order. Merchants were lowest on paper yet richest, and they were the buyers of prints. See the <a href="#" data-p="19">sawyers in the mountains</a> and the busy <a href="#" data-p="21">Mitsui drapery shop</a>, whose family later built one of Japan's great firms.</p></div>
@@ -481,7 +494,7 @@ footer a{color:var(--ink2)}
         <div>
           <h2>From drawing to print</h2>
           <figure class="kuni"><img loading="lazy" src="img/kunisada.jpg" alt="Kunisada's triptych of women making woodblock prints"><figcaption>Utagawa Kunisada (Toyokuni III), <em>Artisans</em> (Shokunin), 1857 triptych, with women at each stage: drawing the design, carving with a mallet and chisel, brushing ink, rubbing a sheet with the baren, sharpening tools, and paper hung up to dry. A wall-sized blow-up hung in the gallery. British Museum 1907,0531,0.204; this scan is from Wikimedia Commons.</figcaption></figure>
-          <p class="note">The gallery's summary of the Edo-period process, as reported in a review. A wall-sized blow-up of Kunisada's 1857 print of the printing workshop (British Museum) walks visitors through it.</p>
+          <p class="note">This is how the gallery explained it. A wall-sized blow-up of Kunisada's 1857 print of a printing workshop (British Museum) walked you through the steps.</p>
           <div class="panel"><ol class="steps">
             <li><b>Commission.</b> The publisher (here Nishimuraya Yohachi) commissions the series, often releasing popular ones in stages. <strong>Look out for his emblem:</strong> a white swirl that turns up on a porter's pack and a horse's saddle-cloth, as in the two details below.</li>
             <li><b>Design.</b> The artist makes a “block-ready” drawing: charcoal, corrections in red, then a final black outline.</li>
@@ -504,9 +517,9 @@ footer a{color:var(--ink2)}
       <p class="sub">These were mass-market prints, not one-offs.</p>
       <div class="numgrid">
         <div class="num"><b data-count="8000">8,000</b><span>impressions of one design, as many as were pulled in the early runs, according to Bristol Museums and the British Museum. Other sources give lower figures (CNN says up to 5,000 for the Great Wave), so read it as a range.</span></div>
-        <div class="num"><b data-count="200">200</b><span>sheets a day, roughly, that a printing workshop could produce, according to the review of the show.</span></div>
+        <div class="num"><b data-count="200">200</b><span>sheets a day, roughly, that a printing workshop could produce, according to a review of the show.</span></div>
         <div class="num"><b>≈ 370,000</b><span>sheets if all 46 designs had reached 8,000. That is a ceiling worked out here from the top estimate, not a recorded count.</span></div>
-        <div class="num"><b>hundreds</b><span>of Great Wave impressions are known today, says the British Museum. There is no published census I could find for the other designs, so I will not invent a total.</span></div>
+        <div class="num"><b>hundreds</b><span>of Great Wave impressions are known today, says the British Museum. I couldn't find a census for the other designs, so I won't guess a total.</span></div>
         <div class="num pixbox"><div class="pix" id="pix" aria-hidden="true"></div><span>One design printed 8,000 times: each square stands for 80 sheets. Illustration only. Bristol Museums says a print cost about as much as a large meal, so they could be sold in huge numbers.</span></div>
       </div>
       <aside class="fun" data-t="Painting v. prints"><span class="fi">Did you know?</span><p>In Edo, painting ranked above printmaking. A print was a commercial product, made by a team of designer, carver and printer and sold by a publisher, while paintings were one-off works for wealthier patrons. Hokusai made both, and in old age signed himself “old man mad about painting”.</p></aside>
@@ -514,12 +527,12 @@ footer a{color:var(--ink2)}
 
     <div class="sec" style="padding-top:8px">
       <h2>An artist of many names</h2>
-      <p class="sub">Hokusai changed his name over thirty times, usually when his style or his life changed. Here are the main ones; the pictures are what I could find, and from the later names they date from late in his life or just after. I know of no portrait of him as a young man.</p>
+      <p class="sub">Hokusai changed his name over thirty times, usually when his style or his life changed. Here are the main ones. The pictures are the best I could find, from late in his life or just after; I don't know of any portrait of him as a young man.</p>
       <div class="namerow">
         <div class="nm"><div class="ny">b. 1760</div><b>Tokitarō</b><span>birth name; born in Edo</span><img src="img/37.jpg" alt="Honjo timberyard" loading="lazy"><small>Honjo, the district of Edo where he is said to have grown up (no. 37)</small></div>
         <div class="nm"><div class="ny">1779</div><b>Shunrō</b><span>first master, the actor-print painter Katsukawa Shunshō</span><img src="img/names/shunro.jpg" alt="Actor print signed Shunrō" loading="lazy"><small>Kabuki actor print of 1791, signed Shunrō (春朗) at the bottom</small></div>
-        <div class="nm"><div class="ny">c.1795</div><b>Sōri</b><span>after leaving the Katsukawa school</span><small>Name used from about 1795 after he left the Katsukawa school. I could not find an image I can confidently attribute to this period.</small></div>
-        <div class="nm"><div class="ny">1798</div><b>Hokusai</b><span>“Northern Star Studio”</span><small>I could not find an image I can confidently attribute to the first years of this name.</small></div>
+        <div class="nm"><div class="ny">c.1795</div><b>Sōri</b><span>after leaving the Katsukawa school</span><small>Name used from about 1795 after he left the Katsukawa school. I couldn't find an image I can safely attribute to this period.</small></div>
+        <div class="nm"><div class="ny">1798</div><b>Hokusai</b><span>“Northern Star Studio”</span><small>I couldn't find an image I can safely attribute to the early years of this name.</small></div>
         <div class="nm"><div class="ny">1811–20</div><b>Taitō</b><span>the Manga sketchbooks began in 1814</span><img src="img/names/manga.jpg" alt="A page from the Hokusai Manga" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='none'"><small>Hokusai Manga page</small></div>
         <div class="nm on"><div class="ny">1820–34</div><b>Iitsu</b><span>the Fuji series is signed this way</span><img src="img/names/sig.jpg" alt="Signature on the Great Wave" loading="lazy"><small>Signature on the Great Wave</small></div>
         <div class="nm"><div class="ny">1834 on</div><b>Gakyō Rōjin Manji</b><span>“Old Man Mad About Painting”</span><img src="img/names/self.jpg" alt="Self-portrait as an old man" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='none'"><small>Self-portrait as an old man</small></div>
@@ -529,7 +542,7 @@ footer a{color:var(--ink2)}
 
     <div class="sec" style="padding-top:8px">
       <h2>Things to look for</h2>
-      <p class="sub">Little games the reviews and labels suggest, once you start hunting for Fuji. Click a picture to open the whole print.</p>
+      <p class="sub">A few little games to play once you start hunting for Fuji. Tap a picture to open the whole print.</p>
       <div class="looks2">
         <div class="lhk"><button data-p="19"><img src="img/d/toto.jpg" alt="" loading="lazy"></button><b>Triangles</b><span>Fuji's cone echoed in a timber, a roof, a rock, a net. Also <a href="#" data-p="21">Mitsui shop</a> and <a href="#" data-p="15">Kajikazawa</a>.</span></div>
         <div class="lhk"><button data-p="18"><img src="img/d/ejiri.jpg" alt="" loading="lazy"></button><b>Wind</b><span>Hats and paper fly, trees bend, and the line of flying sheets follows Fuji's slope at Ejiri.</span></div>
@@ -631,7 +644,7 @@ footer a{color:var(--ink2)}
 <div id="viewer">
   <div id="vstage">
     <div class="vhint">scroll / pinch to zoom · drag to pan · double-click to toggle</div>
-    <img id="vimg" alt="">
+    <img id="vimg" alt=""><div id="hcap" role="status"></div>
     <button class="vclose" id="vclose" aria-label="Close">✕</button>
     <button class="vnav l" id="vprev" aria-label="Previous">‹</button>
     <button class="vnav r" id="vnext" aria-label="Next">›</button>

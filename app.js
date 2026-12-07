@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const imgOf=n=>n===2.5?'img/2B.jpg':`img/${String(n).padStart(2,'0')}.jpg`;
 const lab=n=>n===2.5?'2B':n;
-const SRC={wall:'Gallery label',rev:'Reviews',note:'Background',obs:'From my visit'};
+const SRC={wall:'Gallery label',rev:'Reviews',note:'Background',obs:'From my visit, shared with you'};
 let favs=new Set();
 try{favs=new Set(JSON.parse(localStorage.getItem('hk-favs')||'[]'))}catch(e){}
 const saveFavs=()=>{try{localStorage.setItem('hk-favs',JSON.stringify([...favs]))}catch(e){}};
@@ -54,7 +54,26 @@ $('#q').oninput=renderGrid;
 /* ---------------- viewer (zoom / pan) ---------------- */
 const V={on:false,items:[],i:0,kind:'print',s:1,tx:0,ty:0,fit:1,iw:0,ih:0};
 const stage=$('#vstage'),vimg=$('#vimg');
-function applyT(){vimg.style.transform=`translate(${V.tx}px,${V.ty}px) scale(${V.s})`}
+function applyT(){vimg.style.transform=`translate(${V.tx}px,${V.ty}px) scale(${V.s})`;placeHot()}
+const vhot=document.createElement('div');vhot.id='vhot';stage.appendChild(vhot);
+function hotList(){return V.kind==='print'&&V.items[V.i]?(typeof HOT!=='undefined'&&HOT[V.items[V.i].p.n])||[]:[]}
+function placeHot(){
+  const hs=hotList();
+  if(vhot.dataset.k!==String(V.i)+V.kind){vhot.dataset.k=String(V.i)+V.kind;vhot.innerHTML=hs.map((h,i)=>`<button class="hot" data-h="${i}" aria-label="${h.t}"><i></i></button>`).join('')}
+  vhot.querySelectorAll('.hot').forEach((b,i)=>{const h=hs[i];b.style.left=(V.tx+h.x*V.iw*V.s)+'px';b.style.top=(V.ty+h.y*V.ih*V.s)+'px'});
+}
+function hotGo(i){
+  const h=hotList()[i];if(!h)return;
+  const W=stage.clientWidth,H=stage.clientHeight,ns=Math.min(V.fit*7,V.fit*h.z);
+  const tx=W/2-h.x*V.iw*ns,ty=H*.42-h.y*V.ih*ns,t0=performance.now(),a={s:V.s,x:V.tx,y:V.ty};
+  stage.classList.add('anim');
+  (function f(now){const u=Math.min(1,(now-t0)/650),e=1-Math.pow(1-u,3);V.s=a.s+(ns-a.s)*e;V.tx=a.x+(tx-a.x)*e;V.ty=a.y+(ty-a.y)*e;applyT();if(u<1)requestAnimationFrame(f);else stage.classList.remove('anim')})(t0);
+  const c=$('#hcap');c.innerHTML=`<b>${h.t}</b><span>${h.d}</span><button aria-label="Close">✕</button>`;c.classList.add('on');
+  c.querySelector('button').onclick=()=>c.classList.remove('on');
+  $$('#vside .lc button').forEach((b,j)=>b.classList.toggle('on',j===i));
+}
+vhot.addEventListener('click',e=>{const b=e.target.closest('.hot');if(b){e.stopPropagation();hotGo(+b.dataset.h)}});
+vhot.addEventListener('pointerdown',e=>{if(e.target.closest('.hot'))e.stopPropagation()});
 function fitView(){
   const W=stage.clientWidth,H=stage.clientHeight; if(!V.iw)return;
   V.fit=Math.min(W/V.iw,H/V.ih)*.94; V.s=V.fit; V.tx=(W-V.iw*V.s)/2; V.ty=(H-V.ih*V.s)/2; applyT();
@@ -67,7 +86,7 @@ function showItem(i){
   speakStop();
   V.i=(i+V.items.length)%V.items.length; const it=V.items[V.i];
   vimg.style.visibility='hidden'; vimg.onload=()=>{V.iw=vimg.naturalWidth;V.ih=vimg.naturalHeight;vimg.style.width=V.iw+'px';vimg.style.height=V.ih+'px';fitView();vimg.style.visibility='visible'};
-  vimg.src=it.src; vimg.alt=it.title; renderSide();
+  $('#hcap').classList.remove('on');vimg.src=it.src; vimg.alt=it.title; renderSide();placeHot();
   $('#vprev').style.display=$('#vnext').style.display=V.items.length>1?'':'none';
 }
 function openViewer(items,i,kind){V.items=items;V.kind=kind;V.on=true;$('#viewer').classList.add('on');document.body.style.overflow='hidden';showItem(i)}
@@ -119,17 +138,20 @@ function renderSide(){
     side.innerHTML=`<div class="jpbig">${p.jp}</div><h2>${lab(p.n)}. ${p.t}</h2>${p.alt?`<div class="note" style="margin-top:-6px">also known as “${p.alt}”</div>`:''}
     <div class="ro">${p.ro}</div>
     <button class="btn sm dark" id="vfav">${favs.has(p.n)?'★ Favourited':'☆ Add to favourites'}</button>
-    <dl><dt>Series</dt><dd>${p.v?'A colour variant of no. 2':p.x?'The extra ten (nos. 37–46)':'Original thirty-six'}</dd><dt>Place</dt><dd>${p.pl}</dd><dt>Province</dt><dd>${p.prov}</dd><dt>Date</dt><dd>c. 1830–33</dd></dl>
+    <dl><dt>Series</dt><dd>${p.v?'A colour variant of no. 2':p.x?'The extra ten (nos. 37–46)':'Original thirty-six'}</dd><dt>Place</dt><dd>${p.pl}</dd><dt>Province</dt><dd>${p.prov}</dd><dt>Date</dt><dd>${p.x||p.v?'c. 1832–33':'c. 1830–32'}</dd></dl>
     <button class="btn sm" id="vspeak" style="border:1.5px solid var(--ink);margin-bottom:10px">▶ Listen</button>
     <p id="vdesc">${p.c}</p><span class="chip ${p.s}">${SRC[p.s]}</span>
+    ${(HOT[p.n]||[]).length?`<h3 style="font-size:16px;margin:18px 0 6px">Look closer</h3><div class="lc">${HOT[p.n].map((h,i)=>`<button data-hs="${i}">◎ ${h.t}</button>`).join('')}</div>`:''}
     ${p.n===8?EMBOSS_HTML:''}
     <h3 style="font-size:16px;margin-top:20px">Where this is</h3>
     <svg class="minimap" id="vmini" viewBox="0 0 690 405"></svg>
     ${p.n===2?'<p class="note"><a href="#" data-p="2.5">See Blue Fuji (2B), the blue variant shown at Dulwich →</a></p>':''}${p.n===2.5?'<p class="note"><a href="#" data-p="2">← Back to Red Fuji (2)</a></p>':''}
     <p class="note" style="margin-top:14px">${p.cr||'Image: public-domain scan from Wikimedia Commons; a different impression from the one at Dulwich.'}</p>`;
     $('#vfav').onclick=()=>toggleFav(p.n);
+    $$('#vside [data-hs]').forEach(b=>b.onclick=()=>hotGo(+b.dataset.hs));
     speakInit(p);
     if(p.n===8)embossInit();
+    glossify($('#vdesc'));
     drawMini($('#vmini'),p);
   }else{
     side.innerHTML=`<h2>${it.title}</h2>${it.html||''}`;
@@ -739,3 +761,47 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('hashchange',onScroll);setInterval(onScroll,500);onScroll();
 })();
+
+/* ---------------- glossary hover ---------------- */
+const GLOSS={
+ 'ukiyo-e':'“Pictures of the floating world”: Edo-period prints and paintings of fashionable city life, actors and beauties, and later landscapes.',
+ 'aizuri-e':'A print made mostly in shades of blue (ai means indigo or blue).',
+ 'prussian blue':'A synthetic blue pigment, first made in Europe, that reached Japan in the 1820s. Printers loved its depth.',
+ 'bero':'Short for bero-ai, the Japanese name for Prussian blue.',
+ 'bokashi':'Gradation: the printer wipes the block so the colour fades smoothly, like the sky near the horizon.',
+ 'baren':'The hand pad, a coil of cord wrapped in a bamboo sheath, used to rub the paper onto the inked block.',
+ 'key block':'The first block, carrying the outline. Every colour block is lined up to it.',
+ 'kentō':'Registration marks, a corner and a straight notch, carved on every block so the paper lands in exactly the same place each time.',
+ 'karazuri':'“Empty printing”: pressing paper onto an uninked block to emboss it.',
+ 'sakoku':'“Closed country”: the Edo policy limiting foreign contact and trade.',
+ 'sankin-kōtai':'The rule that regional lords spend alternate years in Edo. It kept roads full of travellers.',
+ 'tōkaidō':'The great coastal road linking Edo and Kyoto, with 53 post stations.',
+ 'impression':'One printed copy pulled from the blocks. Early impressions are the sharpest.',
+ 'furoshiki':'A square cloth for wrapping and carrying things.'
+};
+const GRE=new RegExp('(?<![\\w-])('+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[-.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\w-])','i');
+function glossify(root){
+  if(!root)return;
+  const seen=new Map(),blk='.sec,.wroom,#process,.hist,.about-fuji,.lifew,.looks2,aside.fun,.flip';
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    if(!n.nodeValue.trim()||!GRE.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+    const e=n.parentElement;if(!e||e.closest('a,button,h1,h2,h3,h4,dt,script,style,.gl,.jpbig,#gtip,canvas,svg'))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{
+    const key=(n.parentElement.closest(blk))||root;if(!seen.has(key))seen.set(key,new Set());const sn=seen.get(key);
+    const m=GRE.exec(n.nodeValue);if(!m)return;const k=m[1].toLowerCase();if(sn.has(k))return;sn.add(k);
+    const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);
+    const sp=document.createElement('span');sp.className='gl';sp.tabIndex=0;sp.dataset.g=k;r.surroundContents(sp)});
+}
+const gtip=document.createElement('div');gtip.id='gtip';gtip.setAttribute('role','tooltip');document.body.appendChild(gtip);
+function gShow(el){const t=GLOSS[el.dataset.g];if(!t)return;gtip.innerHTML='<b>'+el.textContent+'</b>'+t;gtip.classList.add('on');
+  const r=el.getBoundingClientRect(),tw=gtip.offsetWidth,th=gtip.offsetHeight;
+  let x=Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2)),y=r.top-th-8;if(y<8)y=r.bottom+8;
+  gtip.style.left=x+'px';gtip.style.top=y+'px'}
+function gHide(){gtip.classList.remove('on')}
+document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
+document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
+document.addEventListener('scroll',gHide,true);
+glossify($('#t-exhibition'));glossify($('#t-make'));
