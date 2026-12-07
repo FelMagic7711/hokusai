@@ -15,7 +15,7 @@
 
 ## Content
 - Capture the room and hang order without a floor plan or a walk-through mode. Easiest: a short ordered list per room from memory, plus a few "moment" cards (Kunisada wall, dry garden, stamp station).
-- Hotspots still missing: #2, #3, #5-9, #11-13, #15 (fisherman and Fuji), #17, #20, #22, #23, #25, #30, #31, #34, #37, #38, #41, #42, and the boy with the publisher's bundle in #39.
+- Hotspots: 45 of 47 images (46 prints plus Blue Fuji) now have them. Still none for #4 and Blue Fuji, and the boy with the publisher's bundle in #39 (I could not identify him with confidence). Captions are my plain readings of the images; eyeball positions in the viewer.
 - Name-card images for Sori (c.1795) and Hokusai (1798).
 - Guardian review: host was blocked from here, fetch it by hand.
 - Print credits: add the holding museum per image.
