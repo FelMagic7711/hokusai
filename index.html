@@ -233,6 +233,13 @@ dl.about-fuji{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1f
 .wcar .pc .rep{color:var(--beni);font-weight:700}
 .wcar .arrow{position:absolute;top:38%;transform:translateY(-50%);width:36px;height:56px;border:0;border-radius:6px;background:rgba(28,42,68,.82);color:#fff;font-size:22px;z-index:2}
 .wcar .arrow.l{left:-6px}.wcar .arrow.r{right:-6px}
+
+.inst.bf{display:flex;gap:16px;align-items:flex-start}.bfimg{flex:none;width:200px;border:0;padding:0;background:none;cursor:pointer}.bfimg img{width:100%;display:block;border-radius:4px}.inst .cred{display:block;font-size:12px;color:var(--soft);margin-top:6px}
+@media(max-width:640px){.inst.bf{flex-direction:column}.bfimg{width:100%}}
+.lifew{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lf{background:var(--paper2);border-radius:6px;overflow:hidden;padding-bottom:10px}.lf img{width:100%;height:150px;object-fit:cover;object-position:top;display:block;margin-bottom:8px}
+.lf .ly{display:block;padding:0 12px;font-size:12px;color:var(--beni);font-weight:700}.lf b{display:block;padding:0 12px;font-family:var(--serif);font-size:16px}.lf p{padding:0 12px;margin:3px 0 0;font-size:14px}
+figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.kuni figcaption{font-size:12.5px;color:var(--soft);margin-top:5px}.kuni.wide{max-width:760px}
 /* make */
 .makewrap{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
 @media(max-width:940px){.makewrap{grid-template-columns:1fr}}
@@ -313,13 +320,26 @@ footer a{color:var(--ink2)}
     </div>
 
     <div class="sec" style="padding-top:8px">
+      <h2>A life in works</h2>
+      <p class="sub">Born in Edo in 1760 and working until he died in 1849, Hokusai spent seventy years drawing. The Fuji series came when he was in his seventies.</p>
+      <div class="lifew">
+        <div class="lf"><span class="ly">c. 1778</span><b>Apprentice</b><p>Joins the studio of Katsukawa Shunshō, a leading actor-print designer, and learns the craft of the woodblock print. After Shunshō died in 1793 he left the school and went his own way.</p></div>
+        <div class="lf"><img loading="lazy" src="img/car/manga.jpg" alt="A Hokusai Manga page of figures bathing"><span class="ly">from 1814</span><b>Hokusai Manga</b><p>Fifteen volumes of sketches of people, animals, gods and everyday life, used as a manual by pupils. This page shows bathers.</p></div>
+        <div class="lf"><img loading="lazy" src="img/w/met.jpg" alt="The Great Wave off Kanagawa"><span class="ly">c. 1830–33</span><b>Thirty-six Views of Mount Fuji</b><p>The series in this show, begun when he was about seventy. The Great Wave made his name abroad.</p></div>
+        <div class="lf"><img loading="lazy" src="img/car/falls.jpg" alt="Kirifuri Waterfall, from A Tour of Waterfalls in Various Provinces"><span class="ly">c. 1832</span><b>A Tour of Waterfalls</b><p>Eight prints of waterfalls in different provinces, made in the same years. Here Kirifuri Falls in Shimotsuke.</p></div>
+        <div class="lf"><img loading="lazy" src="img/car/dragon.jpg" alt="A dragon rising to Mount Fuji, from One Hundred Views of Mount Fuji"><span class="ly">1834–35</span><b>One Hundred Views of Mount Fuji</b><p>Fuji returns in a three-volume illustrated book in black and grey, with a dragon among the clouds. He signed it “Gakyō Rōjin Manji”, “old man mad about painting”.</p></div>
+        <div class="lf"><span class="ly">1849</span><b>Last years</b><p>He is said to have wished for ten more years, or five, to become a true painter. He died in Edo aged about 89.</p></div>
+      </div>
+    </div>
+
+    <div class="sec" style="padding-top:8px">
       <h2>Walk through the show</h2>
       <p class="sub">Four rooms, pieced together from published reviews and my own visit. Scroll each room's row to “walk” past its prints, and click one to open it in the viewer with the full story. The rooms follow my visit, checked against reviews; a few placements are from memory.</p>
 
       <div class="walk">
         <div class="wroom"><div class="wh"><span class="wn">1</span><div><h3>The mountain's size</h3><p>The room opens with Red Fuji and Blue Fuji side by side, a light-blue, indigo-edged variant of the same design, then the stormy <em>Thunderstorm Beneath the Summit</em>. Fuji is the overarching motif, from its full might in Red Fuji to a distant triangle seen from Edo, as at Ryōgoku. Opposite hangs the Great Wave, in <strong>three impressions</strong> with notes on how the blocks wore.</p></div></div>
           <div class="wcar" data-set="2,3,1,4,5,6,7,22"></div>
-          <div class="inst"><b>Blue Fuji:</b> the same design as Red Fuji (no. 2), printed almost entirely in blue. A review calls it a light-blue variant with its ridge edged in heavy indigo, and the gallery says very few survive and none has been shown in the UK before. I could not find a public-domain scan of it, so it is not pictured here.</div>
+          <div class="inst bf"><button class="bfimg" data-bf="1" aria-label="Open Blue Fuji full size"><img src="img/bluefuji.jpg" alt="Blue Fuji, the blue variant of Clear Day with a Southern Breeze"></button><div><b>Blue Fuji:</b> the same design as Red Fuji (no. 2), printed almost entirely in blue. A review calls it a light-blue variant with its ridge edged in heavy indigo, and the gallery says very few survive and none has been shown in the UK before. You can also flip to it from Red Fuji in the viewer.<span class="cred">Image © Dulwich Picture Gallery / Iuchi Collection, from the gallery's website, used here with credit.</span></div></div>
           <h4 class="sh">Three Great Waves</h4>
           <p class="note" style="margin:0 0 8px">Dulwich shows three impressions of the Great Wave side by side. These are three different impressions from public collections, standing in for what we saw. Look at the sky, how crisp the outlines are, and the foam. Click one to zoom.</p>
           <div class="wcomp" id="wcomp"></div>
@@ -332,13 +352,13 @@ footer a{color:var(--ink2)}
           </dl></div>
 
         <div class="wroom"><div class="wh"><span class="wn">2</span><div><h3>Prussian blue</h3><p>Prints washed in <em>aizuri-e</em> blue, with gradation from shore to sea. A wall-sized blow-up of Kunisada's 1857 print of the printing workshop (British Museum) also hangs here; the full process is described <a href="#process">below</a>.</p></div></div>
-          <div class="wcar" data-set="8,10,11,12,13,14,15,17,20"></div>
+          <div class="wcar" data-set="8,11,12,13,14,15,17,20"></div>
           <h4 class="sh">Blue, and then more blue</h4><p>Prussian blue (<em>bero</em>) reached Japan through international trade and only became affordable for single-sheet prints in the late 1820s. A craze for <em>aizuri-e</em>, “blue prints”, followed, and Hokusai's series rode it. He layered Prussian blue with traditional indigo at different strengths for dusky skies and deep folds in the sea.</p>
               <p>Several prints in this room lean almost entirely on blue: <a href="#" data-p="20">Ushibori</a>, <a href="#" data-p="17">Lake Suwa</a>, <a href="#" data-p="15">Kajikazawa</a> and <a href="#" data-p="8">Tama River</a>. As the series went on, he added other colours first subtly and then boldly, moving away from an all-blue plan. Compare them with the colour-rich <a href="#" data-p="36">Hodogaya</a>, <a href="#" data-p="39">Gotenyama</a> or <a href="#" data-p="19">Tōtōmi</a>.</p>
               <p>Wear matters too: the sharp ridges on a fresh block blunt with every sheet pressed down. Early impressions are closest to Hokusai's intent, and the show deliberately leans on rare, early ones.</p><p>Bristol Museums points to <a href="#" data-p="13">Seven-Mile Beach</a> as Hokusai experimenting with Prussian blue, “a chemical ink imported into Japan from Europe from the 1820s”.</p></div>
 
         <div class="wroom"><div class="wh"><span class="wn">3</span><div><h3>People beneath the mountain</h3><p>The biggest room. Workers, travellers and pilgrims, a visual joke or two, a lot of green, and lakes and coast as well. Another print is blown up to wall size. Midway, in the mausoleum room, sits a small Japanese dry garden: a mountain-shaped rock, a bed of gravel and a stone lantern, framed like a stage set.</p></div></div>
-          <div class="wcar" data-set="9,16,18,19,21,23,24,25,26,27,28,29,30,31,32,33,34,35,36"></div>
+          <div class="wcar" data-set="9,10,16,18,19,21,23,24,25,26,27,28,29,30,31,32,33,34,35,36"></div>
           <p class="more">Some views are from the city itself, from Nihonbashi, Ryōgoku and Asakusa; others follow the Tōkaidō highway between Edo and Kyoto. Wherever he stands, Fuji is the backdrop to people at work: carpenters, ferrymen, porters, riders. Hokusai's <em>Manga</em> sketchbooks, filled with studies of ordinary people, are the same eye at work.</p></div>
 
         <div class="wroom"><div class="wh"><span class="wn">4</span><div><h3>The extra ten</h3><p>The later additions are busier, packed with people and activity. The finale takes you up the mountain with pilgrims.</p></div></div>
@@ -352,6 +372,7 @@ footer a{color:var(--ink2)}
       <div class="two">
         <div>
           <h2>From drawing to print</h2>
+          <figure class="kuni"><img loading="lazy" src="img/kunisada.jpg" alt="Kunisada's triptych of women making woodblock prints"><figcaption>Utagawa Kunisada (Toyokuni III), <em>Artisans</em> (Shokunin), 1857 triptych, with women at each stage: drawing the design, carving with a mallet and chisel, brushing ink, rubbing a sheet with the baren, sharpening tools, and paper hung up to dry. A wall-sized blow-up hung in the gallery. British Museum 1907,0531,0.204; this scan is from Wikimedia Commons.</figcaption></figure>
           <p class="note">The gallery's summary of the Edo-period process, as reported in a review. A wall-sized blow-up of Kunisada's 1857 print of the printing workshop (British Museum) walks visitors through it.</p>
           <div class="panel"><ol class="steps">
             <li><b>Commission.</b> The publisher (here Nishimuraya Yohachi) commissions the series, often releasing popular ones in stages.</li>
@@ -434,6 +455,7 @@ footer a{color:var(--ink2)}
 <!-- ===================== COLOUR ===================== -->
 <section class="tab" id="t-make"><div class="wrap sec">
   <h2>How it was made: be the printer</h2>
+  <figure class="kuni wide"><a href="#process"><img loading="lazy" src="img/kunisada.jpg" alt="Kunisada's triptych of women making woodblock prints"></a><figcaption>The workshop as Kunisada drew it in 1857, with women at every stage. The gallery showed it wall-sized. <a href="#process">Read the steps</a>.</figcaption></figure>
   <p class="sub">Do each step with your own hands, in the order the Edo workshop did it: paste the artist's draft on a cherry-wood block, carve it, brush on the ink, lay the damp paper, rub it with the baren and peel the sheet. Then repeat for every colour. The blocks here are derived from real prints.</p>
   <div class="picks" id="mpicks"></div>
   <div class="makewrap">
@@ -467,7 +489,7 @@ footer a{color:var(--ink2)}
 </div></section>
 
 <footer><div class="wrap">
-  <details class="about"><summary>About this page &amp; sources</summary><p>A personal, non-commercial companion made after a visit to <em>Hokusai: Thirty-six Views of Mount Fuji from the Iuchi Collection</em> at Dulwich Picture Gallery. It is not affiliated with the gallery. The prints are 19th-century public-domain works, sourced from Wikimedia Commons (scans of impressions held by the Metropolitan Museum of Art, the Rijksmuseum and others); the exhibition's own photography belongs to the gallery and is not used. Commentary marked “Reviews” is paraphrased from published reviews; “Gallery label” is quoted from labels at the exhibition; “Background” is a general note, not gallery text. The complete set of wall texts isn't here.</p>
+  <details class="about"><summary>About this page &amp; sources</summary><p>A personal, non-commercial companion made after a visit to <em>Hokusai: Thirty-six Views of Mount Fuji from the Iuchi Collection</em> at Dulwich Picture Gallery. It is not affiliated with the gallery. The prints are 19th-century public-domain works, sourced from Wikimedia Commons (scans of impressions held by the Metropolitan Museum of Art, the Rijksmuseum and others); the exhibition's own photography belongs to the gallery, apart from the one Blue Fuji press image, shown with credit. Commentary marked “Reviews” is paraphrased from published reviews; “Gallery label” is quoted from labels at the exhibition; “Background” is a general note, not gallery text. The complete set of wall texts isn't here.</p>
   <p class="note">Sources consulted:</p>
   <ul class="sources note">
     <li><a href="https://www.ianvisits.co.uk/articles/a-rare-chance-to-see-hokusais-complete-mount-fuji-series-in-london-93452/">ianVisits</a> (three Great Waves, dry garden, make-your-own print)</li>

@@ -124,8 +124,10 @@ function renderSide(){
     ${p.n===8?EMBOSS_HTML:''}
     <h3 style="font-size:16px;margin-top:20px">Where this is</h3>
     <svg class="minimap" id="vmini" viewBox="0 0 690 405"></svg>
+    ${p.n===2?'<div class="vars"><button class="btn sm" data-var="img/02.jpg">Red Fuji</button> <button class="btn sm" data-var="img/bluefuji.jpg">Blue Fuji</button><p class="note">Blue Fuji: the blue variant of this design. Image © Dulwich Picture Gallery / Iuchi Collection, used with credit.</p></div>':''}
     <p class="note" style="margin-top:14px">Image: public-domain scan from Wikimedia Commons; a different impression from the one at Dulwich.</p>`;
     $('#vfav').onclick=()=>toggleFav(p.n);
+    side.querySelectorAll('[data-var]').forEach(b=>b.onclick=()=>{vimg.style.visibility='hidden';vimg.src=b.dataset.var});
     speakInit(p);
     if(p.n===8)embossInit();
     drawMini($('#vmini'),p);
@@ -608,3 +610,5 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-cmp]');if(
 $('#herobg').style.backgroundImage="url('img/02.jpg')";
 renderGrid();
 go(location.hash.slice(1)||'exhibition',true);
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(b){e.preventDefault();openPrint(2);setTimeout(()=>{const x=document.querySelector('[data-var="img/bluefuji.jpg"]');x&&x.click()},50)}});
