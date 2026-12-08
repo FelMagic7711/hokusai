@@ -211,67 +211,43 @@ stage.addEventListener('dblclick',e=>{
 
 /* ---------------- map ---------------- */
 const K=190, PX=lon=>(lon-136.7)*.815*K, PY=lat=>(36.55-lat)*K;
-const COAST=[[140.60,36.40],[140.60,36.30],[140.68,36.10],[140.78,35.90],[140.86,35.72],[140.75,35.66],[140.55,35.55],[140.42,35.40],[140.35,35.20],[140.12,35.02],[139.90,34.90],[139.82,34.95],[139.82,35.10],[139.85,35.25],[139.80,35.31],[139.88,35.38],[139.95,35.42],[140.05,35.50],[140.10,35.60],[139.98,35.68],[139.85,35.67],[139.78,35.64],[139.74,35.60],[139.72,35.55],[139.66,35.46],[139.63,35.38],[139.68,35.30],[139.72,35.24],[139.68,35.15],[139.62,35.14],[139.58,35.22],[139.52,35.28],[139.45,35.30],[139.35,35.31],[139.20,35.30],[139.15,35.25],[139.12,35.15],[139.08,35.10],[139.13,34.98],[139.05,34.85],[138.95,34.65],[138.85,34.60],[138.77,34.68],[138.78,34.85],[138.85,34.98],[138.88,35.10],[138.78,35.10],[138.65,35.10],[138.52,35.03],[138.40,34.97],[138.33,34.87],[138.27,34.75],[138.22,34.60],[138.10,34.68],[137.92,34.65],[137.75,34.65],[137.55,34.66],[137.40,34.64],[137.25,34.62],[137.05,34.58],[136.98,34.62],[137.10,34.68],[137.30,34.75],[137.15,34.82],[136.95,34.82],[136.75,34.70]];
+const COAST=[[140.57,36.55],[140.58,36.30],[140.66,36.12],[140.70,35.95],[140.78,35.82],[140.87,35.72],[140.80,35.66],[140.68,35.55],[140.58,35.42],[140.45,35.28],[140.33,35.15],[140.20,35.12],[140.08,35.05],[139.97,34.96],[139.89,34.90],[139.84,34.97],[139.82,35.06],[139.84,35.18],[139.82,35.26],[139.80,35.31],[139.87,35.36],[139.93,35.42],[140.01,35.47],[140.08,35.52],[140.11,35.60],[140.02,35.67],[139.92,35.66],[139.84,35.65],[139.77,35.645],[139.745,35.615],[139.725,35.55],[139.66,35.45],[139.63,35.36],[139.66,35.29],[139.73,35.25],[139.70,35.20],[139.62,35.14],[139.60,35.20],[139.57,35.29],[139.50,35.30],[139.40,35.31],[139.30,35.29],[139.20,35.28],[139.14,35.24],[139.13,35.14],[139.10,35.04],[139.12,34.95],[139.07,34.80],[138.98,34.65],[138.88,34.61],[138.80,34.66],[138.76,34.76],[138.77,34.90],[138.80,35.02],[138.86,35.10],[138.76,35.12],[138.66,35.11],[138.56,35.04],[138.50,35.02],[138.40,34.96],[138.33,34.86],[138.25,34.72],[138.20,34.60],[138.05,34.66],[137.88,34.66],[137.75,34.65],[137.60,34.66],[137.45,34.62],[137.28,34.62],[137.08,34.58],[136.99,34.62],[137.08,34.70],[137.22,34.74],[137.30,34.80],[137.18,34.85],[137.00,34.84],[136.86,34.80],[136.75,34.70]];
 const LAND=[[136.5,36.9],[140.6,36.9],...COAST,[136.5,34.7]];
 const TOKAIDO=[[35.684,139.774],[35.53,139.70],[35.45,139.60],[35.34,139.49],[35.25,139.15],[35.20,139.02],[35.12,138.92],[35.12,138.82],[35.14,138.69],[35.02,138.50],[34.97,138.38],[34.85,138.12],[34.70,137.73],[34.77,137.39]];
 const KOSHU=[[35.684,139.74],[35.66,139.34],[35.67,139.07],[35.66,138.57]];
 const FUJI=[35.361,138.727];
 const pts=a=>a.map(c=>`${PX(c[1]).toFixed(1)},${PY(c[0]).toFixed(1)}`).join(' ');
 const polyLL=a=>a.map(c=>`${PX(c[0]).toFixed(1)},${PY(c[1]).toFixed(1)}`).join(' ');
-const MAPSYM=`<defs>
-<symbol id="s-pine" viewBox="0 0 12 17" overflow="visible"><path d="M5.5 12.5h1V17h-1z" fill="#6b4a2b"/><g fill="#4f7a43" stroke="#26401f" stroke-width=".6" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M6 0.5 L9.2 6 Q7.6 5.6 6 6.4 Q4.4 5.6 2.8 6 Z"/><path d="M6 3.5 L10.4 9.6 Q8.2 9 6 10 Q3.8 9 1.6 9.6 Z"/><path d="M6 6.8 L11.6 13.4 Q8.8 12.6 6 13.6 Q3.2 12.6 0.4 13.4 Z"/></g></symbol>
-<symbol id="s-pine2" viewBox="0 0 12 17" overflow="visible"><path d="M5.5 12.5h1V17h-1z" fill="#6b4a2b"/><g fill="#c8663a" stroke="#6e2f17" stroke-width=".6" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M6 0.5 L9.2 6 Q7.6 5.6 6 6.4 Q4.4 5.6 2.8 6 Z"/><path d="M6 3.5 L10.4 9.6 Q8.2 9 6 10 Q3.8 9 1.6 9.6 Z"/><path d="M6 6.8 L11.6 13.4 Q8.8 12.6 6 13.6 Q3.2 12.6 0.4 13.4 Z"/></g></symbol>
-<symbol id="s-mtn" viewBox="0 0 48 26" overflow="visible"><g stroke="#6b4a2b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"><path d="M0 26 L9 10 L13 14 L22 1 L32 15 L36 11 L48 26Z" fill="#f4ead0"/><path d="M22 1 L32 15 L36 11 L48 26 L27 26 L25 17Z" fill="#dcc79a"/><path d="M9 10 L13 14 L17 26 L5 26Z" fill="#dcc79a"/><path d="M22 1 L20 9 M22 1 L24 8 M18 12 L16 20 M29 17 L31 24 M38 15 L41 22 M10 16 L9 22" fill="none" stroke-width=".8"/></g><g fill="#4f7a43" stroke="#26401f" stroke-width=".5" vector-effect="non-scaling-stroke"><path d="M14 22l2 -5l2 5z"/><path d="M33 23l2 -5l2 5z"/><path d="M40 24l1.6 -4l1.6 4z"/></g></symbol>
-<symbol id="s-wave" viewBox="0 0 34 12" overflow="visible"><g fill="none" stroke="#4d6b78" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"><path d="M1 5 q3 -5 7 -2 q-3 1 -2 3 q3 -4 7 -1 q4 3 8 0 q3 -3 7 0"/><path d="M8 10 q4 -4 8 0 t8 0 t7 -1"/></g></symbol>
-<symbol id="s-fuji" viewBox="0 0 72 46" overflow="visible"><path d="M0 44 C14 41 25 25 30 8 Q36 3 42 8 C47 25 58 41 72 44Z" fill="#2c4a7c" stroke="#14213a" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M42 8 C47 25 58 41 72 44 L56 44 C50 36 46 26 44 16Z" fill="#1f3861"/><path d="M30 8 Q36 3 42 8 C43 11 44 14 45 17 L42 15 L40 20 L37 16 L34 21 L32 15 L29 18 C29.4 14 29.6 11 30 8Z" fill="#fbf6e6" stroke="#14213a" stroke-width=".8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M0 44 q9 -4 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#f7f0dc" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M0 40 q9 -4 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#7f9bc4" stroke-width="1" vector-effect="non-scaling-stroke"/></symbol>
-</defs>`;
-let _mapDeco=null;
-function mapDeco(){
-  if(_mapDeco)return _mapDeco;
-  let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
-  const poly=LAND.map(c=>[PX(c[0]),PY(c[1])]);
-  const inside=(x,y,pg)=>{let r=false;for(let i=0,j=pg.length-1;i<pg.length;j=i++){const a=pg[i],b=pg[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])r=!r}return r};
-  // inner (shrunk) test: also require the point to be a little away from the coast
-  const nearCoast=(x,y)=>{let m=1e9;for(let i=0;i<poly.length;i++){const d=Math.hypot(poly[i][0]-x,poly[i][1]-y);if(d<m)m=d}return m<9};
-  let sea='';
-  for(let i=0,n=0;i<1500&&n<80;i++){const x=-60+rnd()*840,y=-50+rnd()*520,k=.9+rnd()*.7;if(inside(x,y,poly))continue;n++;
-    sea+=`<use href="#s-wave" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(34*k).toFixed(1)}" height="${(12*k).toFixed(1)}"/>`}
-  let trees='';
-  const groves=[];for(let i=0;i<5000&&groves.length<34;i++){const x=rnd()*720,y=rnd()*430;if(!inside(x,y,poly)||nearCoast(x,y))continue;groves.push([x,y])}
-  groves.forEach(g=>{const m=2+Math.floor(rnd()*3);for(let j=0;j<m;j++){const x=g[0]+(rnd()-.5)*26,y=g[1]+(rnd()-.5)*16;if(!inside(x,y,poly))continue;const k=.8+rnd()*.35,id=rnd()<.14?'s-pine2':'s-pine';
-    trees+=`<use href="#${id}" x="${(x-6*k).toFixed(1)}" y="${(y-17*k).toFixed(1)}" width="${(12*k).toFixed(1)}" height="${(17*k).toFixed(1)}"/>`}});
-  return _mapDeco={sea,trees}
-}
+const MAPSYM=`<defs><symbol id="s-fuji" viewBox="0 0 72 46" overflow="visible"><path d="M0 44 C14 41 25 25 30 8 Q36 3 42 8 C47 25 58 41 72 44Z" fill="#2c4a7c" stroke="#14213a" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M42 8 C47 25 58 41 72 44 L56 44 C50 36 46 26 44 16Z" fill="#1f3861"/><path d="M30 8 Q36 3 42 8 C43 11 44 14 45 17 L42 15 L40 20 L37 16 L34 21 L32 15 L29 18 C29.4 14 29.6 11 30 8Z" fill="#fbf6e6" stroke="#14213a" stroke-width=".8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M0 44 q9 -4 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#f7f0dc" stroke-width="1.2" vector-effect="non-scaling-stroke"/></symbol></defs>`;
+const NAKASENDO=[[35.684,139.774],[35.75,139.71],[35.86,139.65],[36.14,139.39],[36.32,139.01],[36.34,138.63],[36.30,138.28],[36.07,138.08],[36.03,137.84],[35.85,137.69],[35.49,137.50],[35.38,137.05],[35.35,136.75]];
+const NIKKO=[[35.684,139.774],[35.80,139.80],[36.00,139.72],[36.30,139.75],[36.55,139.88]];
+const RIVERS=[[[36.22,139.55],[36.10,139.88],[35.95,140.22],[35.80,140.55],[35.74,140.85]],[[35.80,139.26],[35.62,139.50],[35.53,139.77]],[[35.62,138.46],[35.40,138.58],[35.12,138.63]],[[36.10,138.00],[35.60,137.80],[35.20,137.80],[34.65,137.78]]];
+const PROV=[['飛騨','Hida',137.2,36.25],['美濃','Mino',136.95,35.62],['尾張','Owari',136.95,35.18],['三河','Mikawa',137.4,35.0],['遠江','Tōtōmi',137.95,35.12],['駿河','Suruga',138.45,35.15],['伊豆','Izu',138.93,34.9],['信濃','Shinano',138.05,36.1],['甲斐','Kai',138.55,35.84],['相模','Sagami',139.25,35.42],['武蔵','Musashi',139.45,35.85],['上野','Kōzuke',138.95,36.4],['下野','Shimotsuke',139.75,36.45],['常陸','Hitachi',140.25,36.3],['下総','Shimōsa',140.15,35.8],['上総','Kazusa',140.18,35.3],['安房','Awa',139.98,35.0]];
+const EDOBOX={w:139.64,e:139.92,s:35.58,n:35.78};
 function mapBase(){
-  const lake=(lat,lon,rx,ry)=>`<ellipse cx="${PX(lon)}" cy="${PY(lat)}" rx="${rx*.815*K}" ry="${ry*K}" fill="#a9bec6" stroke="#b5654a" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
+  const lake=(lat,lon,rx,ry)=>`<ellipse cx="${PX(lon)}" cy="${PY(lat)}" rx="${rx*.815*K}" ry="${ry*K}" fill="#58a9bd" stroke="#e8b99a" stroke-width="1"/>`;
   const fx=PX(FUJI[1]),fy=PY(FUJI[0]);
-  const hill=(lon,lat,sc)=>{const x=PX(lon),y=PY(lat);return `<use href="#s-mtn" x="${(x-24*sc*.8).toFixed(1)}" y="${(y-13*sc*.8).toFixed(1)}" width="${48*sc*.8}" height="${26*sc*.8}"/>`};
-  const ship=(lon,lat,f)=>{const x=PX(lon),y=PY(lat);return `<g transform="translate(${x} ${y}) scale(${f})" stroke="#4a2f22" stroke-width=".7" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M-10 0L10 0L6 5L-6 5Z" fill="#b5654a"/><path d="M0 0V-13" fill="none"/><path d="M1 -12L1 -1L9 -1Z" fill="#f4ead0"/><path d="M-1 -9L-1 -1L-7 -1Z" fill="#f4ead0"/></g>`};
-  const D=mapDeco();
-  return MAPSYM+`<rect x="-200" y="-200" width="1200" height="900" fill="#a9bec6"/>
-  <g opacity=".9">${D.sea}</g>
-  <polygon points="${polyLL(LAND)}" fill="#efe3c4" stroke="#b5654a" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-  <polygon points="${polyLL(LAND)}" fill="none" stroke="#f7f0dc" stroke-width="1" stroke-dasharray="3 3" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".9"/>
-  <g>${D.trees}</g>
-  ${hill(138.9,35.95,1.15)}${hill(139.15,36.15,1)}${hill(138.4,35.75,1.25)}${hill(138.05,35.5,1.35)}${hill(137.65,35.7,1.1)}${hill(138.5,36.6,1.1)}${hill(139.6,36.55,1)}${hill(139.0,36.45,.9)}${hill(137.3,36.2,1)}
-  ${lake(36.05,138.08,.05,.04)}${lake(35.20,139.03,.03,.04)}${lake(35.52,138.76,.05,.015)}
-  <polyline points="${pts(TOKAIDO)}" fill="none" stroke="#b3392b" stroke-width="2.2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-  <polyline points="${pts(KOSHU)}" fill="none" stroke="#8a6a2b" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-  <use href="#s-fuji" x="${fx-100}" y="${fy-128}" width="200" height="128"/>
-  ${ship(139.55,34.95,1)}${ship(140.4,34.95,.9)}${ship(138.55,34.72,1)}${ship(137.3,34.82,.9)}${ship(139.35,35.18,.8)}${ship(140.5,35.9,.85)}
-  <g fill="#23303a" stroke="#e3ecee" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-style="italic" font-size="11" text-anchor="middle">
-   <text x="${PX(139.6)}" y="${PY(34.78)}">Pacific Ocean</text>
-   <text x="${PX(139.42)}" y="${PY(35.08)}" font-size="8">Sagami Bay 相模湾</text>
-   <text x="${PX(138.58)}" y="${PY(34.85)}" font-size="8">Suruga Bay 駿河湾</text>
-   <text x="${PX(139.96)}" y="${PY(35.50)}" font-size="7" transform="rotate(-70 ${PX(139.96)} ${PY(35.5)})">Edo Bay</text>
+  const line=(a,st)=>`<polyline points="${pts(a)}" fill="none" ${st} stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  return MAPSYM+`<rect x="-200" y="-200" width="1200" height="900" fill="#6ea8d6"/>
+  <polygon points="${polyLL(LAND)}" fill="#e3ab8b" stroke="#c98d6b" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  ${RIVERS.map(r=>line(r,'stroke="#f2d3bd" stroke-width="1.3" opacity=".9"')).join('')}
+  ${lake(36.05,140.38,.09,.045)}${lake(36.05,138.08,.04,.03)}${lake(34.76,137.62,.06,.03)}${lake(35.20,139.03,.025,.035)}${lake(35.52,138.76,.05,.015)}
+  ${line(NAKASENDO,'stroke="#6d5a50" stroke-width="1.8"')}${line(NIKKO,'stroke="#6d5a50" stroke-width="1.8"')}${line(KOSHU,'stroke="#6d5a50" stroke-width="1.8"')}
+  ${line(TOKAIDO,'stroke="#b3392b" stroke-width="2.4" stroke-dasharray="1 6"')}
+  <rect x="${PX(EDOBOX.w)}" y="${PY(EDOBOX.n)}" width="${PX(EDOBOX.e)-PX(EDOBOX.w)}" height="${PY(EDOBOX.s)-PY(EDOBOX.n)}" fill="none" stroke="#3a3326" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+  <use href="#s-fuji" x="${fx-52}" y="${fy-66}" width="104" height="66.6"/>
+  <g fill="#4a3a30" text-anchor="middle" font-weight="700" stroke="#e3ab8b" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">${PROV.map(q=>`<text x="${PX(q[2])}" y="${PY(q[3])}" font-size="13">${q[0]}</text><text x="${PX(q[2])}" y="${PY(q[3])+8.5}" font-size="6.5" font-weight="500" font-style="italic">${q[1]}</text>`).join('')}</g>
+  <g fill="#f4f9fd" font-style="italic" font-size="11" text-anchor="middle">
+   <text x="${PX(139.7)}" y="${PY(34.72)}">Pacific Ocean</text>
+   <text x="${PX(139.42)}" y="${PY(35.05)}" font-size="8">Sagami Bay 相模湾</text>
+   <text x="${PX(138.55)}" y="${PY(34.82)}" font-size="8">Suruga Bay 駿河湾</text>
+   <text x="${PX(139.93)}" y="${PY(35.50)}" font-size="7" transform="rotate(-70 ${PX(139.93)} ${PY(35.5)})">Edo Bay</text>
   </g>
-  <g fill="#2f2a22" stroke="#f4ead0" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-size="9" text-anchor="middle">
-   <text x="${fx}" y="${fy+27}" font-weight="700">Mt Fuji 富士山</text>
-   <text x="${PX(139.77)}" y="${PY(35.78)}" font-weight="700">Edo 江戸</text>
-   <text x="${PX(136.95)}" y="${PY(35.3)}">Owari 尾張</text>
-   <text x="${PX(139.3)}" y="${PY(36.2)}" opacity=".6" font-size="12">KANTŌ PLAIN</text>
-   <text x="${PX(138.2)}" y="${PY(36.35)}" opacity=".6" font-size="12">SHINANO 信濃</text>
-   <text x="${PX(138.2)}" y="${PY(35.2)}" fill="#b3392b" font-size="9">Tōkaidō 東海道 ···</text>
+  <g fill="#2f2a22" stroke="#e3ab8b" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-size="9" text-anchor="middle">
+   <text x="${fx}" y="${fy+22}" font-weight="700">Mt Fuji 富士山</text>
+   <text x="${PX(139.77)}" y="${PY(35.82)}" font-weight="700">Edo 江戸</text>
+   <text x="${PX(138.2)}" y="${PY(35.27)}" fill="#8e2c20" font-size="8">Tōkaidō 東海道</text>
+   <text x="${PX(139.1)}" y="${PY(36.0)}" font-size="7" font-style="italic">Nakasendō 中山道</text>
   </g>`;
 }
 function drawMini(svg,p){
@@ -311,6 +287,7 @@ function mapInit(){
     tip.style.left=Math.max(6,x)+'px';tip.style.top=Math.max(6,y)+'px';
   });
   mapEl.addEventListener('pointerleave',()=>{tip.style.display='none'});
+  edoInset();
   setVB(M.vb);
   // list
   mapCard();
@@ -335,9 +312,42 @@ function mapInit(){
   $('#mzall').onclick=()=>setVB({x:0,y:0,w:690,h:405});
   $('#mzedo').onclick=()=>{const w=62;setVB({x:PX(139.775)-w/2,y:PY(35.69)-w*405/690/2,w,h:w*405/690})};
 }
+
+function edoInset(){
+  const box=$('#medoslot');if(!box||box.querySelector('#medo'))return;
+  const W=240,H=210,B=EDOBOX,ex=lo=>(lo-B.w)/(B.e-B.w)*W,ey=la=>(B.n-la)/(B.n-B.s)*H;
+  const P=a=>a.map(c=>`${ex(c[1]).toFixed(1)},${ey(c[0]).toFixed(1)}`).join(' ');
+  const coast=[[35.575,139.64],[35.585,139.70],[35.60,139.735],[35.615,139.745],[35.635,139.755],[35.65,139.765],[35.657,139.78],[35.655,139.80],[35.653,139.83],[35.655,139.86],[35.66,139.885],[35.675,139.92],[35.575,139.92]];
+  const sumida=[[35.775,139.805],[35.745,139.805],[35.714,139.797],[35.695,139.795],[35.68,139.79],[35.665,139.785]];
+  const edogawa=[[35.78,139.885],[35.74,139.885],[35.70,139.88],[35.66,139.885]];
+  const arakawa=[[35.78,139.83],[35.75,139.84],[35.72,139.86],[35.68,139.88]];
+  const toka=[[35.684,139.774],[35.66,139.766],[35.635,139.755],[35.612,139.745]];
+  const naka=[[35.684,139.774],[35.70,139.757],[35.74,139.715],[35.78,139.69]];
+  const nikko=[[35.684,139.774],[35.714,139.795],[35.75,139.80],[35.78,139.815]];
+  const labels=[['浅草',35.730,139.778],['両国',35.700,139.826],['日本橋',35.665,139.742],['深川',35.652,139.822],['本所',35.710,139.838],['品川',35.605,139.715],['青山',35.652,139.688],['目黒',35.625,139.665],['千住',35.762,139.775],['神田',35.727,139.722],['江戸城',35.688,139.723]];
+  let pts=PRINTS.filter(q=>!q.v&&q.ll[0]>B.s&&q.ll[0]<B.n&&q.ll[1]>B.w&&q.ll[1]<B.e).map(q=>({n:q.n,x:ex(q.ll[1]),y:ey(q.ll[0]),x0:ex(q.ll[1]),y0:ey(q.ll[0]),t:q.t,e:q.x}));
+  for(let it=0;it<80;it++)for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<15){if(d<.01){dx=1;dy=.3;d=1.04}const k=(15-d)/2/d;a.x-=dx*k;a.y-=dy*k;b.x+=dx*k;b.y+=dy*k}}
+  pts.forEach(q=>{q.x=Math.max(9,Math.min(W-9,q.x));q.y=Math.max(9,Math.min(H-9,q.y))});
+  const d=document.createElement('div');d.id='medo';
+  d.innerHTML=`<div class="meh"><b>江戸</b> Edo, close up</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Detail map of Edo with the prints made there">
+   <rect width="${W}" height="${H}" fill="#f1e0be"/>
+   <polyline points="${P(arakawa)}" fill="none" stroke="#6ea8d6" stroke-width="3"/><polyline points="${P(edogawa)}" fill="none" stroke="#6ea8d6" stroke-width="3.5"/>
+   <polygon points="${P(coast)}" fill="#6ea8d6"/>
+   <polyline points="${P(sumida)}" fill="none" stroke="#6ea8d6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+   <ellipse cx="${ex(139.789)}" cy="${ey(35.668)}" rx="7" ry="4" fill="#f1e0be"/>
+   <rect x="${ex(139.705)}" y="${ey(35.700)}" width="${ex(139.76)-ex(139.705)}" height="${ey(35.672)-ey(35.700)}" rx="8" fill="#f8efd6" stroke="#9c7d58" stroke-width="1"/>
+   ${[nikko,naka,toka].map(r=>`<polyline points="${P(r)}" fill="none" stroke="#6d5a50" stroke-width="1.6"/>`).join('')}
+   <g fill="#3a2f27" font-size="8.5" font-weight="700" text-anchor="middle" stroke="#f1e0be" stroke-width="2.4" paint-order="stroke">${labels.map(l=>`<text x="${ex(l[2])}" y="${ey(l[1])}">${l[0]}</text>`).join('')}</g>
+   ${pts.map(q=>`<g class="em" data-n="${q.n}" tabindex="0" role="button" aria-label="${q.n}. ${q.t}"><title>${q.n}. ${q.t}</title><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="7" fill="${q.e?'#1d3b6e':'#b3392b'}" stroke="#fff" stroke-width="1.4"/><text x="${q.x.toFixed(1)}" y="${(q.y+2.7).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" style="pointer-events:none">${q.n}</text></g>`).join('')}
+  </svg>`;
+  box.appendChild(d);
+  const go=e=>{const g=e.target.closest('.em');if(g){e.preventDefault();selectMap(+g.dataset.n)}};
+  d.addEventListener('click',go);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go(e)});
+  ['pointerdown','wheel'].forEach(t=>d.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+}
 function selectMap(n){
   M.sel=n; const p=byN(n);
-  $$('#map .mk').forEach(g=>g.classList.toggle('sel',+g.dataset.n===n));
+  $$('#map .mk').forEach(g=>g.classList.toggle('sel',+g.dataset.n===n));$$('#medo .em').forEach(g=>g.classList.toggle('sel',+g.dataset.n===n));
   const l=$('#sight'); l.setAttribute('x1',PX(p.ll[1]));l.setAttribute('y1',PY(p.ll[0]));l.setAttribute('x2',PX(FUJI[1]));l.setAttribute('y2',PY(FUJI[0]));l.style.opacity=1;
   // move selected marker to top
   const g=$(`#map .mk[data-n="${n}"]`);g.parentNode.appendChild(g);
