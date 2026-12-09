@@ -352,6 +352,8 @@ function selectMap(n){
   // move selected marker to top
   const g=$(`#map .mk[data-n="${n}"]`);g.parentNode.appendChild(g);
   setVB(M.vb); mapCard();
+  const c=$('#mcard');c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
+  if(matchMedia('(max-width:1099px)').matches){const r=c.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-10)c.scrollIntoView({behavior:'smooth',block:'nearest'})}
 }
 function mapCard(){
   const p=M.sel?byN(M.sel):null;
