@@ -18,6 +18,8 @@ function go(t,noHash){
   $$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
   $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   if(!noHash){try{history.replaceState(null,'','#'+t)}catch(e){location.hash=t}}
+  const TT={exhibition:'Thirty-six Views of Mount Fuji',hokusai:'The artist',prints:'All 46 prints',map:'Map',make:'Printmaking'};
+  document.title='Hokusai · '+TT[t]+(t==='exhibition'?'':' — Thirty-six Views of Mount Fuji');
   window.scrollTo(0,0);
   if(t==='map')mapInit();
   if(t==='make')mkInit();
