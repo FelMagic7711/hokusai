@@ -296,7 +296,7 @@ figure.kuni{margin:10px 0}.kuni img{width:100%;border-radius:4px;display:block}.
 .fact.mini .alegend button b,.fact.mini .acap b{display:inline;font-size:inherit;font-family:inherit;line-height:inherit}.fact.mini .acap b{color:var(--ink)}.fact.mini .alegend button b{margin-left:4px}.fact.mini .ch{display:inline-block;font-size:0}.fact.mini .ch.lit{transform:scale(1.18);outline-width:1.5px;box-shadow:none}
 @media(max-width:700px){.fact.mini{grid-column:auto}}
 .wrap.sec{padding-left:20px;padding-right:20px}
-@media(max-width:600px){header.top .wrap{gap:6px;padding:0 10px}.brand{font-size:0}nav{gap:0}nav button{padding:8px 7px;font-size:13.5px}.brand i{margin-right:0}}
+@media(max-width:600px){header.top .wrap{gap:6px;padding:0 10px}.brand{font-size:0}nav{gap:0}nav button{padding:8px 5px;font-size:12.5px}.brand i{margin-right:0}}
 .atlas.full{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:8px 0 18px}.atitle{font-family:var(--serif);font-size:20px;margin:0 0 2px}
 .atlas.full .achips{gap:4px;margin:8px 0}.atlas.full .ch{width:36px;height:32px;font-size:13px;border-radius:5px}.atlas.full .acap{min-height:26px;margin:4px 0 0}
 #t-make .kuni.wide{float:right;width:42%;max-width:none;margin:0 0 16px 28px}#t-make .sub+*{clear:both}
@@ -587,6 +587,7 @@ footer a{color:var(--ink2)}
   <a class="brand" href="#exhibition"><i></i>富嶽三十六景</a>
   <nav id="nav">
     <button data-t="exhibition">The exhibition</button>
+    <button data-t="hokusai">Hokusai</button>
     <button data-t="prints">All 46 prints</button>
     <button data-t="map">Map</button>
     <button data-t="make">How it was made</button>
@@ -605,6 +606,7 @@ footer a{color:var(--ink2)}
       <p class="lead">Come back through the exhibition with me. All 46 prints, a map of where Hokusai was looking, the woodblocks behind them, and the little details I couldn't stop pointing out.</p>
       <div class="cta">
         <button class="btn" onclick="go('prints')">Browse all 46 prints</button>
+        <button class="btn ghost" onclick="go('hokusai')">Meet Hokusai</button>
         <button class="btn ghost" onclick="go('map')">Open the map</button>
         <button class="btn ghost" onclick="go('make')">See how it was made</button>
       </div>
@@ -621,15 +623,6 @@ footer a{color:var(--ink2)}
 
     <div class="wrap-fun" style="padding:0 0 8px"><aside class="fun" data-t="What does ukiyo-e mean?"><span class="fi">Did you know?</span><p>浮世絵 means “pictures of the floating world”. The “floating world” was fashionable Edo city life: kabuki theatres, teahouses and the pleasure quarters. The word was a pun on an older Buddhist term for this fleeting, sorrowful world. Landscapes like Hokusai’s Fuji came later, as a branch of the same popular print trade.</p></aside>
     <aside class="fun" data-t="Ukiyo-e began as trading cards"><span class="fi">Did you know?</span><p>Ukiyo-e began as celebrity merchandise. Woodblock prints of kabuki actors and famous beauties sold much like trading cards or posters, and fans collected their favourites. Hokusai trained in exactly that world, in the studio of an actor-print master. Painting was the higher art; prints were cheap, commercial and made to be sold by the thousand.</p></aside></div>
-
-    <div class="sec" style="padding-top:8px">
-      <h2>A life in works</h2>
-      <p class="sub">Born in Edo in 1760 and working until he died in 1849, Hokusai spent seventy years drawing, and changed his name along the way. Slide through his life: eras of work on top, life events in the middle, and the names he used below.</p>
-      <div class="lifehero"><img src="img/names/self.webp" alt="Hokusai, self-portrait as an old man"><div><div class="hbj" aria-hidden="true">葛飾北斎</div><div class="hbn">Katsushika Hokusai</div><div class="hbd">born Edo 1760 · died Edo 1849</div><p>Painter, print designer and book illustrator, and a man who kept changing his name. This is the story of the seventy years it took to get to Fuji.</p></div></div>
-      <div class="tl" id="tl"></div>
-      <aside class="fun" data-t="A late bloomer"><span class="fi">Did you know?</span><p>Hokusai was about seventy when the Fuji prints appeared (born 1760, series 1830–33), and about 89 when he died in 1849. He is said to have called everything before seventy “not worth bothering about”.</p></aside>
-      <aside class="fun" data-t="Names, and ninety homes"><span class="fi">Did you know?</span><p>Hokusai is said to have used around thirty different names and to have moved house about ninety times, often because he could not be bothered to clean. The usual story says he signed the Fuji series “Hokusai aratame Iitsu”, “Hokusai, changed to Iitsu”. Treat the exact counts as tradition, not record.</p></aside>
-    </div>
 
     <div class="sec" style="padding-top:8px">
       <h2>Walk through the exhibition</h2>
@@ -737,6 +730,17 @@ footer a{color:var(--ink2)}
     </div>
   </div>
 </section>
+
+<!-- ===================== HOKUSAI ===================== -->
+<section class="tab" id="t-hokusai"><div class="wrap sec">
+    <span class="eyebrow">The artist</span>
+      <h2>Hokusai: a life in works</h2>
+      <p class="sub">Born in Edo in 1760 and working until he died in 1849, Hokusai spent seventy years drawing, and changed his name along the way. Slide through his life: eras of work on top, life events in the middle, and the names he used below.</p>
+      <div class="lifehero"><img src="img/names/self.webp" alt="Hokusai, self-portrait as an old man"><div><div class="hbj" aria-hidden="true">葛飾北斎</div><div class="hbn">Katsushika Hokusai</div><div class="hbd">born Edo 1760 · died Edo 1849</div><p>Painter, print designer and book illustrator, and a man who kept changing his name. This is the story of the seventy years it took to get to Fuji.</p></div></div>
+      <div class="tl" id="tl"></div>
+      <aside class="fun" data-t="A late bloomer"><span class="fi">Did you know?</span><p>Hokusai was about seventy when the Fuji prints appeared (born 1760, series 1830–33), and about 89 when he died in 1849. He is said to have called everything before seventy “not worth bothering about”.</p></aside>
+      <aside class="fun" data-t="Names, and ninety homes"><span class="fi">Did you know?</span><p>Hokusai is said to have used around thirty different names and to have moved house about ninety times, often because he could not be bothered to clean. The usual story says he signed the Fuji series “Hokusai aratame Iitsu”, “Hokusai, changed to Iitsu”. Treat the exact counts as tradition, not record.</p></aside>
+</div></section>
 
 <!-- ===================== PRINTS ===================== -->
 <section class="tab" id="t-prints"><div class="wrap sec">

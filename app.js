@@ -10,7 +10,7 @@ const saveFavs=()=>{try{localStorage.setItem('hk-favs',JSON.stringify([...favs])
 const byN=n=>PRINTS.find(p=>p.n===n);
 
 /* ---------------- tabs ---------------- */
-const TABS=['exhibition','prints','map','make'];
+const TABS=['exhibition','hokusai','prints','map','make'];
 function go(t,noHash){
   if(t==='colour')t='make';
   if(!TABS.includes(t))t='exhibition';
@@ -787,13 +787,13 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
 (function(){
   const root=$('#t-exhibition'); if(!root)return;
   const secs=[...root.querySelectorAll('.wrap > .sec')];
-  const EY={'Welcome to the exhibition':'The set','A life in works':'The artist','Walk through the exhibition':'The visit','By the numbers':'The scale','Things to look for':'Look closer'};
+  const EY={'Welcome to the exhibition':'The set','Walk through the exhibition':'The visit','By the numbers':'The scale','Things to look for':'Look closer'};
   const rail=$('#rail'),prog=$('#prog');
   const chapters=[];
   secs.forEach(sec=>{const h=sec.querySelector('h2');if(!h)return;const t=h.textContent.trim();
     if(EY[t]&&!h.previousElementSibling?.classList.contains('eyebrow')){h.insertAdjacentHTML('beforebegin','<span class="eyebrow">'+String(chapters.length+1).padStart(2,'0')+' · '+EY[t]+'</span>')}
     if(EY[t])chapters.push({sec,t:EY[t]})});
-  const process=$('#process');if(process){const h=process.querySelector('h2');chapters.splice(4,0,{sec:process,t:'How a print is made'})}
+  const process=$('#process');if(process){const h=process.querySelector('h2');chapters.splice(2,0,{sec:process,t:'How a print is made'})}
   rail.innerHTML=chapters.map((c,i)=>`<button data-i="${i}" aria-label="${c.t}"><span>${c.t}</span></button>`).join('');
   rail.querySelectorAll('button').forEach(b=>b.onclick=()=>chapters[b.dataset.i].sec.scrollIntoView({behavior:'smooth'}));
   // flip cards
@@ -878,7 +878,7 @@ document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.clo
 document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
 document.addEventListener('scroll',gHide,true);
-glossify($('#t-exhibition'));glossify($('#t-make'));
+glossify($('#t-exhibition'));glossify($('#t-make'));glossify($('#t-hokusai'));
 
 /* hotspot editor: open with ?hot=edit, then click the image to read coordinates */
 if(/[?&]hot=edit/.test(location.search)){
