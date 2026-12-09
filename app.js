@@ -880,6 +880,10 @@ document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.clo
 document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
 document.addEventListener('scroll',gHide,true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gHide()});
+/* name the picture-only buttons for screen readers */
+document.querySelectorAll('button[data-p]').forEach(b=>{if(!b.textContent.trim()&&!b.getAttribute('aria-label')){const p=PRINTS.find(x=>x.n==b.dataset.p);if(p)b.setAttribute('aria-label','Open print '+p.n+': '+p.t)}});
+document.querySelectorAll('button[data-cmp]').forEach(b=>{if(!b.textContent.trim())b.setAttribute('aria-label','Compare three impressions of the Great Wave')});
 glossify($('#t-exhibition'));glossify($('#t-make'));glossify($('#t-hokusai'));
 
 /* hotspot editor: open with ?hot=edit, then click the image to read coordinates */
