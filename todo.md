@@ -31,5 +31,4 @@
 ## Added after the audit
 - Kunisada triptych scan (British Museum 1907,0531,0.204, via Wikimedia Commons): reuse terms of that scan not checked. Check the Commons file page / BM terms, or swap in an open-licence image (for example the V&A impression).
 - Per-image holding museum (Met / Rijksmuseum / LoC / AIC) is only given generally in "About this page"; add per-print credits if the source data can be matched.
-- Glossary hover tips and the map are only partly keyboard/touch-tested; the map markers now take Tab/Enter, the glossary has not been checked.
 - Social card (img/og.jpg) uses the Great Wave scan; regenerate if the title changes.

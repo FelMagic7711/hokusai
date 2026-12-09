@@ -174,7 +174,6 @@ function renderSide(){
     $$('#vside [data-hs]').forEach(b=>b.onclick=()=>hotGo(+b.dataset.hs));
     speakInit(p);
     if(p.n===8)embossInit();
-    glossify($('#vdesc'));
     drawMini($('#vmini'),p);
   }else{
     side.innerHTML=`<h2>${it.title}</h2>${it.html||''}`;
@@ -838,53 +837,9 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
   addEventListener('scroll',onScroll,{passive:true});addEventListener('hashchange',onScroll);setInterval(onScroll,500);onScroll();
 })();
 
-/* ---------------- glossary hover ---------------- */
-const GLOSS={
- 'ukiyo-e':'“Pictures of the floating world”: Edo-period prints and paintings of fashionable city life, actors and beauties, and later landscapes.',
- 'aizuri-e':'A print made mostly in shades of blue (ai means indigo or blue).',
- 'prussian blue':'A synthetic blue pigment, first made in Europe, that reached Japan in the 1820s. Printers loved its depth.',
- 'bero':'Short for bero-ai, the Japanese name for Prussian blue.',
- 'bokashi':'Gradation: the printer wipes the block so the colour fades smoothly, like the sky near the horizon.',
- 'baren':'The hand pad, a coil of cord wrapped in a bamboo sheath, used to rub the paper onto the inked block.',
- 'key block':'The first block, carrying the outline. Every colour block is lined up to it.',
- 'kentō':'Registration marks, a corner and a straight notch, carved on every block so the paper lands in exactly the same place each time.',
- 'karazuri':'“Empty printing”: pressing paper onto an uninked block to emboss it.',
- 'sakoku':'“Closed country”: the Edo policy limiting foreign contact and trade.',
- 'sankin-kōtai':'The rule that regional lords spend alternate years in Edo. It kept roads full of travellers.',
- 'tōkaidō':'The great coastal road linking Edo and Kyoto, with 53 post stations.',
- 'impression':'One printed copy pulled from the blocks. Early impressions are the sharpest.',
- 'furoshiki':'A square cloth for wrapping and carrying things.'
-};
-const GRE=new RegExp('(?<![\\w-])('+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[-.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\w-])','i');
-function glossify(root){
-  if(!root)return;
-  const seen=new Map(),blk='.sec,.wroom,#process,.hist,.about-fuji,.lifew,.looks2,aside.fun,.flip';
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
-    if(!n.nodeValue.trim()||!GRE.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
-    const e=n.parentElement;if(!e||e.closest('a,button,h1,h2,h3,h4,dt,script,style,.gl,.jpbig,#gtip,canvas,svg'))return NodeFilter.FILTER_REJECT;
-    return NodeFilter.FILTER_ACCEPT}});
-  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
-  nodes.forEach(n=>{
-    const key=(n.parentElement.closest(blk))||root;if(!seen.has(key))seen.set(key,new Set());const sn=seen.get(key);
-    const m=GRE.exec(n.nodeValue);if(!m)return;const k=m[1].toLowerCase();if(sn.has(k))return;sn.add(k);
-    const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);
-    const sp=document.createElement('span');sp.className='gl';sp.tabIndex=0;sp.dataset.g=k;r.surroundContents(sp)});
-}
-const gtip=document.createElement('div');gtip.id='gtip';gtip.setAttribute('role','tooltip');document.body.appendChild(gtip);
-function gShow(el){const t=GLOSS[el.dataset.g];if(!t)return;gtip.innerHTML='<b>'+el.textContent+'</b>'+t;gtip.classList.add('on');
-  const r=el.getBoundingClientRect(),tw=gtip.offsetWidth,th=gtip.offsetHeight;
-  let x=Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2)),y=r.top-th-8;if(y<8)y=r.bottom+8;
-  gtip.style.left=x+'px';gtip.style.top=y+'px'}
-function gHide(){gtip.classList.remove('on')}
-document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
-document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
-document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.gl');g?gShow(g):gHide()});
-document.addEventListener('scroll',gHide,true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')gHide()});
 /* name the picture-only buttons for screen readers */
 document.querySelectorAll('button[data-p]').forEach(b=>{if(!b.textContent.trim()&&!b.getAttribute('aria-label')){const p=PRINTS.find(x=>x.n==b.dataset.p);if(p)b.setAttribute('aria-label','Open print '+p.n+': '+p.t)}});
 document.querySelectorAll('button[data-cmp]').forEach(b=>{if(!b.textContent.trim())b.setAttribute('aria-label','Compare three impressions of the Great Wave')});
-glossify($('#t-exhibition'));glossify($('#t-make'));glossify($('#t-hokusai'));
 
 /* hotspot editor: open with ?hot=edit, then click the image to read coordinates */
 if(/[?&]hot=edit/.test(location.search)){
@@ -979,7 +934,7 @@ if(/[?&]hot=edit/.test(location.search)){
     const img=o.img?`<figure><img src="${o.img}" alt="${o.cap||''}" loading="lazy"><figcaption>${o.cap||''}</figcaption></figure>`:'';
     det.className='tld'+(o.img?'':' noimg');
     det.innerHTML=img+`<div><div class="tky">${o.yl||''}</div><h3>${o.t}</h3><p>${o.d}</p>${chips||''}</div>`;
-    if(typeof glossify==='function')glossify(det)}
+    }
   const cc=(y)=>{const e=eraAt(y),n=nameAt(y);return `<div class="tlc"><button data-je="${ERAS.indexOf(e)}">Work era: ${e.t}</button><button data-jn="${NAMES.indexOf(n)}">Name then: ${n.t}</button></div>`};
   function showEv(i,go){
     cur=i;const v=EV[i];
