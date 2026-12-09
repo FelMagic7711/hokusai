@@ -696,7 +696,7 @@ function mkUI(soft){
   else $('#mbtn').disabled=false;
 }
 
-/* ---------------- the show: infographic bits ---------------- */
+/* ---------------- the exhibition: infographic bits ---------------- */
 (function(){
   $$('.wcar').forEach(el=>{
     const ns=el.dataset.set.split(',').map(Number);
@@ -736,7 +736,7 @@ cmpWidget($('#wcomp'),WAVES,'The Great Wave');
 const CMP=[
  [{src:'img/cmp/tsu_0.webp',t:'Met: all blue',c:'Almost all blue: pale blue sky and water, blue-green island, buff boats.'},{src:'img/cmp/tsu_1.webp',t:'Met: red boats',c:'The same blue plan with colour added: orange-red boats, a yellow band in the sky and green hills.'},{src:'img/cmp/tsu_2.webp',t:'Library of Congress',c:'A third impression with a strong ochre sky, a dark green island and orange boats.'}],
  [{src:'img/cmp/hon_0.webp',t:'Met: pink ground',c:'Blue washes with a pink-flesh ground and touches of green on the roofs.'},{src:'img/cmp/hon_1.webp',t:'Library of Congress',c:'A darker, browner impression: the pink ground has gone to tan.'}]
-].map(set=>set.map(x=>({...x,n:'Different impressions of the same design from the Met and the Library of Congress, lined up on top of each other. They stand in for what Dulwich showed; I do not know which printing came first.'})));
+].map(set=>set.map(x=>({...x,n:'Different impressions of the same design from the Met and the Library of Congress, lined up on top of each other. They stand in for what Dulwich exhibitioned; I do not know which printing came first.'})));
 const cc=$('#ccomp');
 if(cc){cc.innerHTML=CMP.map((_,i)=>`<div class="cw" data-cw="${i}" ${i?'style="display:none"':''}></div>`).join('');
  CMP.forEach((set,i)=>cmpWidget(cc.querySelector(`[data-cw="${i}"]`),set,['Tsukuda Island','Asakusa Hongan-ji'][i]));
@@ -787,7 +787,7 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
 (function(){
   const root=$('#t-exhibition'); if(!root)return;
   const secs=[...root.querySelectorAll('.wrap > .sec')];
-  const EY={'Welcome to the show':'The set','A life in works':'The artist','Walk through the show':'The visit','By the numbers':'The scale','Things to look for':'Look closer'};
+  const EY={'Welcome to the exhibition':'The set','A life in works':'The artist','Walk through the exhibition':'The visit','By the numbers':'The scale','Things to look for':'Look closer'};
   const rail=$('#rail'),prog=$('#prog');
   const chapters=[];
   secs.forEach(sec=>{const h=sec.querySelector('h2');if(!h)return;const t=h.textContent.trim();
@@ -1020,7 +1020,7 @@ if(/[?&]hot=edit/.test(location.search)){
   if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){run();o.disconnect()}},{threshold:.4}).observe(pb)}else{n.textContent='8,000'}
 })();
 
-/* the show page: sections out of focus fade away */
+/* the exhibition page: sections out of focus fade away */
 (function(){
   const mq=matchMedia('(min-width:700px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');let tk=0;
   function upd(){tk=0;const tab=document.getElementById('t-exhibition'),secs=[...document.querySelectorAll('#t-exhibition .sec')];

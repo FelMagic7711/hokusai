@@ -1,5 +1,5 @@
 // Print data. s = where the commentary comes from: 'wall' (text on the gallery wall),
-// 'rev' (details reported by published reviews of the Dulwich show), 'note' (general background, not gallery text)
+// 'rev' (details reported by published reviews of the Dulwich exhibition), 'note' (general background, not gallery text)
 const PRINTS = [
 {n:1,t:"Under the Wave off Kanagawa",alt:"The Great Wave",jp:"神奈川沖浪裏",ro:"Kanagawa oki nami-ura",pl:"Off Kanagawa, Edo Bay (the exact spot is imagined)",prov:"Musashi / Sagami",ll:[35.27,139.8],
  c:"Dulwich hangs three impressions of this print side by side, so you can see how the woodblocks wore with printing. Reviewers describe the foam as grasping, knuckled fingers, flecks scattered like stars, and Fuji as a tiny triangle under the wave. In a Buddhist reading the wave is the passing thing and the mountain is what endures. Thousands of impressions were pulled; estimates vary.",s:"rev"},
@@ -50,7 +50,7 @@ const PRINTS = [
 {n:23,t:"Turban Shell Hall of the Five Hundred Arhat Temple",alt:"Sazaidō",jp:"五百らかん寺さざゐどう",ro:"Gohyakurakan-ji Sazaidō",pl:"Gohyaku Rakan-ji, Edo",prov:"Musashi",ll:[35.69,139.82],
  c:"Visitors admire Fuji from the balcony of a temple hall whose spiral stair resembles a turban shell. The temple east of Edo held 500 life-size sculptures of the Buddha's closest followers (arhats). Pilgrims got a view of the city and Fuji from the upper storeys, and the planks of the balcony lead the eye to the mountain.",s:"rev"},
 {n:24,t:"Morning after a Snowfall at Koishikawa",jp:"礫川雪の旦",ro:"Koishikawa yuki no ashita",pl:"Koishikawa, Edo",prov:"Musashi",ll:[35.715,139.745],
- c:"A snowy morning in Koishikawa, from a teahouse balcony. Fuji is the obvious star, but the British Museum notes a woman pointing up at three birds circling in the empty sky; look closely and the figures seem to be watching them as much as the mountain. A review of the show reads it as one of the views where people deliberately seek out the sight, trekking to a country teahouse in winter to see Fuji in the snow.",s:"rev"},
+ c:"A snowy morning in Koishikawa, from a teahouse balcony. Fuji is the obvious star, but the British Museum notes a woman pointing up at three birds circling in the empty sky; look closely and the figures seem to be watching them as much as the mountain. A review of the exhibition reads it as one of the views where people deliberately seek out the sight, trekking to a country teahouse in winter to see Fuji in the snow.",s:"rev"},
 {n:25,t:"Shimomeguro",jp:"下目黒",ro:"Shimomeguro",pl:"Shimomeguro, south Edo",prov:"Musashi",ll:[35.63,139.70],
  c:"A quiet country scene: thatched farm buildings and stacks in front, a lone figure on the hillside path, and Fuji a small peak on the far horizon.",s:"note"},
 {n:26,t:"Watermill at Onden",jp:"隠田の水車",ro:"Onden no suisha",pl:"Onden, Edo",prov:"Musashi",ll:[35.675,139.705],
@@ -60,13 +60,13 @@ const PRINTS = [
 {n:28,t:"Sketch of Tago Bay, Ejiri along the Tōkaidō",jp:"東海道江尻田子の浦略図",ro:"Tōkaidō Ejiri Tago-no-ura ryakuzu",pl:"Tago Bay, Ejiri",prov:"Suruga",ll:[35.13,138.67],
  c:"A fisherman leans out of a boat in the foreground, among wave patterns not far from the Great Wave's. Behind him the shore and Fuji are almost flat and calm.",s:"note"},
 {n:29,t:"Yoshida along the Tōkaidō",jp:"東海道吉田",ro:"Tōkaidō Yoshida",pl:"Yoshida (Toyohashi), Mikawa",prov:"Mikawa",ll:[34.77,137.39],
- c:"A teahouse scene on the Tōkaidō road, with Fuji seen far to the east. Look at the two groups. The women are relaxed and in good humour: they are the passengers, carried here in the palanquin at the bottom left. The bearers who carried them are worn out, and one is hammering his straw sandals with a mallet to soften them. Hokusai, for once, gives equal attention to the people doing the work (a visitor's observation at the show).",s:"obs"},
+ c:"A teahouse scene on the Tōkaidō road, with Fuji seen far to the east. Look at the two groups. The women are relaxed and in good humour: they are the passengers, carried here in the palanquin at the bottom left. The bearers who carried them are worn out, and one is hammering his straw sandals with a mallet to soften them. Hokusai, for once, gives equal attention to the people doing the work (a visitor's observation at the exhibition).",s:"obs"},
 {n:30,t:"Kazusa Province Sea Route",jp:"上総の海路",ro:"Kazusa no kairo",pl:"Sea off Kazusa, Edo Bay",prov:"Kazusa",ll:[35.20,139.95],
  c:"The ship fills the sheet, and Fuji is almost lost behind its rigging. Compare the sail's ropes with the tiny peak.",s:"note"},
 {n:31,t:"Nihonbashi in Edo",jp:"江戸日本橋",ro:"Edo Nihonbashi",pl:"Nihonbashi, Edo",prov:"Musashi",ll:[35.684,139.774],
  c:"The bustling bridge at the heart of Edo. A reviewer notes the clever perspective of the prominent foreground, which pulls the viewer into the crowd.",s:"rev"},
 {n:32,t:"Sekiya Village on the Sumida River",jp:"隅田川関屋の里",ro:"Sumida-gawa Sekiya-no-sato",pl:"Sekiya, Sumida River",prov:"Musashi",ll:[35.745,139.82],
- c:"Riders' faces are completely hidden by their hats, tilted at improbable angles to make perfect circles: the hats are design elements more than realism. This print was the press image for the show.",s:"rev"},
+ c:"Riders' faces are completely hidden by their hats, tilted at improbable angles to make perfect circles: the hats are design elements more than realism. This print was the press image for the exhibition.",s:"rev"},
 {n:33,t:"Noboto Bay",jp:"登戸浦",ro:"Noboto-ura",pl:"Noboto, present-day Chūō-ku, Chiba",prov:"Shimōsa",ll:[35.60,140.10],
  c:"A huge torii gate stands over the tidal flats, with Fuji a small triangle in the distance beyond it. Figures bend over the flats below.",s:"note"},
 {n:34,t:"Hakone Lake in Sagami Province",jp:"相州箱根湖水",ro:"Sōshū Hakone-kosui",pl:"Lake Ashi, Hakone",prov:"Sagami",ll:[35.20,139.02],
@@ -95,7 +95,7 @@ const PRINTS = [
 {n:45,x:1,t:"Fuji from Kanaya on the Tōkaidō Highway",jp:"東海道金谷の不二",ro:"Tōkaidō Kanaya no Fuji",pl:"Kanaya, Tōtōmi (Ōi River)",prov:"Tōtōmi",ll:[34.85,138.12],
  c:"Travellers are carried across the Ōi River by porters (no bridges were allowed, for military reasons). Nobody in the scene looks at the mountain.",s:"rev"},
 {n:46,x:1,t:"Pilgrims Climbing Mount Fuji",jp:"諸人登山",ro:"Shojin tozan",pl:"On Fuji itself",prov:"Kai / Suruga",ll:[35.36,138.745],
- c:"The final print takes us up into the mountain: pilgrims climb in a row, like frames of a stop-motion film, and crowd into a shelter in the rock near the summit. Reviewers say the show departs from chronological order only for this last piece.",s:"rev"}
+ c:"The final print takes us up into the mountain: pilgrims climb in a row, like frames of a stop-motion film, and crowd into a shelter in the rock near the summit. Reviewers say the exhibition departs from chronological order only for this last piece.",s:"rev"}
 ];
 
 /* "Look closer" hotspots: x,y are fractions of the image; z is the zoom as a multiple of fit */
