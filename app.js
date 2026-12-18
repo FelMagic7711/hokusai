@@ -129,7 +129,7 @@ function speakInit(p){
     if(TTS.on){speakStop();return}
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(p.t+'. '+p.c.replace(/[“”]/g,''));
-    const es=window.LANG==='es',vs=speechSynthesis.getVoices().filter(v=>new RegExp(es?'^es':'^en','i').test(v.lang)); const gb=vs.find(v=>/GB|ES/i.test(v.lang)); if(gb||vs[0])u.voice=gb||vs[0]; u.lang=(u.voice&&u.voice.lang)||(es?'es-ES':'en-GB'); u.rate=.95;
+    const es=window.LANG==='es',want=es?'es-ES':'en-GB',norm=l=>(l||'').replace('_','-').toLowerCase(),vs=speechSynthesis.getVoices().filter(v=>norm(v.lang).startsWith(es?'es':'en')); const gb=vs.find(v=>norm(v.lang)===want.toLowerCase())||vs.find(v=>norm(v.lang).startsWith(es?'es-es':'en-gb')); if(gb)u.voice=gb; else if(!es&&vs[0])u.voice=vs[0]; u.lang=(u.voice&&u.voice.lang)||want; u.rate=.95;
     u.onend=u.onerror=()=>{TTS.on=false;const x=$('#vspeak');if(x)x.textContent=tr('▶ Listen')};
     TTS.on=true;b.textContent=tr('■ Stop');speechSynthesis.speak(u);
   };
