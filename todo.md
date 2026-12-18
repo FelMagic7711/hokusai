@@ -9,7 +9,7 @@
 - How many impressions survive, beyond the British Museum's "many hundreds" for the Great Wave.
 - Hodogaya province (kept as Musashi).
 - Hotspots: 24 prints now have them, positions checked against crops of the scans. Eyeball them in the viewer; open the site with ?hot=edit and click an image to read exact coordinates.
-- Hotspot captions to confirm: #19 sawyer/frame, #21 roofers and kite, #39 picnic, #45 palanquin (my reading of the images, not gallery text).
+- Hotspot captions to confirm: #19 sawyer/frame, #21 roofers and kite, #39 dancer and sleeping children, #45 palanquin (my reading of the images, not gallery text).
 
 - Timeline dates to confirm: marriage (1780s) and first wife's death (early 1790s) are approximate, from Wikipedia; 1804 Daruma, 1839 fire and c.1843 Obuse stay from Wikipedia too. Era boundaries are rounded from his name changes.
 
