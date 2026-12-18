@@ -1,4 +1,5 @@
 /* Hokusai companion — app.js */
+const NF=n=>window.LANG==='es'?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'):n.toLocaleString('en-GB');
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const imgOf=n=>n===2.5?'img/2B.webp':`img/${String(n).padStart(2,'0')}.webp`;
 const thumbOf=n=>n===2.5?'img/t/2B.webp':`img/t/${String(n).padStart(2,'0')}.webp`;
@@ -18,8 +19,8 @@ function go(t,noHash){
   $$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
   $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   if(!noHash){try{history.replaceState(null,'','#'+t)}catch(e){location.hash=t}}
-  const TT={exhibition:'Thirty-six Views of Mount Fuji',hokusai:'The artist',prints:'All 46 prints',map:'Map',make:'Printmaking'};
-  document.title='Hokusai · '+TT[t]+(t==='exhibition'?'':' — Thirty-six Views of Mount Fuji');
+  const TT={exhibition:'Thirty-six Views of Mount Fuji',hokusai:'The artist',prints:'All 46 prints',map:'Map',make:'Printmaking'},TV=window.tr?tr('Thirty-six Views of Mount Fuji'):'Thirty-six Views of Mount Fuji';
+  document.title='Hokusai · '+(window.tr?tr(TT[t]):TT[t])+(t==='exhibition'?'':' — '+TV);
   window.scrollTo(0,0);
   if(t==='map')mapInit();
   if(t==='make')mkInit();
@@ -128,9 +129,9 @@ function speakInit(p){
     if(TTS.on){speakStop();return}
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(p.t+'. '+p.c.replace(/[“”]/g,''));
-    const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)); const gb=vs.find(v=>/GB/i.test(v.lang)); if(gb||vs[0])u.voice=gb||vs[0]; u.lang=(u.voice&&u.voice.lang)||'en-GB'; u.rate=.95;
-    u.onend=u.onerror=()=>{TTS.on=false;const x=$('#vspeak');if(x)x.textContent='▶ Listen'};
-    TTS.on=true;b.textContent='■ Stop';speechSynthesis.speak(u);
+    const es=window.LANG==='es',vs=speechSynthesis.getVoices().filter(v=>new RegExp(es?'^es':'^en','i').test(v.lang)); const gb=vs.find(v=>/GB|ES/i.test(v.lang)); if(gb||vs[0])u.voice=gb||vs[0]; u.lang=(u.voice&&u.voice.lang)||(es?'es-ES':'en-GB'); u.rate=.95;
+    u.onend=u.onerror=()=>{TTS.on=false;const x=$('#vspeak');if(x)x.textContent=tr('▶ Listen')};
+    TTS.on=true;b.textContent=tr('■ Stop');speechSynthesis.speak(u);
   };
 }
 const EMBOSS_HTML=`<div class="emb"><h3 style="font-size:16px;margin:18px 0 4px">Karazuri: printing with no ink</h3>
@@ -804,7 +805,7 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
   const PIC={about:['02','46','04','23'],hist:['39','12','29','11','19','30','01']};
   function mk(el,front,back,seal,hint,cls,pic){const w=document.createElement('div');w.className='flip '+(cls||'');w.tabIndex=0;w.setAttribute('role','button');w.setAttribute('aria-pressed','false');w.setAttribute('aria-label','Turn the card over');
     w.style.setProperty('--rot',ROT[fi%ROT.length]+'deg');w.style.setProperty('--ty',TY[(fi*3)%TY.length]+'px');fi++;
-    w.innerHTML=`<div class="fin"><div class="ff"><span class="seal">${seal}</span><div class="ft">${front}</div>${TURN}</div><div class="fb">${back}${TURN}</div></div>`;
+    w.innerHTML=`<div class="fin"><div class="ff"><span class="seal">${seal}</span><div class="ft">${front}</div>${TURN}</div><div class="fb"><span class="fbt">${back}</span>${TURN}</div></div>`;
     if(pic){w.classList.add('pic');w.querySelector('.ff').style.backgroundImage=`linear-gradient(180deg,rgba(10,16,30,0) 38%,rgba(10,16,30,.88) 100%),url(img/t/${pic}.webp)`}
     el.replaceWith(w);const tog=()=>{w.classList.toggle('on');w.setAttribute('aria-pressed',w.classList.contains('on'))};
     w.addEventListener('click',e=>{if(e.target.closest('a'))return;tog()});w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});return w}
@@ -822,7 +823,7 @@ buildAtlas($('#miniAtlas'),true); buildAtlas($('#fullAtlas'),false);
   const els=[...root.querySelectorAll(sel)];
   els.forEach(e=>{e.classList.add('rv');const sibs=e.parentElement?[...e.parentElement.children].filter(x=>x.matches(sel)):[e];e.style.setProperty('--d',Math.min(sibs.indexOf(e),6)*70+'ms')});
   const pixbox=root.querySelector('.pixbox');if(pixbox){$('#pix').innerHTML=[...Array(80)].map((_,i)=>`<i class="${''}" style="--d:${i*22}ms"></i>`).join('');}
-  function count(e){const b=e.querySelector('b[data-count]');if(!b||b.dataset.done)return;b.dataset.done=1;const to=+b.dataset.count,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
+  function count(e){const b=e.querySelector('b[data-count]');if(!b||b.dataset.done)return;b.dataset.done=1;const to=+b.dataset.count,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200);b.textContent=NF(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})(t0)}
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');count(en.target);io.unobserve(en.target)}}),{threshold:.01,rootMargin:'0px 0px -8% 0px'});
     els.forEach(e=>io.observe(e));if(pixbox)io.observe(pixbox);
@@ -977,8 +978,8 @@ if(/[?&]hot=edit/.test(location.search)){
 
 /* sheets counter for the "40 working days" graphic */
 (function(){const pb=document.querySelector('.pixbox'),n=document.getElementById('pixn');if(!pb||!n)return;
-  let ran=0;function run(){if(ran)return;ran=1;const t0=performance.now(),T=1800;(function f(now){const k=Math.min(1,(now-t0)/T),bl=Math.round(k*80);n.textContent=(bl*100).toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
-  if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){run();o.disconnect()}},{threshold:.4}).observe(pb)}else{n.textContent='8,000'}
+  let ran=0;function run(){if(ran)return;ran=1;const t0=performance.now(),T=1800;(function f(now){const k=Math.min(1,(now-t0)/T),bl=Math.round(k*80);n.textContent=NF(bl*100);if(k<1)requestAnimationFrame(f)})(t0)}
+  if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){run();o.disconnect()}},{threshold:.4}).observe(pb)}else{n.textContent=NF(8000)}
 })();
 
 /* the exhibition page: sections out of focus fade away */
@@ -994,3 +995,7 @@ if(/[?&]hot=edit/.test(location.search)){
 
 /* skip link: jump to the open tab */
 document.getElementById('skip').addEventListener('click',e=>{e.preventDefault();const t=document.querySelector('section.tab.on');if(t){t.setAttribute('tabindex','-1');t.focus();t.scrollIntoView()}});
+
+/* language toggle (the page is built once per language, so switching reloads) */
+document.getElementById('lang').addEventListener('click',()=>{try{localStorage.setItem('hk-lang',window.LANG==='es'?'en':'es')}catch(e){}if(location.search)location.replace(location.pathname+location.hash);else location.reload()});
+if(window.i18nStart)i18nStart();

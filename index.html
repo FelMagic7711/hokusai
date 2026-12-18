@@ -31,6 +31,10 @@ header.top .wrap{display:flex;align-items:center;gap:18px;height:56px;overflow-x
 .brand{font-family:var(--serif);font-weight:800;font-size:18px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
 .brand i{display:inline-block;width:14px;height:14px;background:var(--beni);border-radius:50%}
 nav{display:flex;gap:4px;margin-left:auto}
+.langbtn{flex:none;display:inline-flex;border:1.5px solid var(--ink);border-radius:99px;background:none;padding:0;overflow:hidden;font:600 12px/1 var(--sans,inherit);letter-spacing:.04em;cursor:pointer}
+.langbtn span{padding:6px 8px;color:var(--ink2)}
+html[lang=en] .langbtn [data-l=en],html[lang=es] .langbtn [data-l=es]{background:var(--ink);color:var(--paper)}
+.langbtn:focus-visible{outline:2px solid var(--beni);outline-offset:2px}
 nav button{background:none;border:0;padding:8px 14px;border-radius:99px;font-weight:500;color:var(--ink2)}
 nav button:hover{background:rgba(28,42,68,.07)}
 nav button.on{background:var(--ink);color:var(--paper)}
@@ -582,6 +586,7 @@ footer a{color:var(--ink2)}
 <a class="skip" id="skip" href="#">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#exhibition"><i></i>富嶽三十六景</a>
+  <button id="lang" class="langbtn" type="button" data-noi18n aria-label="Idioma / Language: English, Español" title="English / Español"><span data-l="en">EN</span><span data-l="es">ES</span></button>
   <nav id="nav">
     <button data-t="exhibition">The exhibition</button>
     <button data-t="hokusai">Hokusai</button>
@@ -835,7 +840,9 @@ footer a{color:var(--ink2)}
   <aside id="vside"></aside>
 </div>
 
+<script src="i18n.js"></script>
 <script src="data.js"></script>
+<script>if(window.LANG==="es")document.write('<script src="es.js"><\/script>')</script>
 <script src="game.js"></script>
 <script src="app.js"></script>
 </body>

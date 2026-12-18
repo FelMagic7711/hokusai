@@ -32,3 +32,9 @@
 - Kunisada triptych scan (British Museum 1907,0531,0.204, via Wikimedia Commons): reuse terms of that scan not checked. Check the Commons file page / BM terms, or swap in an open-licence image (for example the V&A impression).
 - Per-image holding museum (Met / Rijksmuseum / LoC / AIC) is only given generally in "About this page"; add per-print credits if the source data can be matched.
 - Social card (img/og.jpg) uses the Great Wave scan; regenerate if the title changes.
+
+## Spanish version
+- Built as an English/Spanish toggle (EN | ES pill in the header; the page is built once per language, so switching reloads). Spanish text lives in es.js (generated from my translation); the mechanism is i18n.js. Default follows the browser language; `?lang=en` / `?lang=es` force it.
+- The translation is mine, not a native review: have a Spanish speaker read it, especially print commentary (data in es.js `data.prints`), hotspot captions, and the workshop steps.
+- Open Graph / share-card text and the static page title are still English (link previews are not language-aware).
+- Print titles use common Spanish renderings (La Gran Ola, Fuji rojo...); check against how the Spanish-speaking press names them.
