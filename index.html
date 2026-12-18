@@ -120,6 +120,9 @@ section.tab.on{display:block}
 @keyframes hp{from{transform:scale(.5);opacity:.9}to{transform:scale(1.25);opacity:0}}
 #hcap{position:absolute;left:50%;bottom:64px;transform:translate(-50%,10px);width:min(420px,86%);background:rgba(20,14,8,.9);color:#fff;border-radius:10px;padding:12px 38px 12px 14px;font-size:15px;line-height:1.45;opacity:0;pointer-events:none;transition:.25s}
 #hcap.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#hcap b{display:block;margin-bottom:2px}
+#vside .hdesc{display:none;margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:15px;line-height:1.45}
+#vside .hdesc b{display:block;margin-bottom:2px}
+@media(max-width:820px){#hcap{display:none}#vside .hdesc.on{display:block}}
 #hcap button{position:absolute;right:6px;top:6px;border:0;background:none;color:#fff;font-size:16px;cursor:pointer}
 .lc{display:flex;flex-wrap:wrap;gap:6px}.lc button{border:1.5px solid var(--beni);background:#fff;color:var(--beni);border-radius:99px;padding:5px 12px;font-size:14px;cursor:pointer}
 .lc button.on,.lc button:hover{background:var(--beni);color:#fff}

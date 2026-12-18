@@ -69,7 +69,7 @@ function placeHot(){
   const b=vhot.firstChild;b.style.left=(V.tx+h.x*V.iw*V.s)+'px';b.style.top=(V.ty+h.y*V.ih*V.s)+'px';
 }
 let HOTI=-1;
-function hotClear(){HOTI=-1;vhot.textContent='';$('#hcap').classList.remove('on');$$('#vside .lc button').forEach(b=>b.classList.remove('on'));const lb=$('#vlook');if(lb)lb.textContent='◎ Look closer'}
+function hotClear(){HOTI=-1;vhot.textContent='';$('#hcap').classList.remove('on');const hd=$('#hdesc');if(hd){hd.classList.remove('on');hd.textContent=''}$$('#vside .lc button').forEach(b=>b.classList.remove('on'));const lb=$('#vlook');if(lb)lb.textContent='◎ Look closer'}
 function hotGo(i){
   const h=hotList()[i];if(!h)return;HOTI=i;const lb=$('#vlook');lb.textContent='◎ Next detail ('+(i+1)+'/'+hotList().length+')';
   const W=stage.clientWidth,H=stage.clientHeight,ns=Math.min(V.fit*7,V.fit*h.z);
@@ -78,6 +78,7 @@ function hotGo(i){
   (function f(now){const u=Math.min(1,(now-t0)/650),e=1-Math.pow(1-u,3);V.s=a.s+(ns-a.s)*e;V.tx=a.x+(tx-a.x)*e;V.ty=a.y+(ty-a.y)*e;applyT();if(u<1)requestAnimationFrame(f);else stage.classList.remove('anim')})(t0);
   const c=$('#hcap');c.innerHTML=`<b>${h.t}</b><span>${h.d}</span><button aria-label="Close">✕</button>`;c.classList.add('on');
   c.querySelector('button').onclick=()=>hotClear();
+  const hd=$('#hdesc');if(hd){hd.innerHTML=`<b>${h.t}</b> ${h.d}`;hd.classList.add('on');if(matchMedia('(max-width:820px)').matches)hd.scrollIntoView({block:'nearest',behavior:'smooth'})}
   $$('#vside .lc button').forEach((b,j)=>b.classList.toggle('on',j===i));
 }
 $('#vlook').onclick=()=>{const n=hotList().length;if(n)hotGo((HOTI+1)%n)};
@@ -164,15 +165,15 @@ function renderSide(){
     <button class="btn sm dark" id="vfav">${favs.has(p.n)?'★ Favourited':'☆ Add to favourites'}</button>
     <dl><dt>Series</dt><dd>${p.v?'A colour variant of no. 2':p.x?'The extra ten (nos. 37–46)':'Original thirty-six'}</dd><dt>Place</dt><dd>${p.pl}</dd><dt>Province</dt><dd>${p.prov}</dd><dt>Date</dt><dd>1830–33</dd></dl>
     <button class="btn sm" id="vspeak" style="border:1.5px solid var(--ink);margin-bottom:10px">▶ Listen</button>
-    <p id="vdesc">${p.c}</p><span class="chip ${p.s}">${SRC[p.s]}</span>
-    ${(HOT[p.n]||[]).length?`<h3 style="font-size:16px;margin:18px 0 6px">Look closer</h3><div class="lc">${HOT[p.n].map((h,i)=>`<button data-hs="${i}">◎ ${h.t}</button>`).join('')}</div>`:''}
+    <p id="vdesc">${p.c}</p>${p.s==='wall'?`<span class="chip ${p.s}">${SRC[p.s]}</span>`:''}
+    ${(HOT[p.n]||[]).length?`<h3 style="font-size:16px;margin:18px 0 6px">Look closer</h3><div class="lc">${HOT[p.n].map((h,i)=>`<button data-hs="${i}">◎ ${h.t}</button>`).join('')}</div><p class="hdesc" id="hdesc" aria-live="polite"></p>`:''}
     ${p.n===8?EMBOSS_HTML:''}
     <h3 style="font-size:16px;margin-top:20px">Where this is</h3>
     <svg class="minimap" id="vmini" viewBox="0 0 690 405"></svg>
     ${p.n===2?'<p class="note"><a href="#" data-p="2.5">See Blue Fuji (2B), the blue variant shown at Dulwich →</a></p>':''}${p.n===2.5?'<p class="note"><a href="#" data-p="2">← Back to Red Fuji (2)</a></p>':''}
     <p class="note" style="margin-top:14px">${p.cr||'Image: public-domain scan from Wikimedia Commons; a different impression from the one at Dulwich.'}</p>`;
     $('#vfav').onclick=()=>toggleFav(p.n);
-    $$('#vside [data-hs]').forEach(b=>b.onclick=()=>hotGo(+b.dataset.hs));
+    $$('#vside [data-hs]').forEach(b=>b.onclick=()=>{const i=+b.dataset.hs;if(HOTI===i){hotClear();fitView()}else hotGo(i)});
     speakInit(p);
     if(p.n===8)embossInit();
     drawMini($('#vmini'),p);
