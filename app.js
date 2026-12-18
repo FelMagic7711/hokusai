@@ -165,7 +165,7 @@ function renderSide(){
     <button class="btn sm dark" id="vfav">${favs.has(p.n)?'★ Favourited':'☆ Add to favourites'}</button>
     <dl><dt>Series</dt><dd>${p.v?'A colour variant of no. 2':p.x?'The extra ten (nos. 37–46)':'Original thirty-six'}</dd><dt>Place</dt><dd>${p.pl}</dd><dt>Province</dt><dd>${p.prov}</dd><dt>Date</dt><dd>1830–33</dd></dl>
     <button class="btn sm" id="vspeak" style="border:1.5px solid var(--ink);margin-bottom:10px">▶ Listen</button>
-    <p id="vdesc">${p.c}</p>${p.s==='wall'?`<span class="chip ${p.s}">${SRC[p.s]}</span>`:''}
+    <p id="vdesc">${p.c}</p>
     ${(HOT[p.n]||[]).length?`<h3 style="font-size:16px;margin:18px 0 6px">Look closer</h3><div class="lc">${HOT[p.n].map((h,i)=>`<button data-hs="${i}">◎ ${h.t}</button>`).join('')}</div><p class="hdesc" id="hdesc" aria-live="polite"></p>`:''}
     ${p.n===8?EMBOSS_HTML:''}
     <h3 style="font-size:16px;margin-top:20px">Where this is</h3>
