@@ -7,7 +7,7 @@
   try{
     const q=/[?&]lang=(en|es)\b/.exec(location.search);
     if(q){localStorage.setItem('hk-lang',q[1]);L=q[1]}
-    else{L=localStorage.getItem('hk-lang')||(/^es/i.test(navigator.language||'')?'es':'en')}
+    else{L=localStorage.getItem('hk-lang')||(((navigator.languages||[navigator.language||'']).find(l=>/^(es|en)/i.test(l))||'en').slice(0,2).toLowerCase())}
   }catch(e){}
   window.LANG=L;
   document.documentElement.lang=L;
